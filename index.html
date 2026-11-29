@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="FOCUS TIMER">
@@ -203,6 +203,27 @@
       width: 100%;
     }
 
+    @media (max-width: 640px) {
+      header {
+        gap: 6px;
+      }
+      .logo {
+        font-size: 1.25rem;
+      }
+      .header-controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      .header-controls .icon-btn {
+        padding: 7px 10px;
+        font-size: 0.76rem;
+        flex: 1;
+        justify-content: center;
+        white-space: nowrap;
+      }
+    }
+
     .brand-group {
       display: flex;
       align-items: center;
@@ -385,9 +406,9 @@
       outline: none;
     }
 
-    .theme-modal-wide {
-      max-width: 880px !important;
-      padding: 22px 24px !important;
+    .modal-card.theme-modal-wide {
+      max-width: 880px;
+      padding: 22px 24px;
     }
 
     .theme-modal-two-col {
@@ -2374,6 +2395,10 @@
 
     <!-- ページ 1: タイマー & Todo 画面 -->
     <main class="page active" id="page-timer">
+      <div id="firstVisitWelcome" style="display: none; margin-bottom: 12px; padding: 11px 16px; border-radius: 16px; background: var(--primary-light); border: 1.5px solid var(--primary); justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span style="font-size: 0.83rem; font-weight: 700;">👋 はじめての方へ：まずは<strong>「教科を選んでスタート」</strong>だけで記録できます！慣れてきたら下のラボやAI計画も試してみてね。</span>
+        <button type="button" class="stat-edit-btn" style="margin-top: 0;" data-action="dismiss-welcome">OK・閉じる</button>
+      </div>
       <div class="timer-grid">
         <!-- 左：タイマーカード -->
         <section class="card timer-card" aria-label="タイマー計測パネル">
@@ -3733,10 +3758,22 @@
         state.toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 3500);
       }
 
+      function getSharedAudioContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!state.audioCtx) {
+          state.audioCtx = new AudioCtx();
+        }
+        if (state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume();
+        }
+        return state.audioCtx;
+      }
+
       function playAlarmSound() {
         try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          const ctx = new AudioCtx();
+          const ctx = getSharedAudioContext();
+          if (!ctx) return;
           const notes = [880, 1174.66, 880, 1174.66];
           notes.forEach((freq, i) => {
             const osc = ctx.createOscillator();
@@ -3793,7 +3830,11 @@
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return null;
+          if (!raw) {
+            const welcomeEl = document.getElementById('firstVisitWelcome');
+            if (welcomeEl) welcomeEl.style.display = 'flex';
+            return null;
+          }
           const parsed = JSON.parse(raw);
           if (parsed.subjectSeconds) Object.assign(state.subjectSeconds, parsed.subjectSeconds);
           if (parsed.dailyRecords) state.dailyRecords = parsed.dailyRecords;
@@ -3995,11 +4036,9 @@
         }
 
         try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!state.audioCtx) state.audioCtx = new AudioCtx();
-          if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+          const ctx = getSharedAudioContext();
+          if (!ctx) return;
 
-          const ctx = state.audioCtx;
           const bufferSize = ctx.sampleRate * 3;
           const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
           const data = buffer.getChannelData(0);
@@ -5850,6 +5889,12 @@
             case 'navigate':
               navigateTo(actionEl.dataset.target);
               break;
+            case 'dismiss-welcome': {
+              const welcomeEl = document.getElementById('firstVisitWelcome');
+              if (welcomeEl) welcomeEl.style.display = 'none';
+              saveState();
+              break;
+            }
             case 'select-help-tab':
               selectHelpTab(actionEl.dataset.helpTab);
               break;
@@ -6137,8 +6182,8 @@
 
         const newTopicInput = document.getElementById('newTopicNameInput');
         if (newTopicInput) {
-          newTopicInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') addCustomTopic();
+          newTopicInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.isComposing) addCustomTopic();
           });
         }
 
@@ -6146,8 +6191,8 @@
         dom.studyMinInput.addEventListener('change', updateTimerInputs);
         dom.breakMinInput.addEventListener('change', updateTimerInputs);
 
-        dom.todoInput.addEventListener('keypress', (e) => {
-          if (e.key === 'Enter') addTodo();
+        dom.todoInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.isComposing) addTodo();
         });
 
         dom.goalHours.addEventListener('input', updateGoalPacePreview);
