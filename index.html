@@ -1241,7 +1241,7 @@
       line-height: 1.45;
     }
 
-    /* --- 🎧 環境音ミキサーモーダル --- */
+    /* --- 🎧 環境音ミキサーモーダル（2列×3行） --- */
     .sound-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1250,26 +1250,42 @@
     }
 
     .sound-preset-btn {
-      padding: 14px 12px;
+      padding: 12px 10px;
       border-radius: 16px;
       border: var(--card-border-width) solid var(--card-border);
       background: var(--input-bg);
       color: var(--text);
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       cursor: pointer;
       font-family: inherit;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       transition: all 0.2s ease;
+    }
+
+    .sound-preset-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
     }
 
     .sound-preset-btn.active {
       border-color: var(--primary);
       background: var(--primary-light);
       color: var(--primary);
+    }
+
+    .sound-preset-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--sub-text);
+    }
+
+    .sound-preset-btn.active .sound-preset-sub {
+      color: var(--primary);
+      opacity: 0.85;
     }
 
     .sound-active-indicator {
@@ -2841,11 +2857,11 @@
                   <rect x="106" y="18" width="74" height="23" rx="11.5" fill="var(--primary)" />
                   <text x="143" y="33" text-anchor="middle" fill="var(--primary-text)" font-size="9" font-weight="800">▶ スタート</text>
                   <rect x="106" y="49" width="74" height="23" rx="11.5" fill="var(--break-light)" stroke="var(--break-color)" stroke-width="1.5" />
-                  <text x="143" y="64" text-anchor="middle" fill="var(--break-color)" font-size="8.5" font-weight="800">🌧️ 雨音連動</text>
+                  <text x="143" y="64" text-anchor="middle" fill="var(--break-color)" font-size="8.5" font-weight="800">🎶 癒やしBGM</text>
                 </svg>
               </div>
               <h4>2. タイマーで集中計測</h4>
-              <p>スタートを押すと計測開始！環境音も自動再生され、終了後に学習時間が自動記録されます。</p>
+              <p>スタートを押すと計測開始！環境音・BGMも自動再生され、終了後に学習時間が自動記録されます。</p>
             </div>
 
             <div class="quickstart-card">
@@ -2911,9 +2927,9 @@
               <div class="help-mock-illustration">
                 <svg width="160" height="92" viewBox="0 0 160 92" fill="none">
                   <rect x="12" y="10" width="64" height="30" rx="9" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="1.5" />
-                  <text x="44" y="28" text-anchor="middle" fill="var(--primary)" font-size="8.5" font-weight="800">🌧️ 雨音</text>
+                  <text x="44" y="28" text-anchor="middle" fill="var(--primary)" font-size="8" font-weight="800">🎹 チル和音</text>
                   <rect x="84" y="10" width="64" height="30" rx="9" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1" />
-                  <text x="116" y="28" text-anchor="middle" fill="var(--sub-text)" font-size="8" font-weight="700">☕ カフェ</text>
+                  <text x="116" y="28" text-anchor="middle" fill="var(--sub-text)" font-size="8" font-weight="700">🎶 オルゴール</text>
                   <line x1="18" y1="58" x2="142" y2="58" stroke="var(--ring-bg)" stroke-width="5" stroke-linecap="round" />
                   <line x1="18" y1="58" x2="92" y2="58" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" />
                   <circle cx="92" cy="58" r="6.5" fill="var(--primary)" />
@@ -2921,8 +2937,8 @@
                 </svg>
               </div>
               <div class="help-content">
-                <h4>3. 集中サウンド＆環境音ミキサー</h4>
-                <p>外部通信なしで合成する<strong>雨音・カフェ音・焚き火</strong>を搭載。タイマー連動ONなら勉強開始で自動再生し、休憩で自動停止します。</p>
+                <h4>3. 集中サウンド＆癒やしBGM</h4>
+                <p>通信ゼロで合成する<strong>雨音・カフェ音・焚き火</strong>に加え、<strong>カフェ風チル和音・癒やしオルゴール</strong>を搭載！勉強中だけ自動再生されます。</p>
               </div>
             </div>
           </div>
@@ -3258,14 +3274,14 @@
     </div>
   </div>
 
-  <!-- 🎧 集中サウンド＆環境音ミキサー（Web Audio API）モーダル -->
+  <!-- 🎧 集中サウンド＆環境音ミキサー（Web Audio API）モーダル（2列×3行・全6種類） -->
   <div class="modal-overlay" id="soundModal" data-action="close-modal-overlay" data-modal-id="soundModal">
-    <div class="modal-card" style="max-width: 460px;">
+    <div class="modal-card" style="max-width: 490px;">
       <div class="modal-header-row">
         <div>
-          <h2 style="font-weight: 800;">🎧 集中サウンド＆環境音</h2>
+          <h2 style="font-weight: 800;">🎧 集中サウンド＆癒やしBGM</h2>
           <p style="font-size: 0.82rem; color: var(--sub-text); margin-top: 3px;">
-            Web Audio APIがリアルタイム合成する集中用ノイズ・環境音です。
+            通信量ゼロでリアルタイム合成する環境音3種＋癒やしメロディBGM2曲です。
           </p>
         </div>
         <button type="button" class="modal-close-pill" data-action="close-modal" data-modal-id="soundModal">✕ 閉じる</button>
@@ -3275,18 +3291,32 @@
         <button type="button" class="sound-preset-btn active" data-action="select-sound-preset" data-preset="none">
           <span style="font-size:1.3rem;">🔇</span>
           <span>オフ（無音）</span>
+          <span class="sound-preset-sub">サウンド停止</span>
         </button>
         <button type="button" class="sound-preset-btn" data-action="select-sound-preset" data-preset="rain">
           <span style="font-size:1.3rem;">🌧️</span>
           <span>雨音（集中）</span>
+          <span class="sound-preset-sub">自然なホワイトノイズ</span>
         </button>
         <button type="button" class="sound-preset-btn" data-action="select-sound-preset" data-preset="cafe">
           <span style="font-size:1.3rem;">☕</span>
           <span>カフェピンクノイズ</span>
+          <span class="sound-preset-sub">落ち着いた空間音</span>
         </button>
         <button type="button" class="sound-preset-btn" data-action="select-sound-preset" data-preset="fire">
           <span style="font-size:1.3rem;">🔥</span>
           <span>焚き火のゆらぎ</span>
+          <span class="sound-preset-sub">パチパチ癒やし音</span>
+        </button>
+        <button type="button" class="sound-preset-btn" data-action="select-sound-preset" data-preset="chill">
+          <span style="font-size:1.3rem;">🎹</span>
+          <span>カフェ風チル和音</span>
+          <span class="sound-preset-sub">ピアノ風ループ和音</span>
+        </button>
+        <button type="button" class="sound-preset-btn" data-action="select-sound-preset" data-preset="musicbox">
+          <span style="font-size:1.3rem;">🎶</span>
+          <span>癒やしオルゴール</span>
+          <span class="sound-preset-sub">ヨナ抜き音階自動演奏</span>
         </button>
       </div>
 
@@ -3449,12 +3479,14 @@
           wrongCards: []
         },
 
-        // Web Audio API 環境音ミキサー状態
+        // Web Audio API 環境音＆メロディBGM状態
         soundPreset: 'none',
         soundVolume: 0.4,
         soundSyncWithTimer: true,
         audioCtx: null,
         activeSoundNodes: [],
+        masterAmbientGain: null,
+        melodyIntervalId: null,
         soundPreviewTimer: null,
 
         // AI自動計画状態
@@ -4013,9 +4045,17 @@
         saveState();
       }
 
-      // --- 🎧 Web Audio API 環境音ミキサー ---
+      // --- 🎧 Web Audio API 環境音＆メロディBGMミキサー ---
+      function isSoundActiveNow() {
+        return state.activeSoundNodes.length > 0 || state.melodyIntervalId !== null;
+      }
+
       function stopAmbientSound() {
         clearTimeout(state.soundPreviewTimer);
+        if (state.melodyIntervalId !== null) {
+          clearInterval(state.melodyIntervalId);
+          state.melodyIntervalId = null;
+        }
         state.activeSoundNodes.forEach(node => {
           try {
             if (typeof node.stop === 'function') node.stop();
@@ -4023,7 +4063,125 @@
           } catch (e) {}
         });
         state.activeSoundNodes = [];
+        state.masterAmbientGain = null;
         updateAmbientHeaderBadge(false);
+      }
+
+      function playChillChordProgression(ctx, masterGain) {
+        // おしゃれなカフェ風チル和音進行（Fmaj7 -> Em7 -> Dm7 -> Cmaj7）
+        const chords = [
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7 (F3, A3, C4, E4)
+          [164.81, 196.00, 246.94, 293.66], // Em7   (E3, G3, B3, D4)
+          [146.83, 174.61, 220.00, 261.63], // Dm7   (D3, F3, A3, C4)
+          [130.81, 196.00, 246.94, 329.63]  // Cmaj7 (C3, G3, B3, E4)
+        ];
+        let step = 0;
+
+        const triggerChord = () => {
+          if (!state.masterAmbientGain) return;
+          const chord = chords[step % chords.length];
+          step++;
+          const now = ctx.currentTime;
+          const duration = 3.6;
+
+          chord.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const subOsc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const env = ctx.createGain();
+
+            // 温かみのあるエレピ風の三角波＋倍音サイン波
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+
+            subOsc.type = 'sine';
+            subOsc.frequency.setValueAtTime(freq * 2, now + idx * 0.045);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(950, now);
+            filter.frequency.exponentialRampToValueAtTime(380, now + duration);
+
+            const subGain = ctx.createGain();
+            subGain.gain.value = 0.14;
+
+            env.gain.setValueAtTime(0.0001, now + idx * 0.045);
+            env.gain.linearRampToValueAtTime(0.11, now + idx * 0.045 + 0.18);
+            env.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+            osc.connect(filter);
+            subOsc.connect(subGain);
+            subGain.connect(filter);
+            filter.connect(env);
+            env.connect(masterGain);
+
+            osc.start(now + idx * 0.045);
+            subOsc.start(now + idx * 0.045);
+            osc.stop(now + duration + 0.05);
+            subOsc.stop(now + duration + 0.05);
+          });
+        };
+
+        triggerChord();
+        state.melodyIntervalId = setInterval(triggerChord, 3400);
+      }
+
+      function playMusicBoxMelody(ctx, masterGain) {
+        // どの順番で鳴っても絶対に不協和音にならない「ヨナ抜き音階」（C5, D5, E5, G5, A5, C6, D6, E6）
+        const pentatonicNotes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
+        let prevIndex = 2;
+        let beatCount = 0;
+
+        const triggerNote = () => {
+          if (!state.masterAmbientGain) return;
+          beatCount++;
+          // 4拍に1回ほど優しい余白（休符）を入れて心地よい間を作る
+          if (beatCount % 5 === 0 && Math.random() < 0.55) return;
+
+          // 隣接音へ滑らかに移動しやすいステップ選択
+          const stepOptions = [-2, -1, -1, 1, 1, 2];
+          const delta = stepOptions[Math.floor(Math.random() * stepOptions.length)];
+          let nextIndex = prevIndex + delta;
+          if (nextIndex < 0) nextIndex = 1;
+          if (nextIndex >= pentatonicNotes.length) nextIndex = pentatonicNotes.length - 2;
+          prevIndex = nextIndex;
+
+          const freq = pentatonicNotes[nextIndex];
+          const now = ctx.currentTime;
+          const decay = 2.2;
+
+          // オルゴール特有の澄んだ基音＋高次倍音のキラメキ
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const env1 = ctx.createGain();
+          const env2 = ctx.createGain();
+
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, now);
+
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(freq * 3, now);
+
+          env1.gain.setValueAtTime(0.0001, now);
+          env1.gain.linearRampToValueAtTime(0.22, now + 0.015);
+          env1.gain.exponentialRampToValueAtTime(0.0008, now + decay);
+
+          env2.gain.setValueAtTime(0.0001, now);
+          env2.gain.linearRampToValueAtTime(0.045, now + 0.008);
+          env2.gain.exponentialRampToValueAtTime(0.0005, now + 0.35);
+
+          osc1.connect(env1);
+          osc2.connect(env2);
+          env1.connect(masterGain);
+          env2.connect(masterGain);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + decay + 0.05);
+          osc2.stop(now + 0.4);
+        };
+
+        triggerNote();
+        state.melodyIntervalId = setInterval(triggerNote, 720);
       }
 
       function startAmbientSound(forcePreview = false) {
@@ -4039,55 +4197,65 @@
           const ctx = getSharedAudioContext();
           if (!ctx) return;
 
-          const bufferSize = ctx.sampleRate * 3;
-          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-          const data = buffer.getChannelData(0);
+          const masterGain = ctx.createGain();
+          masterGain.gain.value = state.soundVolume * 0.45;
+          masterGain.connect(ctx.destination);
+          state.masterAmbientGain = masterGain;
 
-          if (state.soundPreset === 'rain') {
-            for (let i = 0; i < bufferSize; i++) {
-              data[i] = (Math.random() * 2 - 1) * 0.6;
+          if (state.soundPreset === 'chill') {
+            playChillChordProgression(ctx, masterGain);
+            state.activeSoundNodes = [masterGain];
+          } else if (state.soundPreset === 'musicbox') {
+            playMusicBoxMelody(ctx, masterGain);
+            state.activeSoundNodes = [masterGain];
+          } else {
+            const bufferSize = ctx.sampleRate * 3;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+
+            if (state.soundPreset === 'rain') {
+              for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * 0.6;
+              }
+            } else if (state.soundPreset === 'cafe') {
+              let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+              for (let i = 0; i < bufferSize; i++) {
+                const white = Math.random() * 2 - 1;
+                b0 = 0.99886 * b0 + white * 0.0555179;
+                b1 = 0.99332 * b1 + white * 0.0750759;
+                b2 = 0.96900 * b2 + white * 0.1538520;
+                b3 = 0.86650 * b3 + white * 0.3104856;
+                b4 = 0.55000 * b4 + white * 0.5329522;
+                b5 = -0.7616 * b5 - white * 0.0168980;
+                data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08;
+                b6 = white * 0.115926;
+              }
+            } else if (state.soundPreset === 'fire') {
+              let lastOut = 0.0;
+              for (let i = 0; i < bufferSize; i++) {
+                const white = Math.random() * 2 - 1;
+                const brown = (lastOut + (0.02 * white)) / 1.02;
+                lastOut = brown;
+                const crackle = Math.random() < 0.0008 ? (Math.random() * 2 - 1) * 0.45 : 0;
+                data[i] = brown * 2.2 + crackle;
+              }
             }
-          } else if (state.soundPreset === 'cafe') {
-            let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-            for (let i = 0; i < bufferSize; i++) {
-              const white = Math.random() * 2 - 1;
-              b0 = 0.99886 * b0 + white * 0.0555179;
-              b1 = 0.99332 * b1 + white * 0.0750759;
-              b2 = 0.96900 * b2 + white * 0.1538520;
-              b3 = 0.86650 * b3 + white * 0.3104856;
-              b4 = 0.55000 * b4 + white * 0.5329522;
-              b5 = -0.7616 * b5 - white * 0.0168980;
-              data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08;
-              b6 = white * 0.115926;
-            }
-          } else if (state.soundPreset === 'fire') {
-            let lastOut = 0.0;
-            for (let i = 0; i < bufferSize; i++) {
-              const white = Math.random() * 2 - 1;
-              const brown = (lastOut + (0.02 * white)) / 1.02;
-              lastOut = brown;
-              const crackle = Math.random() < 0.0008 ? (Math.random() * 2 - 1) * 0.45 : 0;
-              data[i] = brown * 2.2 + crackle;
-            }
+
+            const source = ctx.createBufferSource();
+            source.buffer = buffer;
+            source.loop = true;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = state.soundPreset === 'rain' ? 1150 : state.soundPreset === 'cafe' ? 680 : 480;
+
+            source.connect(filter);
+            filter.connect(masterGain);
+            source.start();
+
+            state.activeSoundNodes = [source, filter, masterGain];
           }
 
-          const source = ctx.createBufferSource();
-          source.buffer = buffer;
-          source.loop = true;
-
-          const filter = ctx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.value = state.soundPreset === 'rain' ? 1150 : state.soundPreset === 'cafe' ? 680 : 480;
-
-          const gainNode = ctx.createGain();
-          gainNode.gain.value = state.soundVolume * 0.45;
-
-          source.connect(filter);
-          filter.connect(gainNode);
-          gainNode.connect(ctx.destination);
-          source.start();
-
-          state.activeSoundNodes = [source, filter, gainNode];
           updateAmbientHeaderBadge(true);
 
           if (forcePreview) {
@@ -4106,20 +4274,28 @@
         if (state.soundSyncWithTimer) {
           const isStudyingNow = state.isRunning && !(state.activeMode === 'timer' && state.isBreakMode);
           if (isStudyingNow) {
-            if (state.activeSoundNodes.length === 0) startAmbientSound(false);
+            if (!isSoundActiveNow()) startAmbientSound(false);
           } else {
             stopAmbientSound();
           }
         } else {
-          if (state.activeSoundNodes.length === 0) startAmbientSound(false);
+          if (!isSoundActiveNow()) startAmbientSound(false);
         }
       }
 
       function updateAmbientHeaderBadge(isPlaying) {
         const btn = document.getElementById('ambientHeaderBtn');
         if (!btn) return;
-        const labels = { none: '🎧 環境音', rain: '🌧️ 雨音', cafe: '☕ カフェ音', fire: '🔥 焚き火' };
-        btn.textContent = isPlaying ? `${labels[state.soundPreset]} 再生中` : labels[state.soundPreset];
+        const labels = {
+          none: '🎧 環境音',
+          rain: '🌧️ 雨音',
+          cafe: '☕ カフェ音',
+          fire: '🔥 焚き火',
+          chill: '🎹 チル和音',
+          musicbox: '🎶 オルゴール'
+        };
+        const label = labels[state.soundPreset] || '🎧 環境音';
+        btn.textContent = isPlaying ? `${label} 再生中` : label;
         btn.classList.toggle('sound-active-indicator', isPlaying);
       }
 
@@ -4236,17 +4412,14 @@
         const filtered = getFilteredFlashcards(subject);
         if (filtered.length < 2) return null;
 
-        // 選択肢用に（※〜）の補足メモを除去して公平化するヘルパー
         const cleanOptionText = (str) => {
           if (!str) return '';
           return str.replace(/[（(][※*＊].*?[）)]/g, '').trim() || str.trim();
         };
 
-        // 正解の文字列から方角・数字・対義語をズラした「ひっかけダミー」を自動生成
         const generateMutatedDistractors = (cleanAns) => {
           const variants = new Set();
 
-          // 1. 方角の反転・回転（例：南東の季節風 → 北西の季節風 / 南西の季節風 / 北東の季節風）
           const dirPairs = [
             ['南東', ['北西', '南西', '北東']],
             ['北西', ['南東', '北東', '南西']],
@@ -4265,7 +4438,6 @@
             }
           }
 
-          // 2. 頻出の対義語・類似語置換
           const antonymPairs = [
             ['高温多湿', '低温乾燥'], ['低温乾燥', '高温多湿'],
             ['太平洋', '日本海'], ['日本海', '太平洋'],
@@ -4287,7 +4459,6 @@
             }
           }
 
-          // 3. 数字・年号のズラし（例：2007年 → 2005年 / 2010年、7割 → 5割 / 8割）
           const numMatch = cleanAns.match(/\d+/);
           if (numMatch) {
             const num = parseInt(numMatch[0], 10);
@@ -4304,7 +4475,6 @@
           return Array.from(variants).sort(() => Math.random() - 0.5);
         };
 
-        // 他のカード候補プール（同じフォルダ内を最優先、次に同教科全体、最後に他教科）
         const sameTopicCards = filtered;
         const sameSubjectCards = state.flashcards[subject] || [];
         const otherSubjectCards = [];
@@ -4325,7 +4495,6 @@
           const cleanCorrect = cleanOptionText(card.back);
           const distractors = [];
 
-          // まず自動変異ひっかけダミーを最大2つまで混ぜる（全部変異だと逆に見破られるのを防ぐ）
           const mutated = generateMutatedDistractors(cleanCorrect);
           for (const m of mutated.slice(0, 2)) {
             if (distractors.length < 3 && m !== cleanCorrect && !distractors.includes(m)) {
@@ -4333,7 +4502,6 @@
             }
           }
 
-          // 残り枠は同じフォルダ→同教科→他教科のカードから「文字数・末尾が似ている順」に選出
           const scoreSimilarity = (candidateText) => {
             let score = Math.random() * 2;
             const lenDiff = Math.abs(candidateText.length - cleanCorrect.length);
@@ -5945,7 +6113,7 @@
               break;
             case 'test-sound-preview':
               if (state.soundPreset === 'none') {
-                state.soundPreset = 'rain';
+                state.soundPreset = 'chill';
                 syncSoundModalUI();
                 saveState();
               }
@@ -6204,8 +6372,8 @@
           volRange.addEventListener('input', (e) => {
             state.soundVolume = Number(e.target.value) / 100;
             document.getElementById('soundVolumeLabel').textContent = `${e.target.value}%`;
-            if (state.activeSoundNodes[2]) {
-              state.activeSoundNodes[2].gain.value = state.soundVolume * 0.45;
+            if (state.masterAmbientGain) {
+              state.masterAmbientGain.gain.value = state.soundVolume * 0.45;
             }
             saveState();
           });
