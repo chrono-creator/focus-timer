@@ -193,7 +193,7 @@
       gap: 16px;
     }
 
-    /* --- 1. ヘッダー：左上の「← タイマーに戻る」を右側ボタンと同じ堂々サイズに大型化 --- */
+    /* --- 1. ヘッダー --- */
     header {
       display: flex;
       justify-content: space-between;
@@ -336,7 +336,7 @@
       -webkit-backdrop-filter: blur(var(--card-blur));
       border: var(--card-border-width) solid var(--card-border);
       border-radius: var(--card-radius);
-      padding: 22px 24px;
+      padding: 20px 22px;
       box-shadow: var(--shadow);
       min-width: 0;
       transition: background-color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease;
@@ -369,8 +369,73 @@
       border-color: var(--primary);
     }
 
+    /* AI自動計画キューバナー（タイマーカード上部） */
+    .ai-queue-banner {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 13px;
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary);
+      margin-bottom: 10px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .ai-queue-banner.active {
+      display: flex;
+    }
+
+    /* ポモドーロ自動サイクル & セット数カウンターバー */
+    .pomodoro-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
+    .auto-cycle-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--card-border);
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .auto-cycle-toggle.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .pomodoro-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--card-border);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
     /* =========================================================================
-       3. 「テーマ着せ替え」モーダル：横広2カラム化 ＆ 大型「× 閉じる」ピルボタン
+       テーマ着せ替えモーダル：横広2カラム化 ＆ 大型「✕ 閉じる」ピルボタン
        ========================================================================= */
     .modal-header-row {
       display: flex;
@@ -561,7 +626,7 @@
     .lab-title-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -596,6 +661,35 @@
       color: var(--accent);
     }
 
+    /* ラボ専用ミニタイマー起動ピル */
+    .lab-mini-timer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .lab-mini-timer-btn:hover {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .lab-mini-timer-btn.running {
+      background: var(--break-color);
+      border-color: var(--break-color);
+      color: #ffffff;
+    }
+
     .lab-subject-tabs {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -613,12 +707,20 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
       padding: 7px 10px;
       border-radius: 14px;
       background: var(--input-bg);
       border: 1px solid var(--card-border);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    .lab-topic-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
 
     .lab-topic-label {
@@ -629,6 +731,28 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+    }
+
+    .direction-toggle-btn {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--primary);
+      background: var(--card-bg);
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .direction-toggle-btn.reversed {
+      background: var(--primary);
+      color: var(--primary-text);
     }
 
     .topic-chip {
@@ -1307,7 +1431,7 @@
       border: var(--card-border-width) solid var(--card-border);
       border-radius: 16px;
       padding: 4px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 4px;
     }
 
@@ -1332,7 +1456,7 @@
     .time-settings {
       display: flex;
       gap: 16px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       justify-content: center;
     }
 
@@ -1409,12 +1533,12 @@
 
     .timer-circle-container {
       position: relative;
-      width: 214px;
-      height: 214px;
+      width: 204px;
+      height: 204px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 6px 0 14px;
+      margin: 4px 0 12px;
     }
 
     .timer-svg {
@@ -1445,7 +1569,7 @@
 
     .timer-display {
       position: absolute;
-      font-size: 3rem;
+      font-size: 2.9rem;
       font-weight: 800;
       font-family: 'Outfit', sans-serif;
       letter-spacing: -1px;
@@ -1519,13 +1643,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .todo-card-header h2 {
       font-size: 1.15rem;
       font-weight: 800;
+    }
+
+    .todo-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .active-subject-pill {
@@ -1543,7 +1674,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .subject-tab {
@@ -1588,7 +1719,7 @@
     .todo-input-group {
       display: flex;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 7px;
     }
 
     .todo-input-group input {
@@ -1604,20 +1735,47 @@
       font-family: inherit;
     }
 
+    .todo-est-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .todo-est-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: var(--input-bg);
+      color: var(--sub-text);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .todo-est-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
     .todo-list {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      min-height: 210px;
-      max-height: 260px;
+      min-height: 195px;
+      max-height: 245px;
       overflow-y: auto;
       flex: 1;
     }
 
     .empty-state {
       flex: 1;
-      min-height: 205px;
+      min-height: 190px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1733,7 +1891,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 22px;
+      padding: 16px 20px;
       background-color: var(--card-bg);
       backdrop-filter: blur(var(--card-blur));
       -webkit-backdrop-filter: blur(var(--card-blur));
@@ -1762,20 +1920,39 @@
       text-align: left;
     }
 
+    .nav-btn-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
     .nav-btn-title {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
     }
 
+    .streak-pill-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      white-space: nowrap;
+    }
+
     .nav-btn-sub {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--sub-text);
     }
 
     .nav-btn-icon {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: var(--primary);
       font-weight: 800;
+      flex-shrink: 0;
     }
 
     /* --- 進捗バー・記録画面 --- */
@@ -2189,14 +2366,14 @@
     }
 
     /* =========================================================================
-       2. 「ヘルプ・保存」縦長スクロール廃止 ＆ タブ切り替え1画面完結化
+       4. 「ヘルプ・保存」縦長スクロール廃止 ＆ 1行タブ切り替え1画面完結化
        ========================================================================= */
     .help-tab-bar {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
+      gap: 5px;
       margin: 12px 0 16px;
-      padding: 5px;
+      padding: 4px;
       border-radius: 16px;
       background-color: var(--input-bg);
       border: 1px solid var(--card-border);
@@ -2209,15 +2386,18 @@
     }
 
     .help-tab-btn {
-      padding: 9px 8px;
+      padding: 8px 4px;
       border-radius: 11px;
       border: none;
       background-color: transparent;
       color: var(--sub-text);
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 800;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: all 0.15s ease;
     }
 
@@ -2395,7 +2575,7 @@
 <body>
 
   <div class="container" id="appRoot">
-    <!-- 1. ヘッダー：左上の「← タイマーに戻る」を右側ボタンと同じ堂々サイズに大型化 -->
+    <!-- 1. ヘッダー -->
     <header>
       <div class="brand-group">
         <button type="button" class="icon-btn header-back-btn" id="headerBackBtn" data-action="navigate" data-target="page-timer">← タイマーに戻る</button>
@@ -2418,6 +2598,12 @@
       <div class="timer-grid">
         <!-- 左：タイマーカード -->
         <section class="card timer-card" aria-label="タイマー計測パネル">
+          <!-- AI自動計画 一括キュー実行バナー -->
+          <div class="ai-queue-banner" id="aiQueueBanner">
+            <span id="aiQueueBannerText">✨ AI計画実行中：STEP 1 / 2</span>
+            <button type="button" class="stat-edit-btn" style="margin-top:0; padding: 3px 9px;" data-action="cancel-ai-queue">キュー解除</button>
+          </div>
+
           <div class="mode-toggle-tabs">
             <button type="button" class="mode-tab-btn active" id="tabTimer" data-action="set-timer-mode" data-mode="timer">⏱ タイマー</button>
             <button type="button" class="mode-tab-btn" id="tabStopwatch" data-action="set-timer-mode" data-mode="stopwatch">⏱️ ストップウォッチ</button>
@@ -2432,6 +2618,14 @@
               <label for="breakMinInput">休憩 (分)</label>
               <input type="number" id="breakMinInput" value="5" min="1" max="60">
             </div>
+          </div>
+
+          <!-- ポモドーロ自動サイクル & セット数カウンター -->
+          <div class="pomodoro-meta-bar" id="pomodoroMetaBar">
+            <button type="button" class="auto-cycle-toggle" id="autoCycleToggleBtn" data-action="toggle-auto-cycle">
+              🔄 自動連続: OFF
+            </button>
+            <span class="pomodoro-count-pill" id="todayPomodoroCountPill">🔥 今日 0セット完了</span>
           </div>
 
           <div class="timer-subject-selector" id="modeBadge">
@@ -2469,22 +2663,28 @@
         <section class="card todo-card" aria-label="やるべきことリスト">
           <div class="todo-card-header">
             <h2>📋 やるべきこと</h2>
-            <span class="active-subject-pill" id="todoSubjectBadge">国語のタスク</span>
+            <div class="todo-header-actions">
+              <button type="button" class="stat-edit-btn" id="clearCompletedTodosBtn" style="margin-top:0; display:none;" data-action="clear-completed-todos" title="完了済みタスクをまとめて削除">🧹 完了整理</button>
+              <span class="active-subject-pill" id="todoSubjectBadge">国語のタスク</span>
+            </div>
           </div>
 
           <!-- 3列×2行 教科ボタン -->
-          <div class="subject-tabs" id="subjectTabsContainer">
-            <button type="button" class="subject-tab active" data-action="select-subject" data-subject="国語"><span class="subject-dot" style="background:#ef4444"></span><span>国語</span></button>
-            <button type="button" class="subject-tab" data-action="select-subject" data-subject="数学"><span class="subject-dot" style="background:#3b82f6"></span><span>数学</span></button>
-            <button type="button" class="subject-tab" data-action="select-subject" data-subject="英語"><span class="subject-dot" style="background:#10b981"></span><span>英語</span></button>
-            <button type="button" class="subject-tab" data-action="select-subject" data-subject="理科"><span class="subject-dot" style="background:#f59e0b"></span><span>理科</span></button>
-            <button type="button" class="subject-tab" data-action="select-subject" data-subject="社会"><span class="subject-dot" style="background:#8b5cf6"></span><span>社会</span></button>
-            <button type="button" class="subject-tab" data-action="select-subject" data-subject="その他"><span class="subject-dot" style="background:#64748b"></span><span>その他</span></button>
-          </div>
+          <div class="subject-tabs" id="subjectTabsContainer"></div>
 
           <div class="todo-input-group">
             <input type="text" id="todoInput" placeholder="タスクを入力してEnter...">
             <button type="button" class="btn btn-primary" style="flex: 0 0 auto; padding: 10px 16px;" data-action="add-todo">追加</button>
+          </div>
+
+          <!-- タスク目標時間ワンタップ付与チップ -->
+          <div class="todo-est-chips" id="todoEstChips">
+            <span style="font-size: 0.72rem; font-weight: 700; color: var(--sub-text);">⏱ 目安時間：</span>
+            <button type="button" class="todo-est-chip active" data-action="select-todo-est" data-est="0">なし</button>
+            <button type="button" class="todo-est-chip" data-action="select-todo-est" data-est="15">15分</button>
+            <button type="button" class="todo-est-chip" data-action="select-todo-est" data-est="30">30分</button>
+            <button type="button" class="todo-est-chip" data-action="select-todo-est" data-est="45">45分</button>
+            <button type="button" class="todo-est-chip" data-action="select-todo-est" data-est="60">60分</button>
           </div>
 
           <ul class="todo-list" id="todoList"></ul>
@@ -2502,7 +2702,10 @@
         </button>
         <button type="button" class="nav-btn" data-action="navigate" data-target="page-stats">
           <div class="nav-btn-content">
-            <span class="nav-btn-title">📊 勉強時間のきろく</span>
+            <div class="nav-btn-title-row">
+              <span class="nav-btn-title">📊 勉強時間のきろく</span>
+              <span class="streak-pill-badge" id="todayStreakBadge">🔥 今日 0分・0日連続！</span>
+            </div>
             <span class="nav-btn-sub">教科別グラフ・週間推移・記録の修正</span>
           </div>
           <span class="nav-btn-icon">➔</span>
@@ -2550,7 +2753,10 @@
             </div>
           </div>
           <div class="chart-box">
-            <h3>直近7日間の学習推移（分）</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 10px; gap: 6px; flex-wrap: wrap;">
+              <h3 style="margin-bottom: 0;">直近7日間の学習推移（分）</h3>
+              <span id="weeklyGoalLineLegend" style="display: none; font-size: 0.72rem; font-weight: 800; color: var(--accent);">┄ 1日目標ライン</span>
+            </div>
             <div class="chart-wrapper" style="max-width: 100%;">
               <canvas id="weeklyChart"></canvas>
             </div>
@@ -2602,9 +2808,21 @@
           <h3 id="displayTitle" style="color: var(--primary); font-size: 1.15rem; font-weight: 800;"></h3>
           <p id="displayDetails" style="margin-top: 5px; color: var(--sub-text); font-size: 0.85rem;"></p>
           <div class="goal-pace-badges" id="displayPaceBadges"></div>
+
+          <!-- 今日あと何分やればペース通りかリアルタイム進捗バー -->
+          <div style="margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--card-bg); border: 1.5px solid var(--primary); text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 0.84rem; font-weight: 800; margin-bottom: 6px;">
+              <span id="todayQuotaStatusText" style="color: var(--primary);">🔥 今日あと 0分 でノルマ達成！</span>
+              <span id="todayQuotaSubText" style="font-size: 0.76rem; color: var(--sub-text);">今日 0分 / 目安 0分</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="todayQuotaFill" style="width: 0%;"></div>
+            </div>
+          </div>
+
           <div style="margin-top: 12px; text-align: left;">
             <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px;">
-              <span>現在の累計達成状況</span>
+              <span>期間全体の累計達成状況</span>
               <span id="goalCardProgressText" style="color: var(--primary);">0.0時間 / 20時間（0%）</span>
             </div>
             <div class="progress-track">
@@ -2622,6 +2840,9 @@
           <div class="lab-title-group">
             <h2 style="font-weight: 800; font-size: 1.25rem;">🧠 暗記・弱点ラボ</h2>
             <span class="active-subject-pill" id="labSubjectBadge">国語モード</span>
+            <button type="button" class="lab-mini-timer-btn" id="labMiniTimerBtn" data-action="toggle-lab-mini-timer">
+              ⏱ 15分計測しながら暗記
+            </button>
           </div>
           <div class="lab-inline-pills">
             <span class="lab-stat-pill" id="labPillCards">🃏 0枚 / 習得 0</span>
@@ -2725,7 +2946,7 @@
             </div>
 
             <div class="quiz-question-card">
-              <div style="font-size: 0.72rem; font-weight: 800; color: var(--sub-text); margin-bottom: 4px;">次の意味・答えとして正しいものを選択</div>
+              <div style="font-size: 0.72rem; font-weight: 800; color: var(--sub-text); margin-bottom: 4px;" id="quizDirectionHint">次の意味・答えとして正しいものを選択</div>
               <div class="quiz-question-text" id="quizQuestionText">問題文</div>
             </div>
 
@@ -2802,7 +3023,7 @@
     </section>
 
     <!-- =========================================================================
-         2. 「ヘルプ・保存」縦長スクロール廃止 ＆ タブ切り替え1画面化（page-help）
+         「ヘルプ・保存」縦長スクロール廃止 ＆ 1行タブ切り替え1画面化（page-help）
          ========================================================================= -->
     <section class="page" id="page-help" aria-label="使い方図解ガイドとデータ保存">
       <div class="card">
@@ -2814,12 +3035,12 @@
           <span class="active-subject-pill" style="border-color: var(--primary); color: var(--primary); background: var(--primary-light);">1画面タブ表示</span>
         </div>
 
-        <!-- タブ切り替えピルバー -->
+        <!-- タブ切り替えピルバー（全5タブ1行統一） -->
         <div class="help-tab-bar" role="tablist" aria-label="ヘルプタブ">
-          <button type="button" class="help-tab-btn active" data-action="select-help-tab" data-help-tab="quickstart">🚀 3ステップ基本の流れ</button>
-          <button type="button" class="help-tab-btn" data-action="select-help-tab" data-help-tab="timer">⏱ 計測・タスク・環境音</button>
-          <button type="button" class="help-tab-btn" data-action="select-help-tab" data-help-tab="lab">🧠 暗記・ミニテスト・弱点ラボ</button>
-          <button type="button" class="help-tab-btn" data-action="select-help-tab" data-help-tab="ai">✨ AI計画・目標・着せ替え</button>
+          <button type="button" class="help-tab-btn active" data-action="select-help-tab" data-help-tab="quickstart">🚀 3ステップ基本</button>
+          <button type="button" class="help-tab-btn" data-action="select-help-tab" data-help-tab="timer">⏱ 計測・タスク・音</button>
+          <button type="button" class="help-tab-btn" data-action="select-help-tab" data-help-tab="lab">🧠 暗記・4択・弱点</button>
+          <button type="button" class="help-tab-btn" data-action="select-help-tab" data-help-tab="ai">✨ AI計画・目標・色</button>
           <button type="button" class="help-tab-btn" data-action="select-help-tab" data-help-tab="backup">💾 データ保存・復元</button>
         </div>
 
@@ -2840,7 +3061,7 @@
                   <circle cx="21" cy="47.5" r="4" fill="var(--primary)" />
                   <text x="32" y="51" fill="var(--text)" font-size="9" font-weight="800">単語帳 p.10〜20（集中対象）</text>
                   <rect x="8" y="65" width="174" height="21" rx="8" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1" />
-                  <text x="21" y="78" fill="var(--sub-text)" font-size="8.5" font-weight="700">□ ワーク問題演習</text>
+                  <text x="21" y="78" fill="var(--sub-text)" font-size="8.5" font-weight="700">□ ワーク問題演習 [目安 30分]</text>
                 </svg>
               </div>
               <h4>1. 教科とタスクを選ぶ</h4>
@@ -2857,11 +3078,11 @@
                   <rect x="106" y="18" width="74" height="23" rx="11.5" fill="var(--primary)" />
                   <text x="143" y="33" text-anchor="middle" fill="var(--primary-text)" font-size="9" font-weight="800">▶ スタート</text>
                   <rect x="106" y="49" width="74" height="23" rx="11.5" fill="var(--break-light)" stroke="var(--break-color)" stroke-width="1.5" />
-                  <text x="143" y="64" text-anchor="middle" fill="var(--break-color)" font-size="8.5" font-weight="800">🎶 癒やしBGM</text>
+                  <text x="143" y="64" text-anchor="middle" fill="var(--break-color)" font-size="8.5" font-weight="800">🔄 自動連続</text>
                 </svg>
               </div>
               <h4>2. タイマーで集中計測</h4>
-              <p>スタートを押すと計測開始！環境音・BGMも自動再生され、終了後に学習時間が自動記録されます。</p>
+              <p>スタートを押すと計測開始！ポモドーロ自動連続やBGM再生にも対応しています。</p>
             </div>
 
             <div class="quickstart-card">
@@ -2876,11 +3097,11 @@
                   <rect x="94" y="22" width="42" height="12" rx="6" fill="var(--primary-light)" />
                   <text x="115" y="30" text-anchor="middle" fill="var(--primary)" font-size="7" font-weight="800">2カラムラボ</text>
                   <text x="132" y="52" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="800">問題 ⇄ 答え</text>
-                  <text x="132" y="68" text-anchor="middle" fill="var(--accent)" font-size="7.5" font-weight="700">📌 弱点ストック</text>
+                  <text x="132" y="68" text-anchor="middle" fill="var(--accent)" font-size="7.5" font-weight="700">🃏 弱点→カード化</text>
                 </svg>
               </div>
               <h4>3. 分析・4択テスト & 弱点復習</h4>
-              <p>「きろく」で頑張りを可視化し、「暗記・弱点ラボ」の4択クイズや弱点ノートで復習します。</p>
+              <p>「きろく」で目標ラインと比較し、「暗記・弱点ラボ」の4択クイズや弱点ノートで復習します。</p>
             </div>
           </div>
         </div>
@@ -2893,16 +3114,16 @@
                 <svg width="160" height="92" viewBox="0 0 160 92" fill="none">
                   <rect x="14" y="6" width="132" height="20" rx="10" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1.5" />
                   <rect x="17" y="9" width="60" height="14" rx="7" fill="var(--primary)" />
-                  <text x="47" y="19" text-anchor="middle" fill="var(--primary-text)" font-size="7.5" font-weight="800">タイマー</text>
-                  <text x="110" y="19" text-anchor="middle" fill="var(--sub-text)" font-size="7.5" font-weight="700">ストップW</text>
+                  <text x="47" y="19" text-anchor="middle" fill="var(--primary-text)" font-size="7.5" font-weight="800">🔄 自動連続</text>
+                  <text x="110" y="19" text-anchor="middle" fill="var(--sub-text)" font-size="7.5" font-weight="700">🔥 2セット完了</text>
                   <circle cx="80" cy="59" r="23" stroke="var(--ring-bg)" stroke-width="5" />
                   <path d="M80 36 A 23 23 0 1 1 59 69" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" />
                   <text x="80" y="63" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="800">25:00</text>
                 </svg>
               </div>
               <div class="help-content">
-                <h4>1. タイマー & ストップウォッチ</h4>
-                <p>カウントダウンと自由計測を切替可能。計測中に画面を閉じたり他アプリへ移ったりしても、復帰時に経過時間を自動復元します。</p>
+                <h4>1. ポモドーロ自動連続 & バックグラウンド復帰</h4>
+                <p>「🔄 自動連続: ON」にすると25分集中→5分休憩→次の集中へ自動で切り替わります。画面を閉じても復帰時に経過時間を自動復元します。</p>
               </div>
             </div>
 
@@ -2912,14 +3133,14 @@
                   <rect x="10" y="10" width="140" height="31" rx="9" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="1.5" />
                   <rect x="17" y="18" width="44" height="14" rx="5" fill="var(--primary)" />
                   <text x="39" y="28" text-anchor="middle" fill="var(--primary-text)" font-size="7.5" font-weight="800">集中対象</text>
-                  <text x="67" y="28" fill="var(--text)" font-size="8.5" font-weight="800">英語長文 1題</text>
+                  <text x="67" y="28" fill="var(--text)" font-size="8.5" font-weight="800">英語長文 [目安30分]</text>
                   <rect x="10" y="50" width="140" height="30" rx="9" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1" />
-                  <text x="20" y="68" fill="var(--sub-text)" font-size="8.5" font-weight="700">☑ 漢字プリント（完了）</text>
+                  <text x="20" y="68" fill="var(--sub-text)" font-size="8.5" font-weight="700">☑ 漢字プリント（🧹 完了整理）</text>
                 </svg>
               </div>
               <div class="help-content">
-                <h4>2. 教科別Todo & 課題時間記録</h4>
-                <p>タスクをタップして「集中対象」に選ぶと、その課題にかけた時間も個別バッジで記録。未選択時は教科全体として加算されます。</p>
+                <h4>2. 目安時間付きTodo & 完了整理</h4>
+                <p>タスク追加時に「15分〜60分」の目安時間チップを付与可能。完了したタスクは右上の「🧹 完了整理」ボタンで一括削除できます。</p>
               </div>
             </div>
 
@@ -2951,9 +3172,9 @@
               <div class="help-mock-illustration">
                 <svg width="160" height="92" viewBox="0 0 160 92" fill="none">
                   <rect x="10" y="10" width="76" height="72" rx="10" fill="var(--input-bg)" stroke="var(--primary)" stroke-width="1.5" />
-                  <text x="48" y="42" text-anchor="middle" fill="var(--text)" font-size="8.5" font-weight="800">問題 ⇄ 答え</text>
-                  <rect x="18" y="56" width="60" height="14" rx="5" fill="var(--break-light)" />
-                  <text x="48" y="66" text-anchor="middle" fill="var(--break-color)" font-size="7" font-weight="800">3択で優先度調整</text>
+                  <text x="48" y="38" text-anchor="middle" fill="var(--text)" font-size="8" font-weight="800">表→裏 ⇄ 裏→表</text>
+                  <rect x="18" y="54" width="60" height="14" rx="5" fill="var(--break-light)" />
+                  <text x="48" y="64" text-anchor="middle" fill="var(--break-color)" font-size="7" font-weight="800">⏱ 15分暗記タイマー</text>
                   <rect x="94" y="10" width="56" height="72" rx="10" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1" />
                   <rect x="100" y="18" width="44" height="14" rx="5" fill="var(--primary)" />
                   <text x="122" y="28" text-anchor="middle" fill="var(--primary-text)" font-size="7" font-weight="800">＋1枚追加</text>
@@ -2964,8 +3185,8 @@
                 </svg>
               </div>
               <div class="help-content">
-                <h4>4. 2カラム忘却曲線カード & フォルダ分け</h4>
-                <p>左でカードを解きながら右で追加・一括インポート・整理が可能。「＋ フォルダ追加」で学年やテスト範囲ごとに絞り込み出題できます。</p>
+                <h4>4. 出題方向切替 & ラボ内ミニタイマー</h4>
+                <p>「表→裏 ⇄ 裏→表」の逆方向出題や、ラボ上部「⏱ 15分計測しながら暗記」で画面を移動せずそのまま学習時間を記録できます。</p>
               </div>
             </div>
 
@@ -2977,14 +3198,14 @@
                   <rect x="12" y="36" width="65" height="21" rx="7" fill="var(--break-light)" stroke="var(--break-color)" stroke-width="1.5" />
                   <text x="44" y="49" text-anchor="middle" fill="var(--break-color)" font-size="7.5" font-weight="800">A. 正解！</text>
                   <rect x="83" y="36" width="65" height="21" rx="7" fill="var(--input-bg)" stroke="var(--card-border)" />
-                  <text x="115" y="49" text-anchor="middle" fill="var(--sub-text)" font-size="7.5" font-weight="700">B. 選択肢</text>
+                  <text x="115" y="49" text-anchor="middle" fill="var(--sub-text)" font-size="7.5" font-weight="700">B. ひっかけ</text>
                   <rect x="12" y="63" width="136" height="20" rx="10" fill="var(--primary)" />
                   <text x="80" y="76" text-anchor="middle" fill="var(--primary-text)" font-size="7.5" font-weight="800">📌 誤答を弱点ノートへ一括送信</text>
                 </svg>
               </div>
               <div class="help-content">
                 <h4>5. ミニテスト（4択クイズ＆60秒TA）</h4>
-                <p>登録カードから4択問題を自動生成。じっくり10問モードと60秒タイムアタックで遊べ、間違えた問題はワンタップで弱点ノートへ送れます。</p>
+                <p>登録カードから4択問題を自動生成。じっくり10問と60秒タイムアタックで遊べ、間違えた問題はワンタップで弱点ノートへ送れます。</p>
               </div>
             </div>
 
@@ -2997,12 +3218,12 @@
                   <text x="48" y="25" text-anchor="middle" fill="var(--primary)" font-size="7" font-weight="800">📌 二次関数</text>
                   <text x="22" y="42" fill="var(--text)" font-size="8" font-weight="700">💡 軸と定義域で場合分け</text>
                   <rect x="12" y="62" width="136" height="21" rx="10.5" fill="var(--primary)" />
-                  <text x="80" y="76" text-anchor="middle" fill="var(--primary-text)" font-size="7.5" font-weight="800">⚡ 対策チップで0文字タップ記録</text>
+                  <text x="80" y="76" text-anchor="middle" fill="var(--primary-text)" font-size="7.5" font-weight="800">🃏 ワンタップで暗記カードへ変換</text>
                 </svg>
               </div>
               <div class="help-content">
-                <h4>6. 間違い直し・弱点ノート</h4>
-                <p>左で未克服リストを確認しつつ、右でフォルダと対策チップを選ぶだけで0文字入力でも即記録。カード画面からの転送にも対応しています。</p>
+                <h4>6. 弱点ノート ⇄ 暗記カード相互変換</h4>
+                <p>弱点ノートにストックした項目を「🃏 カード化」ボタンで即暗記カードに変換可能！間違い直しから反復暗記へシームレスに繋がります。</p>
               </div>
             </div>
           </div>
@@ -3021,14 +3242,14 @@
                   <rect x="120" y="10" width="46" height="18" rx="6" fill="var(--input-bg)" stroke="var(--card-border)" />
                   <text x="143" y="22" text-anchor="middle" fill="var(--sub-text)" font-size="8" font-weight="700">2時間</text>
                   <rect x="14" y="36" width="152" height="22" rx="8" fill="var(--input-bg)" stroke="var(--primary)" stroke-width="1.5" />
-                  <text x="22" y="50" fill="var(--text)" font-size="8" font-weight="800">STEP1 ● 数学（25分）タップで即セット</text>
+                  <text x="22" y="50" fill="var(--text)" font-size="8" font-weight="800">🚀 全セット順番に自動スタート</text>
                   <rect x="14" y="64" width="152" height="21" rx="8" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1" />
-                  <text x="22" y="77" fill="var(--sub-text)" font-size="8" font-weight="700">STEP2 ● 英語（25分）</text>
+                  <text x="22" y="77" fill="var(--sub-text)" font-size="8" font-weight="700">STEP1 数学 → STEP2 英語 自動移行</text>
                 </svg>
               </div>
               <div class="help-content">
-                <h4>7. 「今日なにやる？」ワンタップ自動計画AI</h4>
-                <p>ヘッダーの「✨ AI自動計画」から空き時間（30分〜3時間）を選ぶと、遅れている教科と未完了タスクを分析して最適なセットメニューを自動作成します。ステップをタップするとタイマーへ即セットされます。</p>
+                <h4>7. AI自動計画の「全セット一括キュー実行」</h4>
+                <p>ヘッダーの「✨ AI自動計画」から空き時間を選ぶと、遅れている教科と未完了タスクを分析して最適ルートを作成。「🚀 このメニューを順番にスタート」でSTEP1〜3を順番に自動進行できます。</p>
               </div>
             </div>
 
@@ -3037,7 +3258,7 @@
                 <svg width="180" height="92" viewBox="0 0 180 92" fill="none">
                   <rect x="14" y="12" width="152" height="12" rx="6" fill="var(--ring-bg)" />
                   <rect x="14" y="12" width="102" height="12" rx="6" fill="var(--primary)" />
-                  <text x="90" y="38" text-anchor="middle" fill="var(--primary)" font-size="8.5" font-weight="800">🎯 達成率 67% ・ 1日 1.5h</text>
+                  <text x="90" y="38" text-anchor="middle" fill="var(--primary)" font-size="8.5" font-weight="800">🔥 今日あと 35分 でノルマ達成！</text>
                   <circle cx="34" cy="66" r="10" fill="#4f46e5" />
                   <circle cx="62" cy="66" r="10" fill="#06b6d4" />
                   <circle cx="90" cy="66" r="10" fill="#2d6a4f" />
@@ -3046,9 +3267,9 @@
                 </svg>
               </div>
               <div class="help-content">
-                <h4>8. 目標・記録分析 & オリジナル着せ替えメーカー</h4>
-                <p>・<strong>🎯 目標 & 📊 きろく</strong>：必要ペース自動計算、円グラフ・週間推移、手動修正に対応。<br>
-                ・<strong>🎨 テーマ着せ替え</strong>：5種のプリセット＋カラーピッカーで背景・カード・ボタン色を自由カスタムできます。</p>
+                <h4>8. 今日のノルマ進捗・目標ライン & 自動コントラスト着せ替え</h4>
+                <p>・<strong>🎯 目標 & 📊 きろく</strong>：「今日あと◯分」のリアルタイム進捗と、7日間グラフへの1日目標点線表示に対応。<br>
+                ・<strong>🎨 着せ替えメーカー</strong>：文字コントラスト自動補正付きでどんな色でも読みやすくカスタムできます。</p>
               </div>
             </div>
           </div>
@@ -3159,14 +3380,14 @@
     </div>
   </div>
 
-  <!-- 3. 「テーマ着せ替え」モーダル：横広2カラム化 ＆ 大型「✕ 閉じる」ピルボタン -->
+  <!-- テーマ着せ替えモーダル：横広2カラム化 ＆ 大型「✕ 閉じる」ピルボタン -->
   <div class="modal-overlay" id="themeModal" data-action="close-modal-overlay" data-modal-id="themeModal">
     <div class="modal-card theme-modal-wide">
       <div class="modal-header-row">
         <div>
           <h2 style="font-weight: 800;">🎨 テーマ着せ替え & オリジナル作成</h2>
           <p style="font-size: 0.82rem; color: var(--sub-text); margin-top: 2px;">
-            左からプリセット6種を選ぶか、右のメーカーで自由な色にリアルタイム着せ替えできます。
+            左からプリセット6種を選ぶか、右のメーカーで自由な色にリアルタイム着せ替えできます（文字コントラスト自動補正付き）。
           </p>
         </div>
         <button type="button" class="modal-close-pill" data-action="close-modal" data-modal-id="themeModal">✕ 閉じる</button>
@@ -3246,7 +3467,7 @@
         <div class="custom-theme-maker">
           <div>
             <strong style="font-size: 0.88rem; display: block;">🖌️ オリジナル着せ替えメーカー</strong>
-            <span style="font-size: 0.72rem; color: var(--sub-text);">色を選ぶと即プレビュー反映されます</span>
+            <span style="font-size: 0.72rem; color: var(--sub-text);">明るい色・暗い色に合わせて文字色を自動補正します</span>
           </div>
           <div class="custom-color-stack">
             <label class="color-picker-item">
@@ -3364,9 +3585,14 @@
       <div class="ai-summary-banner" id="aiSummaryBanner">分析中...</div>
       <div class="ai-plan-list" id="aiPlanList"></div>
 
-      <button type="button" class="btn btn-primary" style="width: 100%;" data-action="apply-ai-plan-first">
-        ▶ 1セット目の設定でタイマーを準備
-      </button>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-secondary" style="flex: 1; min-width: 150px;" data-action="apply-ai-plan-first">
+          ▶ 1セット目だけセット
+        </button>
+        <button type="button" class="btn btn-primary" style="flex: 1.4; min-width: 190px;" data-action="start-ai-plan-queue">
+          🚀 このメニューを順番にスタート
+        </button>
+      </div>
     </div>
   </div>
 
@@ -3438,6 +3664,7 @@
         subjectSeconds: { '国語': 0, '数学': 0, '英語': 0, '理科': 0, '社会': 0, 'その他': 0 },
         dailyRecords: {},
         todos: { '国語': [], '数学': [], '英語': [], '理科': [], '社会': [], 'その他': [] },
+        selectedTodoEstMinutes: 0,
         currentSubject: '国語',
         selectedTaskIndex: null,
         savedGoal: null,
@@ -3450,11 +3677,20 @@
         },
         editingSubject: null,
 
+        // ポモドーロ自動サイクル & セット数カウンター
+        pomodoroAutoCycle: false,
+        pomodoroSetsByDate: {},
+
+        // AI計画一括キュー
+        aiPlanQueue: [],
+        aiPlanQueueIndex: 0,
+
         // 第3機能：暗記カード & 弱点ノート & 自由フォルダ
         flashcards: { '国語': [], '数学': [], '英語': [], '理科': [], '社会': [], 'その他': [] },
         weaknesses: { '国語': [], '数学': [], '英語': [], '理科': [], '社会': [], 'その他': [] },
         customTopics: { '国語': [], '数学': [], '英語': [], '理科': [], '社会': [], 'その他': [] },
         selectedLabTopic: 'すべて',
+        labReverseDirection: false, // false: 表面→裏面, true: 裏面→表面
         lastUsedUnits: { '国語': '', '数学': '', '英語': '', '理科': '', '社会': '', 'その他': '' },
         labActiveTab: 'cards',
         currentCardId: null,
@@ -3463,6 +3699,14 @@
         selectedCardIdsForDelete: new Set(),
         confirmDeleteAllArmed: false,
         confirmDeleteAllTimer: null,
+
+        // ラボ専用ミニタイマー（15分）
+        labMiniTimer: {
+          running: false,
+          secondsLeft: 15 * 60,
+          totalSeconds: 15 * 60,
+          intervalId: null
+        },
 
         // 🎮 ミニテストモード状態
         quizHighScore: 0,
@@ -3535,17 +3779,24 @@
         toast: document.getElementById('toast')
       };
 
-      // --- 色の明度判定・HEX→RGBA変換ユーティリティ ---
+      // --- 色の相対輝度計算・WCAG文字コントラスト自動補正ユーティリティ ---
       function hexToRgb(hex) {
         const clean = hex.replace('#', '');
         const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
         return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
       }
 
-      function isColorDark(hex) {
+      function getRelativeLuminance(hex) {
         const { r, g, b } = hexToRgb(hex);
-        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        return luminance < 0.5;
+        const toLinear = (c) => {
+          const v = c / 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+      }
+
+      function isColorDark(hex) {
+        return getRelativeLuminance(hex) < 0.35;
       }
 
       function rgbaFromHex(hex, alpha) {
@@ -3572,14 +3823,14 @@
         rootStyle.setProperty('--card-bg', colors.card);
         rootStyle.setProperty('--card-border', rgbaFromHex(colors.primary, 0.35));
         rootStyle.setProperty('--text', cardDark ? '#f8fafc' : '#0f172a');
-        rootStyle.setProperty('--sub-text', cardDark ? '#94a3b8' : '#475569');
+        rootStyle.setProperty('--sub-text', cardDark ? '#cbd5e1' : '#475569');
         rootStyle.setProperty('--primary', colors.primary);
         rootStyle.setProperty('--primary-hover', colors.primary);
         rootStyle.setProperty('--primary-text', primaryDark ? '#ffffff' : '#0f172a');
-        rootStyle.setProperty('--primary-light', rgbaFromHex(colors.primary, 0.15));
+        rootStyle.setProperty('--primary-light', rgbaFromHex(colors.primary, cardDark ? 0.24 : 0.14));
         rootStyle.setProperty('--accent', colors.accent);
-        rootStyle.setProperty('--input-bg', cardDark ? 'rgba(255,255,255,0.06)' : rgbaFromHex(colors.bg, 0.55));
-        rootStyle.setProperty('--input-border', rgbaFromHex(colors.primary, 0.3));
+        rootStyle.setProperty('--input-bg', cardDark ? 'rgba(255,255,255,0.08)' : rgbaFromHex(colors.bg, 0.55));
+        rootStyle.setProperty('--input-border', rgbaFromHex(colors.primary, 0.35));
         rootStyle.setProperty('--ring-bg', cardDark ? '#334155' : '#cbd5e1');
 
         THEME_META.custom.isDark = cardDark;
@@ -3822,6 +4073,49 @@
         } catch (e) {}
       }
 
+      // --- 今日の合計学習時間 & 連続学習日数 & ポモドーロセット数計算 ---
+      function calculateStreakDays() {
+        let streak = 0;
+        const todayKey = getDateString(0);
+        const hasToday = (state.dailyRecords[todayKey] || 0) > 0;
+        let offset = hasToday ? 0 : -1;
+
+        while (true) {
+          const key = getDateString(offset);
+          if ((state.dailyRecords[key] || 0) > 0) {
+            streak++;
+            offset--;
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function updateDailyStatusBadges() {
+        const todayKey = getDateString(0);
+        const todaySecs = state.dailyRecords[todayKey] || 0;
+        const todayMins = Math.floor(todaySecs / 60);
+        const streak = calculateStreakDays();
+
+        const streakBadge = document.getElementById('todayStreakBadge');
+        if (streakBadge) {
+          streakBadge.textContent = `🔥 今日 ${todayMins}分・${streak}日連続！`;
+        }
+
+        const todaySets = state.pomodoroSetsByDate[todayKey] || 0;
+        const setPill = document.getElementById('todayPomodoroCountPill');
+        if (setPill) {
+          setPill.textContent = `🔥 今日 ${todaySets}セット完了`;
+        }
+
+        const autoBtn = document.getElementById('autoCycleToggleBtn');
+        if (autoBtn) {
+          autoBtn.textContent = state.pomodoroAutoCycle ? '🔄 自動連続: ON' : '🔄 自動連続: OFF';
+          autoBtn.classList.toggle('active', state.pomodoroAutoCycle);
+        }
+      }
+
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -3833,6 +4127,8 @@
             customTopics: state.customTopics,
             lastUsedUnits: state.lastUsedUnits,
             quizHighScore: state.quizHighScore,
+            pomodoroAutoCycle: state.pomodoroAutoCycle,
+            pomodoroSetsByDate: state.pomodoroSetsByDate,
             soundSettings: {
               preset: state.soundPreset,
               volume: state.soundVolume,
@@ -3876,6 +4172,8 @@
           if (parsed.customTopics) Object.assign(state.customTopics, parsed.customTopics);
           if (parsed.lastUsedUnits) Object.assign(state.lastUsedUnits, parsed.lastUsedUnits);
           if (typeof parsed.quizHighScore === 'number') state.quizHighScore = parsed.quizHighScore;
+          if (typeof parsed.pomodoroAutoCycle === 'boolean') state.pomodoroAutoCycle = parsed.pomodoroAutoCycle;
+          if (parsed.pomodoroSetsByDate) state.pomodoroSetsByDate = parsed.pomodoroSetsByDate;
           if (parsed.customThemeColors) Object.assign(state.customThemeColors, parsed.customThemeColors);
           if (parsed.soundSettings) {
             state.soundPreset = parsed.soundSettings.preset || 'none';
@@ -3909,6 +4207,8 @@
           weaknesses: state.weaknesses,
           customTopics: state.customTopics,
           quizHighScore: state.quizHighScore,
+          pomodoroAutoCycle: state.pomodoroAutoCycle,
+          pomodoroSetsByDate: state.pomodoroSetsByDate,
           savedGoal: state.savedGoal,
           theme: state.theme,
           customThemeColors: state.customThemeColors
@@ -3937,6 +4237,8 @@
             if (imported.weaknesses) Object.assign(state.weaknesses, imported.weaknesses);
             if (imported.customTopics) Object.assign(state.customTopics, imported.customTopics);
             if (typeof imported.quizHighScore === 'number') state.quizHighScore = imported.quizHighScore;
+            if (typeof imported.pomodoroAutoCycle === 'boolean') state.pomodoroAutoCycle = imported.pomodoroAutoCycle;
+            if (imported.pomodoroSetsByDate) state.pomodoroSetsByDate = imported.pomodoroSetsByDate;
             if (imported.customThemeColors) Object.assign(state.customThemeColors, imported.customThemeColors);
             if (imported.theme && THEME_META[imported.theme]) {
               applyTheme(imported.theme, true);
@@ -3953,6 +4255,7 @@
             updateAllCharts();
             updateGoalPacePreview();
             updateGoalProgressUI();
+            updateDailyStatusBadges();
             showToast('📤 データを無事に復元しました！');
           } catch (err) {
             showToast('⚠️ ファイルの読み込みに失敗しました');
@@ -4068,12 +4371,11 @@
       }
 
       function playChillChordProgression(ctx, masterGain) {
-        // おしゃれなカフェ風チル和音進行（Fmaj7 -> Em7 -> Dm7 -> Cmaj7）
         const chords = [
-          [174.61, 220.00, 261.63, 329.63], // Fmaj7 (F3, A3, C4, E4)
-          [164.81, 196.00, 246.94, 293.66], // Em7   (E3, G3, B3, D4)
-          [146.83, 174.61, 220.00, 261.63], // Dm7   (D3, F3, A3, C4)
-          [130.81, 196.00, 246.94, 329.63]  // Cmaj7 (C3, G3, B3, E4)
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [164.81, 196.00, 246.94, 293.66], // Em7
+          [146.83, 174.61, 220.00, 261.63], // Dm7
+          [130.81, 196.00, 246.94, 329.63]  // Cmaj7
         ];
         let step = 0;
 
@@ -4090,7 +4392,6 @@
             const filter = ctx.createBiquadFilter();
             const env = ctx.createGain();
 
-            // 温かみのあるエレピ風の三角波＋倍音サイン波
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(freq, now + idx * 0.045);
 
@@ -4126,7 +4427,6 @@
       }
 
       function playMusicBoxMelody(ctx, masterGain) {
-        // どの順番で鳴っても絶対に不協和音にならない「ヨナ抜き音階」（C5, D5, E5, G5, A5, C6, D6, E6）
         const pentatonicNotes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
         let prevIndex = 2;
         let beatCount = 0;
@@ -4134,10 +4434,8 @@
         const triggerNote = () => {
           if (!state.masterAmbientGain) return;
           beatCount++;
-          // 4拍に1回ほど優しい余白（休符）を入れて心地よい間を作る
           if (beatCount % 5 === 0 && Math.random() < 0.55) return;
 
-          // 隣接音へ滑らかに移動しやすいステップ選択
           const stepOptions = [-2, -1, -1, 1, 1, 2];
           const delta = stepOptions[Math.floor(Math.random() * stepOptions.length)];
           let nextIndex = prevIndex + delta;
@@ -4149,7 +4447,6 @@
           const now = ctx.currentTime;
           const decay = 2.2;
 
-          // オルゴール特有の澄んだ基音＋高次倍音のキラメキ
           const osc1 = ctx.createOscillator();
           const osc2 = ctx.createOscillator();
           const env1 = ctx.createGain();
@@ -4311,6 +4608,50 @@
         if (syncCheck) syncCheck.checked = state.soundSyncWithTimer;
       }
 
+      // --- ラボ専用ミニタイマー（15分） ---
+      function toggleLabMiniTimer() {
+        const mt = state.labMiniTimer;
+        const btn = document.getElementById('labMiniTimerBtn');
+        if (!btn) return;
+
+        if (mt.running) {
+          clearInterval(mt.intervalId);
+          mt.running = false;
+          mt.secondsLeft = mt.totalSeconds;
+          btn.classList.remove('running');
+          btn.textContent = '⏱ 15分計測しながら暗記';
+          showToast('⏹ ラボミニタイマーを停止しました');
+          return;
+        }
+
+        mt.running = true;
+        mt.secondsLeft = mt.totalSeconds;
+        btn.classList.add('running');
+        const updateBtnLabel = () => {
+          const m = Math.floor(mt.secondsLeft / 60).toString().padStart(2, '0');
+          const s = (mt.secondsLeft % 60).toString().padStart(2, '0');
+          btn.textContent = `🔥 暗記計測中 ${m}:${s}（タップで停止）`;
+        };
+        updateBtnLabel();
+        showToast(`⏱ ${state.currentSubject}の暗記15分タイマーを開始しました！`);
+
+        mt.intervalId = setInterval(() => {
+          mt.secondsLeft--;
+          if (mt.secondsLeft > 0) {
+            updateBtnLabel();
+          } else {
+            clearInterval(mt.intervalId);
+            mt.running = false;
+            mt.secondsLeft = mt.totalSeconds;
+            btn.classList.remove('running');
+            btn.textContent = '⏱ 15分計測しながら暗記';
+            playAlarmSound();
+            recordStudySeconds(mt.totalSeconds);
+            showToast(`🎉 暗記ラボ15分完了！${state.currentSubject}に15分加算しました`);
+          }
+        }, 1000);
+      }
+
       // --- 🧠 忘却曲線フラッシュカード & 🎮 ミニテスト & ❌ 弱点ノート ロジック ---
       function getFilteredFlashcards(subject) {
         const allCards = state.flashcards[subject] || [];
@@ -4325,7 +4666,7 @@
         if (!barEl) return;
 
         const allActive = state.selectedLabTopic === 'すべて' ? 'active' : '';
-        let html = `<span class="lab-topic-label">📂 フォルダ：</span>`;
+        let html = `<div class="lab-topic-left"><span class="lab-topic-label">📂 フォルダ：</span>`;
         html += `<button type="button" class="topic-chip ${allActive}" data-action="select-lab-topic" data-topic="すべて">すべて</button>`;
 
         customs.forEach(t => {
@@ -4338,7 +4679,12 @@
           `;
         });
 
-        html += `<button type="button" class="topic-chip-add" data-action="open-add-topic-modal">＋ フォルダ追加</button>`;
+        html += `<button type="button" class="topic-chip-add" data-action="open-add-topic-modal">＋ フォルダ追加</button></div>`;
+
+        const dirLabel = state.labReverseDirection ? '⇄ 出題：裏面→表面' : '⇄ 出題：表面→裏面';
+        const dirClass = state.labReverseDirection ? 'reversed' : '';
+        html += `<button type="button" class="direction-toggle-btn ${dirClass}" data-action="toggle-lab-direction">${dirLabel}</button>`;
+
         barEl.innerHTML = html;
       }
 
@@ -4401,7 +4747,7 @@
         return pool[0];
       }
 
-      // --- 🎮 ミニテストモード実装 ---
+      // --- 🎮 ミニテストモード実装（出題方向反転対応） ---
       function abortQuizSilently() {
         clearInterval(state.quizState.timerId);
         state.quizState.active = false;
@@ -4411,6 +4757,10 @@
       function buildQuizQuestions(subject, mode) {
         const filtered = getFilteredFlashcards(subject);
         if (filtered.length < 2) return null;
+
+        const isRev = state.labReverseDirection;
+        const getPromptText = (c) => isRev ? c.back : c.front;
+        const getAnswerText = (c) => isRev ? c.front : c.back;
 
         const cleanOptionText = (str) => {
           if (!str) return '';
@@ -4492,7 +4842,8 @@
         const targetCards = mode === 'standard' ? weightedPool.slice(0, 10) : weightedPool;
 
         return targetCards.map(card => {
-          const cleanCorrect = cleanOptionText(card.back);
+          const promptText = getPromptText(card);
+          const cleanCorrect = cleanOptionText(getAnswerText(card));
           const distractors = [];
 
           const mutated = generateMutatedDistractors(cleanCorrect);
@@ -4513,7 +4864,7 @@
 
           const collectFromPool = (pool) => {
             const scored = pool
-              .map(c => cleanOptionText(c.back))
+              .map(c => cleanOptionText(getAnswerText(c)))
               .filter(txt => txt && txt !== cleanCorrect && !distractors.includes(txt))
               .map(txt => ({ txt, score: scoreSimilarity(txt) }))
               .sort((a, b) => b.score - a.score);
@@ -4538,7 +4889,7 @@
             ...distractors.map(d => ({ text: d, isCorrect: false }))
           ].sort(() => Math.random() - 0.5);
 
-          return { card, options };
+          return { card, promptText, options };
         });
       }
 
@@ -4622,7 +4973,13 @@
         updateQuizHud();
 
         const currentQ = qs.questions[qs.currentIndex];
-        document.getElementById('quizQuestionText').textContent = currentQ.card.front;
+        const dirHint = document.getElementById('quizDirectionHint');
+        if (dirHint) {
+          dirHint.textContent = state.labReverseDirection
+            ? '【逆方向モード】この意味・説明に対応する用語・表面を選択'
+            : '次の意味・答えとして正しいものを選択';
+        }
+        document.getElementById('quizQuestionText').textContent = currentQ.promptText;
 
         const labels = ['A', 'B', 'C', 'D'];
         document.getElementById('quizChoicesGrid').innerHTML = currentQ.options.map((opt, idx) => `
@@ -4741,8 +5098,9 @@
             topic: card.topic || (state.selectedLabTopic !== 'すべて' ? state.selectedLabTopic : ''),
             unit: card.front,
             cause: '原因：公式・知識不足',
-            solution: `4択テスト誤答 ／ 正解：${card.back}`,
-            resolved: false
+            solution: card.back,
+            resolved: false,
+            convertedToCard: true
           });
         });
 
@@ -4785,8 +5143,9 @@
         if (highBadge) highBadge.textContent = `ハイスコア: ${state.quizHighScore}問`;
         const countHint = document.getElementById('quizCardCountHint');
         if (countHint) {
+          const dirText = state.labReverseDirection ? '【裏面→表面モード】' : '【表面→裏面モード】';
           countHint.textContent = cards.length >= 2
-            ? `対象カード ${cards.length}枚 から4択問題を自動生成します（間違えた問題は優先度UP！）`
+            ? `${dirText} 対象カード ${cards.length}枚 から4択問題を自動生成します`
             : `※テストを始めるには、まず「忘却曲線カード」で2枚以上カードを登録してください（現在 ${cards.length}枚）`;
         }
         if (!state.quizState.active && document.getElementById('quizResultView').style.display !== 'block') {
@@ -4853,16 +5212,20 @@
           const masteryLabel = (activeCard.level || 0) >= 2 ? '✨ 習得済' : (activeCard.weight || 3) >= 5 ? '🔥 要復習' : '📖 学習中';
           levelPill.textContent = `${masteryLabel}（優先度:${activeCard.weight || 3}）`;
 
+          const isRev = state.labReverseDirection;
+          const questionContent = isRev ? activeCard.back : activeCard.front;
+          const answerContent = isRev ? activeCard.front : activeCard.back;
+
           if (!state.isCardFlipped) {
-            sidePill.textContent = '問題（表面）';
+            sidePill.textContent = isRev ? '問題（裏面から出題）' : '問題（表面）';
             sidePill.classList.remove('back');
-            cardText.textContent = activeCard.front;
+            cardText.textContent = questionContent;
             cardHint.textContent = 'タップして答えを表示';
             ratingRow.style.display = 'none';
           } else {
-            sidePill.textContent = '答え（裏面）';
+            sidePill.textContent = isRev ? '答え（表面）' : '答え（裏面）';
             sidePill.classList.add('back');
-            cardText.textContent = activeCard.back;
+            cardText.textContent = answerContent;
             cardHint.textContent = '理解度を3択から選んで次の問題へ';
             ratingRow.style.display = 'grid';
           }
@@ -4895,6 +5258,9 @@
                 <div class="weakness-solution">💡 ${escapeHtml(item.solution)}</div>
               </div>
               <div style="display: flex; flex-direction: column; gap: 5px; flex-shrink: 0;">
+                <button type="button" class="stat-edit-btn" style="margin-top:0; border-color: var(--primary); color: var(--primary);" data-action="convert-weakness-to-card" data-index="${item.idx}">
+                  ${item.convertedToCard ? '🃏 再追加' : '🃏 カード化'}
+                </button>
                 <button type="button" class="stat-edit-btn" style="margin-top:0;" data-action="toggle-weakness" data-index="${item.idx}">
                   ${item.resolved ? '↩ 戻す' : '✅ 克服'}
                 </button>
@@ -4903,6 +5269,31 @@
             </div>
           `).join('');
         }
+      }
+
+      // 弱点ノートからワンタップで暗記カード化
+      function convertWeaknessToFlashcard(index) {
+        const sub = state.currentSubject;
+        const item = state.weaknesses[sub][index];
+        if (!item) return;
+
+        const front = item.unit || `${sub}の弱点ポイント`;
+        const back = item.solution.replace(/^答え：/, '');
+
+        const newCard = {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          topic: item.topic || (state.selectedLabTopic !== 'すべて' ? state.selectedLabTopic : ''),
+          front,
+          back,
+          weight: 5,
+          level: 0
+        };
+        state.flashcards[sub].push(newCard);
+        state.currentCardId = newCard.id;
+        item.convertedToCard = true;
+        saveState();
+        renderLabView();
+        showToast('🃏 弱点項目を暗記カードへ変換しました！');
       }
 
       // --- 📋 カード一覧・まとめて削除モーダル描画＆操作 ---
@@ -5092,7 +5483,8 @@
           unit: card.front,
           cause: '原因：公式・知識不足',
           solution: `答え：${card.back}`,
-          resolved: false
+          resolved: false,
+          convertedToCard: true
         });
         saveState();
         renderLabView();
@@ -5238,7 +5630,8 @@
           unit,
           cause,
           solution,
-          resolved: false
+          resolved: false,
+          convertedToCard: false
         });
 
         unitEl.value = '';
@@ -5253,6 +5646,11 @@
 
       function renderTodos() {
         const currentList = state.todos[state.currentSubject] || [];
+        const hasCompleted = currentList.some(t => t.completed);
+        const clearBtn = document.getElementById('clearCompletedTodosBtn');
+        if (clearBtn) {
+          clearBtn.style.display = hasCompleted ? 'inline-flex' : 'none';
+        }
 
         if (currentList.length === 0) {
           dom.todoList.innerHTML = `
@@ -5269,7 +5667,16 @@
         dom.todoList.innerHTML = currentList.map((todo, index) => {
           const isSelected = state.selectedTaskIndex === index;
           const taskMins = Math.floor((todo.seconds || 0) / 60);
-          const timeBadgeHtml = taskMins > 0 ? `<span class="task-time-badge">⏱ ${taskMins}分</span>` : '';
+          const estMins = todo.estMinutes || 0;
+
+          let timeBadgeHtml = '';
+          if (estMins > 0 && taskMins > 0) {
+            timeBadgeHtml = `<span class="task-time-badge">⏱ ${taskMins}分 / 目安${estMins}分</span>`;
+          } else if (estMins > 0) {
+            timeBadgeHtml = `<span class="task-time-badge">🎯 目安 ${estMins}分</span>`;
+          } else if (taskMins > 0) {
+            timeBadgeHtml = `<span class="task-time-badge">⏱ ${taskMins}分</span>`;
+          }
 
           return `
             <li class="todo-item ${todo.completed ? 'completed' : ''} ${isSelected ? 'selected-task' : ''}" data-action="select-task" data-index="${index}">
@@ -5292,7 +5699,12 @@
       function addTodo() {
         const text = dom.todoInput.value.trim();
         if (!text) return;
-        state.todos[state.currentSubject].push({ text, completed: false, seconds: 0 });
+        state.todos[state.currentSubject].push({
+          text,
+          completed: false,
+          seconds: 0,
+          estMinutes: state.selectedTodoEstMinutes || 0
+        });
         dom.todoInput.value = '';
         saveState();
         renderTodos();
@@ -5314,13 +5726,34 @@
         renderTodos();
       }
 
-      // --- タイマーUI・計測・バックグラウンド復帰処理 ---
+      function clearCompletedTodos() {
+        const list = state.todos[state.currentSubject] || [];
+        const completedCount = list.filter(t => t.completed).length;
+        if (completedCount === 0) return;
+
+        const selectedItem = state.selectedTaskIndex !== null ? list[state.selectedTaskIndex] : null;
+        const remaining = list.filter(t => !t.completed);
+        state.todos[state.currentSubject] = remaining;
+
+        if (selectedItem && !selectedItem.completed) {
+          state.selectedTaskIndex = remaining.indexOf(selectedItem);
+        } else {
+          state.selectedTaskIndex = null;
+        }
+
+        saveState();
+        renderTodos();
+        showToast(`🧹 完了済みタスク ${completedCount}件を整理しました`);
+      }
+
+      // --- タイマーUI・計測・ポモドーロ自動サイクル・AIキュー進行 ---
       function syncModeUI() {
         document.getElementById('tabTimer').classList.toggle('active', state.activeMode === 'timer');
         document.getElementById('tabStopwatch').classList.toggle('active', state.activeMode === 'stopwatch');
 
         if (state.activeMode === 'timer') {
           dom.timeSettingsGroup.style.display = 'flex';
+          document.getElementById('pomodoroMetaBar').style.display = 'flex';
           if (state.isBreakMode) {
             dom.modeIcon.textContent = '☕';
             dom.modeLabel.textContent = '休憩タイム：';
@@ -5334,10 +5767,23 @@
           }
         } else {
           dom.timeSettingsGroup.style.display = 'none';
+          document.getElementById('pomodoroMetaBar').style.display = 'none';
           dom.modeIcon.textContent = '⏱️';
           dom.modeLabel.textContent = 'ストップウォッチ：';
           dom.modeBadge.classList.remove('break');
           dom.progressCircle.style.stroke = 'var(--subject-color)';
+        }
+
+        const queueBanner = document.getElementById('aiQueueBanner');
+        const queueText = document.getElementById('aiQueueBannerText');
+        if (queueBanner && queueText) {
+          if (state.aiPlanQueue.length > 0 && state.aiPlanQueueIndex < state.aiPlanQueue.length) {
+            const cur = state.aiPlanQueue[state.aiPlanQueueIndex];
+            queueBanner.classList.add('active');
+            queueText.textContent = `✨ AI計画実行中：STEP ${state.aiPlanQueueIndex + 1} / ${state.aiPlanQueue.length}（${cur.subject} ${cur.minutes}分）`;
+          } else {
+            queueBanner.classList.remove('active');
+          }
         }
       }
 
@@ -5419,6 +5865,7 @@
         saveState();
         renderTodos();
         updateGoalProgressUI();
+        updateDailyStatusBadges();
         return targetTaskName;
       }
 
@@ -5433,25 +5880,71 @@
           playAlarmSound();
         }
 
+        const todayKey = getDateString(0);
+
         if (!state.isBreakMode) {
           const recordedMins = Math.max(1, Math.round(state.totalSeconds / 60));
           const taskName = recordStudySeconds(state.totalSeconds);
+          state.pomodoroSetsByDate[todayKey] = (state.pomodoroSetsByDate[todayKey] || 0) + 1;
+          updateDailyStatusBadges();
+
           const suffix = taskName ? `（課題: ${taskName}）` : '';
           const prefix = fromBackground ? '🎉 バックグラウンド中に完了！' : '🎉 お疲れ様！';
-          showToast(`${prefix}${state.currentSubject}に ${recordedMins}分 記録しました${suffix}`);
 
           if (!fromBackground && 'Notification' in window && Notification.permission === 'granted') {
             new Notification('FOCUS TIMER', {
               body: `${state.currentSubject}の集中タイム（${recordedMins}分）が完了しました！`
             });
           }
+
+          // AI自動計画キューが進行中の場合
+          if (state.aiPlanQueue.length > 0 && state.aiPlanQueueIndex + 1 < state.aiPlanQueue.length) {
+            state.aiPlanQueueIndex++;
+            const nextStep = state.aiPlanQueue[state.aiPlanQueueIndex];
+            state.isBreakMode = false;
+            state.studyMinutes = nextStep.minutes;
+            dom.studyMinInput.value = nextStep.minutes;
+            state.currentSubject = nextStep.subject;
+            state.selectedTaskIndex = nextStep.taskIndex;
+            applySubjectTheme(nextStep.subject);
+            renderSubjectTabs();
+            renderTodos();
+            resetTimer();
+            showToast(`${prefix}${recordedMins}分記録！次のSTEP ${state.aiPlanQueueIndex + 1}（${nextStep.subject}）を自動スタートします`);
+            if (!fromBackground) {
+              state.endTime = Date.now() + (state.secondsLeft * 1000);
+              startTimerInterval();
+            }
+            return;
+          } else if (state.aiPlanQueue.length > 0) {
+            state.aiPlanQueue = [];
+            state.aiPlanQueueIndex = 0;
+            showToast(`🏆 AI自動計画メニュー全セット完了！お疲れ様でした！`);
+            state.isBreakMode = true;
+            resetTimer();
+            return;
+          }
+
+          showToast(`${prefix}${state.currentSubject}に ${recordedMins}分 記録しました${suffix}`);
           state.isBreakMode = true;
+          resetTimer();
+
+          // ポモドーロ自動連続がONなら休憩を自動でスタート
+          if (state.pomodoroAutoCycle && !fromBackground) {
+            state.endTime = Date.now() + (state.secondsLeft * 1000);
+            startTimerInterval();
+          }
         } else {
           showToast(fromBackground ? '☕ バックグラウンド中に休憩が終了しました' : '☕ 休憩終了！次の集中タイムを始めましょう');
           state.isBreakMode = false;
-        }
+          resetTimer();
 
-        resetTimer();
+          // ポモドーロ自動連続がONなら次の集中タイムも自動でスタート
+          if (state.pomodoroAutoCycle && !fromBackground) {
+            state.endTime = Date.now() + (state.secondsLeft * 1000);
+            startTimerInterval();
+          }
+        }
       }
 
       function startTimerInterval() {
@@ -5622,7 +6115,7 @@
         startTimerInterval();
       }
 
-      // --- AI自動計画ロジック ---
+      // --- AI自動計画ロジック & 一括キュー実行 ---
       function generateAiStudyPlan(availableMinutes) {
         state.aiSelectedMinutes = availableMinutes;
 
@@ -5719,7 +6212,7 @@
         if (state.savedGoal && state.savedGoal.hours) {
           const { daysLeft, dailyHours } = calculateGoalPace(state.savedGoal.hours, state.savedGoal.date);
           const daysMsg = daysLeft !== null && daysLeft >= 0 ? `目標日まであと<b>${daysLeft}日</b>（目安 1日<b>${dailyHours}時間</b>）。` : '';
-          bannerEl.innerHTML = `${daysMsg}空き時間 <b>${availableMinutes}分</b> に合わせて、休憩込みで集中できる <b>${plan.length}セット</b> の最適ルートを作成しました。`;
+          bannerEl.innerHTML = `${daysMsg}空き時間 <b>${availableMinutes}分</b> に合わせて、集中できる <b>${plan.length}セット</b> の最適ルートを作成しました。`;
         } else {
           bannerEl.innerHTML = `空き時間 <b>${availableMinutes}分</b> と各教科の進捗・未完了Todoを分析し、最も効率よく進められる <b>${plan.length}セット</b> を提案します。`;
         }
@@ -5730,7 +6223,7 @@
           return `
             <div class="ai-plan-item" data-action="apply-ai-plan-step" data-step-index="${idx}" title="タップでこのセットをタイマーにセット">
               <div>
-                <div class="ai-plan-step">STEP ${item.step}（タップで即時セット）</div>
+                <div class="ai-plan-step">STEP ${item.step}（単体セット）</div>
                 <div class="ai-plan-main">
                   <span style="color:${conf.color};">● ${item.subject}</span>
                   <span>${item.displayTaskLabel}</span>
@@ -5746,6 +6239,9 @@
       function applyAiPlanStep(stepIndex) {
         const step = state.generatedAiPlan[stepIndex];
         if (!step) return;
+
+        state.aiPlanQueue = [];
+        state.aiPlanQueueIndex = 0;
 
         if (state.isRunning) {
           clearInterval(state.timerInterval);
@@ -5769,7 +6265,36 @@
         showToast(`✨ ${step.subject}${taskSuffix}（${step.minutes}分）をタイマーにセットしました！`);
       }
 
-      // --- グラフ描画 ---
+      function startAiPlanQueue() {
+        if (!state.generatedAiPlan || state.generatedAiPlan.length === 0) return;
+
+        state.aiPlanQueue = [...state.generatedAiPlan];
+        state.aiPlanQueueIndex = 0;
+
+        const first = state.aiPlanQueue[0];
+        if (state.isRunning) {
+          clearInterval(state.timerInterval);
+          state.isRunning = false;
+        }
+
+        state.activeMode = 'timer';
+        state.isBreakMode = false;
+        state.studyMinutes = first.minutes;
+        dom.studyMinInput.value = first.minutes;
+        state.currentSubject = first.subject;
+        state.selectedTaskIndex = first.taskIndex;
+        applySubjectTheme(first.subject);
+        renderSubjectTabs();
+        renderTodos();
+        resetTimer();
+        closeModal('aiPlanModal');
+
+        state.endTime = Date.now() + (state.secondsLeft * 1000);
+        startTimerInterval();
+        showToast(`🚀 AI自動計画（全${state.aiPlanQueue.length}セット）を順番にスタートしました！`);
+      }
+
+      // --- グラフ描画（7日間グラフへの1日目標ライン描画プラグイン付き） ---
       function renderStatsSummaryCards() {
         document.getElementById('statsSummary').innerHTML = SUBJECT_NAMES.map(sub => {
           const conf = SUBJECT_CONFIG[sub];
@@ -5853,6 +6378,44 @@
           dayValues.push(Math.round((state.dailyRecords[key] || 0) / 60));
         }
 
+        // 1日あたりの目標ペース（分）を算出
+        let targetDailyMins = 0;
+        const legendEl = document.getElementById('weeklyGoalLineLegend');
+        if (state.savedGoal && state.savedGoal.hours && state.savedGoal.date) {
+          const { dailyHours } = calculateGoalPace(state.savedGoal.hours, state.savedGoal.date);
+          targetDailyMins = Math.round(parseFloat(dailyHours) * 60);
+        }
+        if (legendEl) {
+          if (targetDailyMins > 0) {
+            legendEl.style.display = 'inline';
+            legendEl.textContent = `┄ 1日目標ライン (${targetDailyMins}分)`;
+          } else {
+            legendEl.style.display = 'none';
+          }
+        }
+
+        const goalLinePlugin = {
+          id: 'goalLinePlugin',
+          afterDatasetsDraw(chart) {
+            if (!targetDailyMins || targetDailyMins <= 0) return;
+            const { ctx, chartArea: { left, right, top, bottom }, scales: { y } } = chart;
+            const yPos = y.getPixelForValue(targetDailyMins);
+            if (yPos < top || yPos > bottom) return;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.setLineDash([6, 4]);
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#f59e0b';
+            ctx.moveTo(left, yPos);
+            ctx.lineTo(right, yPos);
+            ctx.stroke();
+            ctx.restore();
+          }
+        };
+
+        const suggestedMaxY = targetDailyMins > 0 ? Math.max(...dayValues, targetDailyMins + 15) : undefined;
+
         if (state.weeklyChart) state.weeklyChart.destroy();
         state.weeklyChart = new Chart(ctx2, {
           type: 'bar',
@@ -5865,13 +6428,19 @@
               borderRadius: 8
             }]
           },
+          plugins: [goalLinePlugin],
           options: {
             responsive: true,
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
               x: { ticks: { color: textColor, font: { size: 11, weight: 'bold' } }, grid: { display: false } },
-              y: { beginAtZero: true, ticks: { color: textColor, font: { size: 11 } }, grid: { color: gridColor } }
+              y: {
+                beginAtZero: true,
+                suggestedMax: suggestedMaxY,
+                ticks: { color: textColor, font: { size: 11 } },
+                grid: { color: gridColor }
+              }
             }
           }
         });
@@ -5898,14 +6467,16 @@
       function executeResetAllRecords() {
         SUBJECT_NAMES.forEach(sub => { state.subjectSeconds[sub] = 0; });
         state.dailyRecords = {};
+        state.pomodoroSetsByDate = {};
         saveState();
         updateGoalProgressUI();
+        updateDailyStatusBadges();
         updateAllCharts();
         closeModal('resetConfirmModal');
         showToast('🗑️ すべての学習記録をリセットしました');
       }
 
-      // --- 目標設定 & ペース計算 ---
+      // --- 目標設定 & ペース計算 & 今日のノルマ進捗 ---
       function getTotalStudySeconds() {
         return Object.values(state.subjectSeconds).reduce((sum, s) => sum + (s || 0), 0);
       }
@@ -5973,6 +6544,30 @@
           <div class="pace-badge">⏳ 残り日数：<strong>${daysText}</strong></div>
           <div class="pace-badge">🔥 必要ペース：<strong>1日 ${dailyHours} 時間</strong></div>
         `;
+
+        // 今日のノルマ進捗計算
+        const todayKey = getDateString(0);
+        const todayDoneMins = Math.floor((state.dailyRecords[todayKey] || 0) / 60);
+        const dailyTargetMins = Math.max(1, Math.round(parseFloat(dailyHours) * 60));
+        const remainMins = Math.max(0, dailyTargetMins - todayDoneMins);
+        const todayPct = Math.min(100, Math.round((todayDoneMins / dailyTargetMins) * 100));
+
+        const quotaStatusEl = document.getElementById('todayQuotaStatusText');
+        const quotaSubEl = document.getElementById('todayQuotaSubText');
+        const quotaFillEl = document.getElementById('todayQuotaFill');
+
+        if (quotaStatusEl && quotaSubEl && quotaFillEl) {
+          if (remainMins === 0) {
+            quotaStatusEl.textContent = '🎉 今日の目標ペース達成おめでとう！';
+            quotaStatusEl.style.color = 'var(--break-color)';
+          } else {
+            quotaStatusEl.textContent = `🔥 今日あと ${remainMins}分 でノルマ達成！`;
+            quotaStatusEl.style.color = 'var(--primary)';
+          }
+          quotaSubEl.textContent = `今日 ${todayDoneMins}分 / 目安 ${dailyTargetMins}分（${todayPct}%）`;
+          quotaFillEl.style.width = `${todayPct}%`;
+        }
+
         document.getElementById('goalCardProgressText').textContent = summaryStr;
         document.getElementById('goalCardProgressFill').style.width = `${pct}%`;
       }
@@ -6063,6 +6658,41 @@
               saveState();
               break;
             }
+            case 'toggle-auto-cycle':
+              state.pomodoroAutoCycle = !state.pomodoroAutoCycle;
+              updateDailyStatusBadges();
+              saveState();
+              showToast(state.pomodoroAutoCycle ? '🔄 ポモドーロ自動連続をONにしました' : '🔄 ポモドーロ自動連続をOFFにしました');
+              break;
+            case 'cancel-ai-queue':
+              state.aiPlanQueue = [];
+              state.aiPlanQueueIndex = 0;
+              syncModeUI();
+              showToast('✕ AI計画の連続実行キューを解除しました');
+              break;
+            case 'select-todo-est':
+              state.selectedTodoEstMinutes = Number(actionEl.dataset.est) || 0;
+              document.querySelectorAll('.todo-est-chip').forEach(chip => {
+                chip.classList.toggle('active', Number(chip.dataset.est) === state.selectedTodoEstMinutes);
+              });
+              break;
+            case 'clear-completed-todos':
+              clearCompletedTodos();
+              break;
+            case 'toggle-lab-mini-timer':
+              toggleLabMiniTimer();
+              break;
+            case 'toggle-lab-direction':
+              abortQuizSilently();
+              state.labReverseDirection = !state.labReverseDirection;
+              state.isCardFlipped = false;
+              document.getElementById('quizResultView').style.display = 'none';
+              renderLabView();
+              showToast(state.labReverseDirection ? '⇄ 出題方向を「裏面 → 表面」に切り替えました' : '⇄ 出題方向を「表面 → 裏面」に切り替えました');
+              break;
+            case 'convert-weakness-to-card':
+              convertWeaknessToFlashcard(Number(actionEl.dataset.index));
+              break;
             case 'select-help-tab':
               selectHelpTab(actionEl.dataset.helpTab);
               break;
@@ -6093,6 +6723,9 @@
               break;
             case 'apply-ai-plan-first':
               applyAiPlanStep(0);
+              break;
+            case 'start-ai-plan-queue':
+              startAiPlanQueue();
               break;
             case 'apply-ai-plan-step':
               applyAiPlanStep(Number(actionEl.dataset.stepIndex));
@@ -6413,6 +7046,7 @@
         restoreTimerFromSavedState(savedTimer);
         updateGoalPacePreview();
         updateGoalProgressUI();
+        updateDailyStatusBadges();
       }
 
       if (document.readyState === 'loading') {
