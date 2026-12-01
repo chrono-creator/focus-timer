@@ -661,7 +661,6 @@
       color: var(--accent);
     }
 
-    /* ラボ専用ミニタイマー起動ピル */
     .lab-mini-timer-btn {
       display: inline-flex;
       align-items: center;
@@ -1644,7 +1643,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -1657,6 +1656,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .active-subject-pill {
@@ -1674,7 +1674,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .subject-tab {
@@ -1714,6 +1714,19 @@
 
     .subject-tab.active .subject-dot {
       background-color: #ffffff !important;
+    }
+
+    /* Todoカード内カテゴリーチップバー（labTopicBarと統一感あるデザイン） */
+    .todo-category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 9px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      margin-bottom: 9px;
     }
 
     .todo-input-group {
@@ -1767,21 +1780,21 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      min-height: 195px;
-      max-height: 245px;
+      min-height: 175px;
+      max-height: 225px;
       overflow-y: auto;
       flex: 1;
     }
 
     .empty-state {
       flex: 1;
-      min-height: 190px;
+      min-height: 170px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 18px 14px;
+      padding: 16px 14px;
       border: 2px dashed var(--card-border);
       border-radius: 16px;
       background-color: var(--input-bg);
@@ -1860,6 +1873,16 @@
       color: #ffffff;
     }
 
+    .task-category-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
     .task-time-badge {
       font-size: 0.72rem;
       font-weight: 700;
@@ -1884,6 +1907,20 @@
 
     .delete-btn:hover {
       opacity: 1;
+    }
+
+    /* AIプロンプトコピーボックス（Todo一括追加モーダル内） */
+    .ai-prompt-box {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--input-bg);
+      border: 1.5px dashed var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     /* --- 下段ナビゲーションカード --- */
@@ -2477,7 +2514,6 @@
       line-height: 1.5;
     }
 
-    /* ヘルプ各タブの横並び1画面カードグリッド */
     .help-panel-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2664,6 +2700,7 @@
           <div class="todo-card-header">
             <h2>📋 やるべきこと</h2>
             <div class="todo-header-actions">
+              <button type="button" class="stat-edit-btn" style="margin-top:0; border-color: var(--primary); color: var(--primary);" data-action="open-bulk-todo-modal" title="テキストやAI出力から一括登録">📥 一括追加</button>
               <button type="button" class="stat-edit-btn" id="clearCompletedTodosBtn" style="margin-top:0; display:none;" data-action="clear-completed-todos" title="完了済みタスクをまとめて削除">🧹 完了整理</button>
               <span class="active-subject-pill" id="todoSubjectBadge">国語のタスク</span>
             </div>
@@ -2671,6 +2708,9 @@
 
           <!-- 3列×2行 教科ボタン -->
           <div class="subject-tabs" id="subjectTabsContainer"></div>
+
+          <!-- カテゴリー階層チップバー（すべて ＋ 学校 ＋ 塾 ＋ ＋追加） -->
+          <div class="todo-category-bar" id="todoCategoryBar"></div>
 
           <div class="todo-input-group">
             <input type="text" id="todoInput" placeholder="タスクを入力してEnter...">
@@ -2941,7 +2981,7 @@
           <div id="quizPlayView" style="display: none;">
             <div class="quiz-hud-bar">
               <span id="quizProgressHud">第 1 / 10 問</span>
-              <span id="quizTimerHud" style="color: var(--primary);">📝 じっくりモード</span>
+              <span id="quizTimerHud" style="color: var(--primary);">📝 じっくり4択</span>
               <span id="quizScoreHud" style="color: var(--break-color);">正解: 0 ｜ コンボ: 0</span>
             </div>
 
@@ -3059,13 +3099,13 @@
                   <text x="155" y="21" text-anchor="middle" fill="var(--sub-text)" font-size="9" font-weight="700">理科</text>
                   <rect x="8" y="36" width="174" height="23" rx="8" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="1.5" />
                   <circle cx="21" cy="47.5" r="4" fill="var(--primary)" />
-                  <text x="32" y="51" fill="var(--text)" font-size="9" font-weight="800">単語帳 p.10〜20（集中対象）</text>
+                  <text x="32" y="51" fill="var(--text)" font-size="9" font-weight="800">[学校] 単語帳 p.10〜20（集中対象）</text>
                   <rect x="8" y="65" width="174" height="21" rx="8" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1" />
-                  <text x="21" y="78" fill="var(--sub-text)" font-size="8.5" font-weight="700">□ ワーク問題演習 [目安 30分]</text>
+                  <text x="21" y="78" fill="var(--sub-text)" font-size="8.5" font-weight="700">□ [塾] ワーク問題演習 [目安 30分]</text>
                 </svg>
               </div>
-              <h4>1. 教科とタスクを選ぶ</h4>
-              <p>勉強する教科タブを選び、タスクをタップして「集中対象」にセットします。</p>
+              <h4>1. 教科・カテゴリーとタスクを選ぶ</h4>
+              <p>勉強する教科や「学校・塾」カテゴリーを選び、タスクをタップして「集中対象」にセットします。</p>
             </div>
 
             <div class="quickstart-card">
@@ -3131,16 +3171,16 @@
               <div class="help-mock-illustration">
                 <svg width="160" height="92" viewBox="0 0 160 92" fill="none">
                   <rect x="10" y="10" width="140" height="31" rx="9" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="1.5" />
-                  <rect x="17" y="18" width="44" height="14" rx="5" fill="var(--primary)" />
-                  <text x="39" y="28" text-anchor="middle" fill="var(--primary-text)" font-size="7.5" font-weight="800">集中対象</text>
-                  <text x="67" y="28" fill="var(--text)" font-size="8.5" font-weight="800">英語長文 [目安30分]</text>
+                  <rect x="17" y="18" width="38" height="14" rx="5" fill="var(--primary)" />
+                  <text x="36" y="28" text-anchor="middle" fill="var(--primary-text)" font-size="7" font-weight="800">学校</text>
+                  <text x="61" y="28" fill="var(--text)" font-size="8" font-weight="800">英語長文 [目安30分]</text>
                   <rect x="10" y="50" width="140" height="30" rx="9" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1" />
-                  <text x="20" y="68" fill="var(--sub-text)" font-size="8.5" font-weight="700">☑ 漢字プリント（🧹 完了整理）</text>
+                  <text x="20" y="68" fill="var(--sub-text)" font-size="8.2" font-weight="700">📥 テキスト・AIプロンプト一括追加</text>
                 </svg>
               </div>
               <div class="help-content">
-                <h4>2. 目安時間付きTodo & 完了整理</h4>
-                <p>タスク追加時に「15分〜60分」の目安時間チップを付与可能。完了したタスクは右上の「🧹 完了整理」ボタンで一括削除できます。</p>
+                <h4>2. カテゴリー分けTodo & AI一括追加</h4>
+                <p>「学校」「塾」などのカテゴリーチップでタスクを整理！右上の「📥 一括追加」からAI用プロンプトをコピーして大量の宿題を一瞬で取り込めます。</p>
               </div>
             </div>
 
@@ -3280,7 +3320,7 @@
           <div class="backup-box">
             <strong style="font-size: 1.02rem;">💾 JSONファイルで全データを安全に保存・復元</strong>
             <p style="font-size: 0.85rem; color: var(--sub-text); line-height: 1.6;">
-              ブラウザのデータ消去や端末変更に備えて、これまでの<strong>学習時間・Todo・暗記カード・弱点ノート・カスタムフォルダ・オリジナルテーマ・目標設定</strong>を1つのJSONファイルに書き出して保存できます。
+              ブラウザのデータ消去や端末変更に備えて、これまでの<strong>学習時間・Todo・カテゴリー・暗記カード・弱点ノート・カスタムフォルダ・オリジナルテーマ・目標設定</strong>を1つのJSONファイルに書き出して保存できます。
             </p>
             <div class="backup-actions">
               <button type="button" class="btn btn-primary" style="flex: 0 0 auto; padding: 12px 20px; font-size: 0.9rem;" data-action="export-data">📥 データをファイルに保存</button>
@@ -3291,6 +3331,68 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- 🏷️ Todoカテゴリー追加モーダル -->
+  <div class="modal-overlay" id="addTodoCategoryModal" data-action="close-modal-overlay" data-modal-id="addTodoCategoryModal">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header-row">
+        <div>
+          <h2 style="font-weight: 800;">🏷️ Todoカテゴリーを追加</h2>
+          <p style="font-size: 0.82rem; color: var(--sub-text); margin-top: 3px;">
+            「<span id="addTodoCatSubjectLabel">国語</span>」のタスクを分類するカテゴリーを作成します。
+          </p>
+        </div>
+        <button type="button" class="modal-close-pill" data-action="close-modal" data-modal-id="addTodoCategoryModal">✕ 閉じる</button>
+      </div>
+      <div class="form-group">
+        <label for="newTodoCategoryInput">カテゴリー名</label>
+        <input type="text" id="newTodoCategoryInput" placeholder="例: テスト対策 / 模試復習 / 週末課題">
+      </div>
+      <div style="display: flex; gap: 10px; margin-top: 16px;">
+        <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal-id="addTodoCategoryModal">キャンセル</button>
+        <button type="button" class="btn btn-primary" data-action="execute-add-todo-category">追加する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📥 Todoテキスト一括追加（AIプロンプトコピー付き）モーダル -->
+  <div class="modal-overlay" id="bulkTodoModal" data-action="close-modal-overlay" data-modal-id="bulkTodoModal">
+    <div class="modal-card" style="max-width: 560px;">
+      <div class="modal-header-row">
+        <div>
+          <h2 style="font-weight: 800;">📥 やるべきこと一括追加</h2>
+          <p style="font-size: 0.82rem; color: var(--sub-text); margin-top: 3px;">
+            複数行のタスクをまとめて登録！先頭に教科名やカテゴリー名、末尾に「〇〇分」を書くと自動で振り分けます。
+          </p>
+        </div>
+        <button type="button" class="modal-close-pill" data-action="close-modal" data-modal-id="bulkTodoModal">✕ 閉じる</button>
+      </div>
+
+      <div class="ai-prompt-box">
+        <div style="flex: 1; min-width: 200px;">
+          <strong style="font-size: 0.8rem; color: var(--primary); display: block;">🤖 ChatGPT / Gemini 用の指示文をコピー</strong>
+          <span style="font-size: 0.72rem; color: var(--sub-text);">テスト範囲やプリント写真をAIに渡して整形させるプロンプトです</span>
+        </div>
+        <button type="button" class="stat-edit-btn" style="margin-top:0; border-color: var(--primary); color: var(--primary); font-weight: 800;" data-action="copy-todo-ai-prompt">
+          📋 AI用プロンプトをコピー
+        </button>
+      </div>
+
+      <div class="ai-summary-banner" style="margin-bottom: 10px; font-size: 0.78rem;">
+        <strong>💡 書式例（どのパターンでもOK・1行1タスク）</strong><br>
+        ・<code>数学｜学校｜ワークp.24〜30｜30分</code>（教科・カテゴリー・目安時間を自動判定）<br>
+        ・<code>塾｜英単語100個暗記｜15分</code>（現在選択中の教科に追加）<br>
+        ・<code>漢字プリント直し</code>（現在の教科・選択中カテゴリーに追加）
+      </div>
+
+      <textarea class="lab-textarea" id="bulkTodoTextarea" placeholder="例：&#10;数学｜学校｜二次関数のワーク p.40〜45｜45分&#10;英語｜塾｜長文読解プリント 1枚｜30分&#10;理科｜化学変化のまとめノート作成｜20分"></textarea>
+
+      <div style="display: flex; gap: 10px; margin-top: 14px;">
+        <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal-id="bulkTodoModal">キャンセル</button>
+        <button type="button" class="btn btn-primary" data-action="execute-bulk-todos">✨ まとめてタスクに追加する</button>
+      </div>
+    </div>
   </div>
 
   <!-- 🏷️ 自由フォルダ・単元・学年追加モーダル -->
@@ -3660,10 +3762,40 @@
       };
       const SUBJECT_NAMES = Object.keys(SUBJECT_CONFIG);
 
+      function createDefaultTodoCategories() {
+        return {
+          '国語': ['学校', '塾'],
+          '数学': ['学校', '塾'],
+          '英語': ['学校', '塾'],
+          '理科': ['学校', '塾'],
+          '社会': ['学校', '塾'],
+          'その他': ['学校', '塾']
+        };
+      }
+
+      const TODO_AI_PROMPT_TEMPLATE = `以下の課題・テスト範囲リストを、勉強タイマーアプリの「やるべきこと一括追加」にそのまま貼り付けられる形式に整理してください。
+
+【出力ルール】
+・1行につき1タスクのみ出力（箇条書き記号や番号、余計な挨拶文は一切書かない）
+・書式：教科名｜カテゴリー｜タスク内容｜目安分数分
+・教科名は必ず「国語」「数学」「英語」「理科」「社会」「その他」のいずれかにする
+・カテゴリーは「学校」「塾」「テスト対策」など適切なものを入れる
+・目安分数は15分〜60分程度で適切に見積もる
+
+【出力例】
+数学｜学校｜二次関数のワーク p.40〜45｜45分
+英語｜塾｜英単語ターゲット 1〜100｜20分
+理科｜テスト対策｜化学反応式のまとめプリント｜30分
+
+【整理してほしい内容】
+（ここにテスト範囲表や宿題のメモを貼り付けてください）`;
+
       const state = {
         subjectSeconds: { '国語': 0, '数学': 0, '英語': 0, '理科': 0, '社会': 0, 'その他': 0 },
         dailyRecords: {},
         todos: { '国語': [], '数学': [], '英語': [], '理科': [], '社会': [], 'その他': [] },
+        todoCategories: createDefaultTodoCategories(),
+        selectedTodoCategory: 'すべて',
         selectedTodoEstMinutes: 0,
         currentSubject: '国語',
         selectedTaskIndex: null,
@@ -3690,7 +3822,7 @@
         weaknesses: { '国語': [], '数学': [], '英語': [], '理科': [], '社会': [], 'その他': [] },
         customTopics: { '国語': [], '数学': [], '英語': [], '理科': [], '社会': [], 'その他': [] },
         selectedLabTopic: 'すべて',
-        labReverseDirection: false, // false: 表面→裏面, true: 裏面→表面
+        labReverseDirection: false,
         lastUsedUnits: { '国語': '', '数学': '', '英語': '', '理科': '', '社会': '', 'その他': '' },
         labActiveTab: 'cards',
         currentCardId: null,
@@ -4122,6 +4254,7 @@
             subjectSeconds: state.subjectSeconds,
             dailyRecords: state.dailyRecords,
             todos: state.todos,
+            todoCategories: state.todoCategories,
             flashcards: state.flashcards,
             weaknesses: state.weaknesses,
             customTopics: state.customTopics,
@@ -4155,6 +4288,24 @@
         } catch (e) {}
       }
 
+      function normalizeTodoData() {
+        SUBJECT_NAMES.forEach(sub => {
+          if (!Array.isArray(state.todoCategories[sub])) {
+            state.todoCategories[sub] = ['学校', '塾'];
+          }
+          if (!Array.isArray(state.todos[sub])) {
+            state.todos[sub] = [];
+          }
+          state.todos[sub] = state.todos[sub].map(item => ({
+            text: item.text || '',
+            completed: Boolean(item.completed),
+            seconds: item.seconds || 0,
+            estMinutes: item.estMinutes || 0,
+            category: typeof item.category === 'string' ? item.category : ''
+          }));
+        });
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -4167,6 +4318,8 @@
           if (parsed.subjectSeconds) Object.assign(state.subjectSeconds, parsed.subjectSeconds);
           if (parsed.dailyRecords) state.dailyRecords = parsed.dailyRecords;
           if (parsed.todos) Object.assign(state.todos, parsed.todos);
+          if (parsed.todoCategories) Object.assign(state.todoCategories, parsed.todoCategories);
+          normalizeTodoData();
           if (parsed.flashcards) Object.assign(state.flashcards, parsed.flashcards);
           if (parsed.weaknesses) Object.assign(state.weaknesses, parsed.weaknesses);
           if (parsed.customTopics) Object.assign(state.customTopics, parsed.customTopics);
@@ -4203,6 +4356,7 @@
           subjectSeconds: state.subjectSeconds,
           dailyRecords: state.dailyRecords,
           todos: state.todos,
+          todoCategories: state.todoCategories,
           flashcards: state.flashcards,
           weaknesses: state.weaknesses,
           customTopics: state.customTopics,
@@ -4233,6 +4387,8 @@
             if (imported.subjectSeconds) Object.assign(state.subjectSeconds, imported.subjectSeconds);
             if (imported.dailyRecords) state.dailyRecords = imported.dailyRecords;
             if (imported.todos) Object.assign(state.todos, imported.todos);
+            if (imported.todoCategories) Object.assign(state.todoCategories, imported.todoCategories);
+            normalizeTodoData();
             if (imported.flashcards) Object.assign(state.flashcards, imported.flashcards);
             if (imported.weaknesses) Object.assign(state.weaknesses, imported.weaknesses);
             if (imported.customTopics) Object.assign(state.customTopics, imported.customTopics);
@@ -4271,7 +4427,8 @@
         document.documentElement.style.setProperty('--subject-color', conf.color);
         document.documentElement.style.setProperty('--subject-bg', conf.bg);
         dom.timerSubjectSelect.value = subject;
-        dom.todoSubjectBadge.textContent = `${subject}のタスク`;
+        const catSuffix = state.selectedTodoCategory !== 'すべて' ? `（${state.selectedTodoCategory}）` : '';
+        dom.todoSubjectBadge.textContent = `${subject}${catSuffix}のタスク`;
         updateLabLabels();
         if (!state.isBreakMode) {
           dom.progressCircle.style.stroke = conf.color;
@@ -4303,6 +4460,9 @@
 
         const quizScopeLabel = document.getElementById('quizScopeLabel');
         if (quizScopeLabel) quizScopeLabel.textContent = `${sub}${topicSuffix}`;
+
+        const addTodoCatLabel = document.getElementById('addTodoCatSubjectLabel');
+        if (addTodoCatLabel) addTodoCatLabel.textContent = sub;
       }
 
       function updateRecordTargetNote() {
@@ -4335,6 +4495,7 @@
         abortQuizSilently();
         state.currentSubject = subject;
         state.selectedLabTopic = 'すべて';
+        state.selectedTodoCategory = 'すべて';
         if (!keepTaskIndex) {
           state.selectedTaskIndex = null;
         }
@@ -5271,7 +5432,6 @@
         }
       }
 
-      // 弱点ノートからワンタップで暗記カード化
       function convertWeaknessToFlashcard(index) {
         const sub = state.currentSubject;
         const item = state.weaknesses[sub][index];
@@ -5644,7 +5804,69 @@
         showToast(`❌ 弱点ノートに記録しました${topic ? `（${topic}）` : ''}！`);
       }
 
+      // --- Todoカテゴリーチップバー＆リスト描画・一括追加 ---
+      function renderTodoCategoryBar() {
+        const sub = state.currentSubject;
+        const cats = state.todoCategories[sub] || ['学校', '塾'];
+        const barEl = document.getElementById('todoCategoryBar');
+        if (!barEl) return;
+
+        const allActive = state.selectedTodoCategory === 'すべて' ? 'active' : '';
+        let html = `<span class="lab-topic-label">📂 分類：</span>`;
+        html += `<button type="button" class="topic-chip ${allActive}" data-action="select-todo-category" data-category="すべて">すべて</button>`;
+
+        cats.forEach(cat => {
+          const act = state.selectedTodoCategory === cat ? 'active' : '';
+          html += `
+            <button type="button" class="topic-chip ${act}" data-action="select-todo-category" data-category="${escapeHtml(cat)}">
+              <span>${escapeHtml(cat)}</span>
+              <span class="topic-chip-del" data-action="delete-todo-category" data-category="${escapeHtml(cat)}" title="このカテゴリーを削除">✕</span>
+            </button>
+          `;
+        });
+
+        html += `<button type="button" class="topic-chip-add" data-action="open-add-todo-category-modal">＋ 追加</button>`;
+        barEl.innerHTML = html;
+      }
+
+      function addTodoCategory() {
+        const sub = state.currentSubject;
+        const inputEl = document.getElementById('newTodoCategoryInput');
+        const name = inputEl.value.trim();
+        if (!name) {
+          showToast('⚠️ カテゴリー名を入力してください');
+          return;
+        }
+        const existing = ['すべて', ...(state.todoCategories[sub] || [])];
+        if (existing.includes(name)) {
+          showToast('⚠️ そのカテゴリー名はすでに存在します');
+          return;
+        }
+        state.todoCategories[sub].push(name);
+        state.selectedTodoCategory = name;
+        inputEl.value = '';
+        saveState();
+        applySubjectTheme(sub);
+        renderTodos();
+        closeModal('addTodoCategoryModal');
+        showToast(`🏷️ カテゴリー「${name}」を追加しました`);
+      }
+
+      function deleteTodoCategory(catName) {
+        const sub = state.currentSubject;
+        state.todoCategories[sub] = (state.todoCategories[sub] || []).filter(c => c !== catName);
+        if (state.selectedTodoCategory === catName) {
+          state.selectedTodoCategory = 'すべて';
+        }
+        saveState();
+        applySubjectTheme(sub);
+        renderTodos();
+        showToast(`🗑️ カテゴリー「${catName}」を削除しました`);
+      }
+
       function renderTodos() {
+        renderTodoCategoryBar();
+
         const currentList = state.todos[state.currentSubject] || [];
         const hasCompleted = currentList.some(t => t.completed);
         const clearBtn = document.getElementById('clearCompletedTodosBtn');
@@ -5652,20 +5874,28 @@
           clearBtn.style.display = hasCompleted ? 'inline-flex' : 'none';
         }
 
-        if (currentList.length === 0) {
+        // originalIndex を保持したまま現在選択中のカテゴリーで安全にフィルタリング
+        const indexedList = currentList
+          .map((todo, originalIndex) => ({ todo, originalIndex }))
+          .filter(({ todo }) => state.selectedTodoCategory === 'すべて' || todo.category === state.selectedTodoCategory);
+
+        if (indexedList.length === 0) {
+          const scopeLabel = state.selectedTodoCategory === 'すべて'
+            ? state.currentSubject
+            : `${state.currentSubject}（${state.selectedTodoCategory}）`;
           dom.todoList.innerHTML = `
             <div class="empty-state">
               <div class="empty-state-icon">📝</div>
               <div class="empty-state-title">タスクを追加して集中を始めよう！</div>
-              <div class="empty-state-sub">「${state.currentSubject}」のやるべきことを上の欄から追加できます。<br>タスクをタップして選ぶと課題ごとの時間も記録されます。</div>
+              <div class="empty-state-sub">「${escapeHtml(scopeLabel)}」のやるべきことを上の欄や「📥 一括追加」から登録できます。<br>タスクをタップして選ぶと課題ごとの時間も記録されます。</div>
             </div>
           `;
           updateRecordTargetNote();
           return;
         }
 
-        dom.todoList.innerHTML = currentList.map((todo, index) => {
-          const isSelected = state.selectedTaskIndex === index;
+        dom.todoList.innerHTML = indexedList.map(({ todo, originalIndex }) => {
+          const isSelected = state.selectedTaskIndex === originalIndex;
           const taskMins = Math.floor((todo.seconds || 0) / 60);
           const estMins = todo.estMinutes || 0;
 
@@ -5678,17 +5908,22 @@
             timeBadgeHtml = `<span class="task-time-badge">⏱ ${taskMins}分</span>`;
           }
 
+          const catBadgeHtml = todo.category
+            ? `<span class="task-category-badge">${escapeHtml(todo.category)}</span>`
+            : '';
+
           return `
-            <li class="todo-item ${todo.completed ? 'completed' : ''} ${isSelected ? 'selected-task' : ''}" data-action="select-task" data-index="${index}">
+            <li class="todo-item ${todo.completed ? 'completed' : ''} ${isSelected ? 'selected-task' : ''}" data-action="select-task" data-index="${originalIndex}">
               <div class="todo-item-left">
-                <input type="checkbox" ${todo.completed ? 'checked' : ''} data-action="toggle-todo" data-index="${index}">
+                <input type="checkbox" ${todo.completed ? 'checked' : ''} data-action="toggle-todo" data-index="${originalIndex}">
                 <div class="todo-text-wrap">
                   ${isSelected ? '<span class="task-focus-tag">集中対象</span>' : ''}
+                  ${catBadgeHtml}
                   <span class="todo-text">${escapeHtml(todo.text)}</span>
                   ${timeBadgeHtml}
                 </div>
               </div>
-              <button type="button" class="delete-btn" data-action="delete-todo" data-index="${index}" title="削除">✕</button>
+              <button type="button" class="delete-btn" data-action="delete-todo" data-index="${originalIndex}" title="削除">✕</button>
             </li>
           `;
         }).join('');
@@ -5699,15 +5934,132 @@
       function addTodo() {
         const text = dom.todoInput.value.trim();
         if (!text) return;
+        const category = state.selectedTodoCategory !== 'すべて' ? state.selectedTodoCategory : '';
         state.todos[state.currentSubject].push({
           text,
           completed: false,
           seconds: 0,
-          estMinutes: state.selectedTodoEstMinutes || 0
+          estMinutes: state.selectedTodoEstMinutes || 0,
+          category
         });
         dom.todoInput.value = '';
         saveState();
         renderTodos();
+      }
+
+      function copyTodoAiPrompt() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(TODO_AI_PROMPT_TEMPLATE).then(() => {
+            showToast('📋 AI用プロンプトをクリップボードにコピーしました！');
+          }).catch(() => {
+            showToast('⚠️ コピーに失敗しました');
+          });
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = TODO_AI_PROMPT_TEMPLATE;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          document.body.removeChild(tmp);
+          showToast('📋 AI用プロンプトをクリップボードにコピーしました！');
+        }
+      }
+
+      function parseAndAddBulkTodos() {
+        const textarea = document.getElementById('bulkTodoTextarea');
+        const rawText = textarea.value;
+        const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+        if (lines.length === 0) {
+          showToast('⚠️ 貼り付けるタスクを入力してください');
+          return;
+        }
+
+        let addedCount = 0;
+
+        lines.forEach(rawLine => {
+          // 先頭の箇条書き記号や番号を除去
+          const cleaned = rawLine.replace(/^[-*・•\d]+[.)．、\s]*/, '').trim();
+          if (!cleaned) return;
+
+          let targetSubject = state.currentSubject;
+          let targetCategory = state.selectedTodoCategory !== 'すべて' ? state.selectedTodoCategory : '';
+          let estMinutes = state.selectedTodoEstMinutes || 0;
+          let taskText = '';
+
+          // タブ・全角縦棒・半角縦棒・全角/半角コロンで分割
+          const tokens = cleaned
+            .split(/\t|[｜|]|[：:]/)
+            .map(t => t.trim())
+            .filter(Boolean);
+
+          if (tokens.length === 0) return;
+
+          // 先頭トークンが教科名か判定
+          if (SUBJECT_NAMES.includes(tokens[0])) {
+            targetSubject = tokens.shift();
+          }
+
+          // 末尾トークンが目安時間（例: 30分 / 45m / 1時間）か判定
+          if (tokens.length >= 2) {
+            const lastToken = tokens[tokens.length - 1];
+            const minMatch = lastToken.match(/^(\d+)\s*(?:分|m|min|mins)$/i);
+            const hourMatch = lastToken.match(/^(\d+(?:\.\d+)?)\s*(?:時間|h|hr|hrs)$/i);
+            if (minMatch) {
+              estMinutes = Math.min(300, Math.max(1, parseInt(minMatch[1], 10)));
+              tokens.pop();
+            } else if (hourMatch) {
+              estMinutes = Math.min(300, Math.max(1, Math.round(parseFloat(hourMatch[1]) * 60)));
+              tokens.pop();
+            }
+          }
+
+          // 残りが2つ以上なら先頭をカテゴリーとして扱い、未登録なら自動追加
+          if (tokens.length >= 2) {
+            targetCategory = tokens.shift();
+            if (targetCategory && targetCategory !== 'すべて') {
+              if (!Array.isArray(state.todoCategories[targetSubject])) {
+                state.todoCategories[targetSubject] = ['学校', '塾'];
+              }
+              if (!state.todoCategories[targetSubject].includes(targetCategory)) {
+                state.todoCategories[targetSubject].push(targetCategory);
+              }
+            }
+          }
+
+          taskText = tokens.join(' ').trim();
+
+          // タスク本文末尾に「(30分)」や「 30分」が含まれる場合も抽出
+          if (estMinutes === 0) {
+            const inlineMinMatch = taskText.match(/[（(\s](\d+)\s*分[）)]?$/);
+            if (inlineMinMatch) {
+              estMinutes = Math.min(300, Math.max(1, parseInt(inlineMinMatch[1], 10)));
+              taskText = taskText.replace(/[（(\s]\d+\s*分[）)]?$/, '').trim();
+            }
+          }
+
+          if (!taskText) return;
+
+          state.todos[targetSubject].push({
+            text: taskText,
+            completed: false,
+            seconds: 0,
+            estMinutes,
+            category: targetCategory === 'すべて' ? '' : targetCategory
+          });
+          addedCount++;
+        });
+
+        if (addedCount === 0) {
+          showToast('⚠️ 有効なタスク行が見つかりませんでした');
+          return;
+        }
+
+        textarea.value = '';
+        saveState();
+        renderTodos();
+        closeModal('bulkTodoModal');
+        showToast(`✨ ${addedCount}件のタスクを一括追加しました！`);
       }
 
       function toggleTodo(index) {
@@ -5897,7 +6249,6 @@
             });
           }
 
-          // AI自動計画キューが進行中の場合
           if (state.aiPlanQueue.length > 0 && state.aiPlanQueueIndex + 1 < state.aiPlanQueue.length) {
             state.aiPlanQueueIndex++;
             const nextStep = state.aiPlanQueue[state.aiPlanQueueIndex];
@@ -5929,7 +6280,6 @@
           state.isBreakMode = true;
           resetTimer();
 
-          // ポモドーロ自動連続がONなら休憩を自動でスタート
           if (state.pomodoroAutoCycle && !fromBackground) {
             state.endTime = Date.now() + (state.secondsLeft * 1000);
             startTimerInterval();
@@ -5939,7 +6289,6 @@
           state.isBreakMode = false;
           resetTimer();
 
-          // ポモドーロ自動連続がONなら次の集中タイムも自動でスタート
           if (state.pomodoroAutoCycle && !fromBackground) {
             state.endTime = Date.now() + (state.secondsLeft * 1000);
             startTimerInterval();
@@ -6254,6 +6603,7 @@
         dom.studyMinInput.value = step.minutes;
 
         state.currentSubject = step.subject;
+        state.selectedTodoCategory = 'すべて';
         state.selectedTaskIndex = step.taskIndex;
         applySubjectTheme(step.subject);
         renderSubjectTabs();
@@ -6282,6 +6632,7 @@
         state.studyMinutes = first.minutes;
         dom.studyMinInput.value = first.minutes;
         state.currentSubject = first.subject;
+        state.selectedTodoCategory = 'すべて';
         state.selectedTaskIndex = first.taskIndex;
         applySubjectTheme(first.subject);
         renderSubjectTabs();
@@ -6378,7 +6729,6 @@
           dayValues.push(Math.round((state.dailyRecords[key] || 0) / 60));
         }
 
-        // 1日あたりの目標ペース（分）を算出
         let targetDailyMins = 0;
         const legendEl = document.getElementById('weeklyGoalLineLegend');
         if (state.savedGoal && state.savedGoal.hours && state.savedGoal.date) {
@@ -6545,7 +6895,6 @@
           <div class="pace-badge">🔥 必要ペース：<strong>1日 ${dailyHours} 時間</strong></div>
         `;
 
-        // 今日のノルマ進捗計算
         const todayKey = getDateString(0);
         const todayDoneMins = Math.floor((state.dailyRecords[todayKey] || 0) / 60);
         const dailyTargetMins = Math.max(1, Math.round(parseFloat(dailyHours) * 60));
@@ -6669,6 +7018,33 @@
               state.aiPlanQueueIndex = 0;
               syncModeUI();
               showToast('✕ AI計画の連続実行キューを解除しました');
+              break;
+            case 'select-todo-category':
+              state.selectedTodoCategory = actionEl.dataset.category;
+              applySubjectTheme(state.currentSubject);
+              renderTodos();
+              break;
+            case 'open-add-todo-category-modal':
+              updateLabLabels();
+              openModal('addTodoCategoryModal');
+              setTimeout(() => document.getElementById('newTodoCategoryInput').focus(), 50);
+              break;
+            case 'execute-add-todo-category':
+              addTodoCategory();
+              break;
+            case 'delete-todo-category':
+              e.stopPropagation();
+              deleteTodoCategory(actionEl.dataset.category);
+              break;
+            case 'open-bulk-todo-modal':
+              openModal('bulkTodoModal');
+              setTimeout(() => document.getElementById('bulkTodoTextarea').focus(), 50);
+              break;
+            case 'copy-todo-ai-prompt':
+              copyTodoAiPrompt();
+              break;
+            case 'execute-bulk-todos':
+              parseAndAddBulkTodos();
               break;
             case 'select-todo-est':
               state.selectedTodoEstMinutes = Number(actionEl.dataset.est) || 0;
@@ -6985,6 +7361,13 @@
         if (newTopicInput) {
           newTopicInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' && !e.isComposing) addCustomTopic();
+          });
+        }
+
+        const newTodoCatInput = document.getElementById('newTodoCategoryInput');
+        if (newTodoCatInput) {
+          newTodoCatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.isComposing) addTodoCategory();
           });
         }
 
