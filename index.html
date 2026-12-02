@@ -18,7 +18,7 @@
     }
 
     /* =========================================
-       テーマ1：スタンダード（デフォルト）
+       厳選5大テーマ
        ========================================= */
     :root {
       --bg: #e2e8f0;
@@ -47,9 +47,6 @@
       --subject-bg: rgba(239, 68, 68, 0.12);
     }
 
-    /* =========================================
-       テーマ2：従来のダークモード
-       ========================================= */
     [data-theme="dark"] {
       --bg: #0f172a;
       --bg-image: none;
@@ -74,9 +71,6 @@
       --modal-overlay: rgba(0, 0, 0, 0.75);
     }
 
-    /* =========================================
-       テーマ3：案1 ミッドナイト・ネオン＆グラス（サイバー）
-       ========================================= */
     [data-theme="cyber"] {
       --bg: #070b14;
       --bg-image: radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.16), transparent 42%),
@@ -103,9 +97,6 @@
       --modal-overlay: rgba(3, 7, 18, 0.8);
     }
 
-    /* =========================================
-       テーマ4：案2 ボタニカル・セージ＆クリーム（カフェ）
-       ========================================= */
     [data-theme="botanical"] {
       --bg: #f5f3ee;
       --bg-image: radial-gradient(circle at 80% 10%, rgba(45, 106, 79, 0.06), transparent 45%);
@@ -131,9 +122,6 @@
       --modal-overlay: rgba(44, 53, 49, 0.5);
     }
 
-    /* =========================================
-       テーマ5：案3 モノクローム・スタジオ（超ミニマル）
-       ========================================= */
     [data-theme="monochrome"] {
       --bg: #f4f4f5;
       --bg-image: none;
@@ -159,17 +147,13 @@
       --modal-overlay: rgba(24, 24, 27, 0.5);
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Outfit', 'Noto Sans JP', sans-serif;
@@ -204,12 +188,8 @@
     }
 
     @media (max-width: 640px) {
-      header {
-        gap: 6px;
-      }
-      .logo {
-        font-size: 1.25rem;
-      }
+      header { gap: 6px; }
+      .logo { font-size: 1.25rem; }
       .header-controls {
         width: 100%;
         justify-content: space-between;
@@ -251,8 +231,7 @@
       transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .icon-btn:hover,
-    .icon-btn:focus-visible {
+    .icon-btn:hover, .icon-btn:focus-visible {
       transform: translateY(-2px);
       border-color: var(--primary);
       outline: none;
@@ -265,17 +244,36 @@
       border: var(--card-border-width) solid transparent;
     }
 
-    .header-back-btn.visible {
-      display: inline-flex;
-    }
+    .header-back-btn.visible { display: inline-flex; }
 
-    .header-back-btn:hover,
-    .header-back-btn:focus-visible {
+    .header-back-btn:hover, .header-back-btn:focus-visible {
       background-color: var(--primary-hover);
       border-color: var(--accent);
       color: var(--primary-text);
       transform: translateY(-2px);
     }
+
+    /* ヘッダー常駐：メインタイマー計測中ピル */
+    .header-live-timer-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background-color: var(--break-light);
+      border: 1.5px solid var(--break-color);
+      color: var(--break-color);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+
+    .header-live-timer-pill.visible { display: inline-flex; }
+    .header-live-timer-pill:hover { transform: translateY(-1px); }
 
     .logo {
       font-size: 1.55rem;
@@ -315,20 +313,14 @@
       color: var(--primary-text);
     }
 
-    .ai-plan-header-btn:hover,
-    .ai-plan-header-btn:focus-visible {
+    .ai-plan-header-btn:hover, .ai-plan-header-btn:focus-visible {
       border-color: var(--primary);
       filter: brightness(1.06);
     }
 
     /* --- ページ・カード共通 --- */
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-    }
+    .page { display: none; }
+    .page.active { display: block; }
 
     .card {
       background-color: var(--card-bg);
@@ -342,7 +334,6 @@
       transition: background-color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease;
     }
 
-    /* --- 上段 1:1 均等グリッド / 下段 3列均等グリッド --- */
     .timer-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -358,10 +349,7 @@
     }
 
     @media (max-width: 820px) {
-      .timer-grid,
-      .nav-buttons {
-        grid-template-columns: 1fr;
-      }
+      .timer-grid, .nav-buttons { grid-template-columns: 1fr; }
     }
 
     .nav-btn-lab {
@@ -369,7 +357,6 @@
       border-color: var(--primary);
     }
 
-    /* AI自動計画キューバナー（タイマーカード上部） */
     .ai-queue-banner {
       width: 100%;
       padding: 8px 12px;
@@ -385,11 +372,8 @@
       font-weight: 800;
     }
 
-    .ai-queue-banner.active {
-      display: flex;
-    }
+    .ai-queue-banner.active { display: flex; }
 
-    /* ポモドーロ自動サイクル & セット数カウンターバー */
     .pomodoro-meta-bar {
       display: flex;
       align-items: center;
@@ -435,7 +419,7 @@
     }
 
     /* =========================================================================
-       テーマ着せ替えモーダル：横広2カラム化 ＆ 大型「✕ 閉じる」ピルボタン
+       テーマ着せ替えモーダル（厳選5大テーマ）
        ========================================================================= */
     .modal-header-row {
       display: flex;
@@ -463,50 +447,29 @@
       transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .modal-close-pill:hover,
-    .modal-close-pill:focus-visible {
+    .modal-close-pill:hover, .modal-close-pill:focus-visible {
       border-color: var(--danger);
       color: var(--danger);
       transform: translateY(-1px);
       outline: none;
     }
 
-    .modal-card.theme-modal-wide {
-      max-width: 880px;
-      padding: 22px 24px;
-    }
-
-    .theme-modal-two-col {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    @media (max-width: 780px) {
-      .theme-modal-two-col {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .theme-preset-grid-compact {
+    .theme-preset-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
     @media (max-width: 520px) {
-      .theme-preset-grid-compact {
-        grid-template-columns: 1fr;
-      }
+      .theme-preset-grid { grid-template-columns: 1fr; }
     }
 
     .theme-option-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
-      padding: 12px 14px;
+      gap: 7px;
+      padding: 13px 15px;
       border-radius: 16px;
       border: 2px solid var(--card-border);
       background-color: var(--input-bg);
@@ -536,13 +499,13 @@
     }
 
     .theme-option-title {
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 800;
       line-height: 1.3;
     }
 
     .theme-option-desc {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--sub-text);
       line-height: 1.35;
     }
@@ -561,48 +524,8 @@
       border: 1.5px solid rgba(128, 128, 128, 0.35);
     }
 
-    .custom-theme-maker {
-      padding: 15px 16px;
-      border-radius: 18px;
-      background-color: var(--input-bg);
-      border: 2px dashed var(--primary);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .custom-color-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .color-picker-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 11px;
-      border-radius: 11px;
-      background-color: var(--card-bg);
-      border: 1px solid var(--card-border);
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .color-picker-item input[type="color"] {
-      width: 34px;
-      height: 26px;
-      border: none;
-      border-radius: 7px;
-      background: none;
-      cursor: pointer;
-      padding: 0;
-    }
-
     /* =========================================================================
-       「暗記・弱点ラボ」1画面完結・2カラム＆1行ヘッダー圧縮レイアウト
+       「暗記・弱点ラボ」統合2タブ（忘却曲線＆弱点カード ／ ミニテスト）
        ========================================================================= */
     .lab-shell {
       background-color: var(--card-bg);
@@ -651,42 +574,9 @@
       white-space: nowrap;
     }
 
-    .lab-stat-pill.due {
+    .lab-stat-pill.weak {
       border-color: rgba(239, 68, 68, 0.45);
       color: var(--danger);
-    }
-
-    .lab-stat-pill.weak {
-      border-color: rgba(245, 158, 11, 0.45);
-      color: var(--accent);
-    }
-
-    .lab-mini-timer-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1.5px solid var(--primary);
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .lab-mini-timer-btn:hover {
-      background: var(--primary);
-      color: var(--primary-text);
-    }
-
-    .lab-mini-timer-btn.running {
-      background: var(--break-color);
-      border-color: var(--break-color);
-      color: #ffffff;
     }
 
     .lab-subject-tabs {
@@ -697,9 +587,7 @@
     }
 
     @media (max-width: 680px) {
-      .lab-subject-tabs {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+      .lab-subject-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     .lab-topic-bar {
@@ -715,7 +603,7 @@
       margin-bottom: 12px;
     }
 
-    .lab-topic-left {
+    .lab-topic-left, .lab-topic-right {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -752,6 +640,28 @@
     .direction-toggle-btn.reversed {
       background: var(--primary);
       color: var(--primary-text);
+    }
+
+    .weak-filter-btn {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--danger);
+      background: var(--card-bg);
+      color: var(--danger);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .weak-filter-btn.active {
+      background: var(--danger);
+      color: #ffffff;
     }
 
     .topic-chip {
@@ -800,25 +710,17 @@
       transition: all 0.15s ease;
     }
 
-    .topic-chip-add:hover {
-      background: var(--primary-light);
-    }
+    .topic-chip-add:hover { background: var(--primary-light); }
 
     .lab-subtabs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
       background: var(--input-bg);
       border: 1px solid var(--card-border);
       padding: 4px;
       border-radius: 14px;
       margin-bottom: 14px;
-    }
-
-    @media (max-width: 560px) {
-      .lab-subtabs {
-        grid-template-columns: 1fr;
-      }
     }
 
     .lab-subtab-btn {
@@ -828,7 +730,7 @@
       background: transparent;
       color: var(--sub-text);
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       cursor: pointer;
       font-family: inherit;
       transition: all 0.2s ease;
@@ -848,13 +750,10 @@
     }
 
     @media (max-width: 820px) {
-      .lab-two-col {
-        grid-template-columns: 1fr;
-      }
+      .lab-two-col { grid-template-columns: 1fr; }
     }
 
-    .lab-col-left,
-    .lab-col-right {
+    .lab-col-left, .lab-col-right {
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -880,9 +779,7 @@
     }
 
     @media (max-width: 580px) {
-      .quiz-mode-cards {
-        grid-template-columns: 1fr;
-      }
+      .quiz-mode-cards { grid-template-columns: 1fr; }
     }
 
     .quiz-mode-card {
@@ -944,9 +841,7 @@
     }
 
     @media (max-width: 580px) {
-      .quiz-choices-grid {
-        grid-template-columns: 1fr;
-      }
+      .quiz-choices-grid { grid-template-columns: 1fr; }
     }
 
     .quiz-choice-btn {
@@ -1007,12 +902,10 @@
       gap: 12px;
     }
 
-    .flashcard-stage {
-      perspective: 1000px;
-    }
+    .flashcard-stage { perspective: 1000px; }
 
     .flashcard-box {
-      min-height: 215px;
+      min-height: 225px;
       border-radius: 20px;
       padding: 22px 18px;
       background: var(--input-bg);
@@ -1028,9 +921,7 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .flashcard-box:hover {
-      transform: translateY(-2px);
-    }
+    .flashcard-box:hover { transform: translateY(-2px); }
 
     .flashcard-top-left {
       position: absolute;
@@ -1066,10 +957,35 @@
       border: 1px solid var(--subject-color);
     }
 
-    .flashcard-level-pill {
+    .flashcard-top-right {
       position: absolute;
-      top: 12px;
-      right: 14px;
+      top: 10px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-weak-star-btn {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--sub-text);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .card-weak-star-btn.is-weak {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+    }
+
+    .flashcard-level-pill {
       font-size: 0.7rem;
       font-weight: 700;
       color: var(--sub-text);
@@ -1081,7 +997,7 @@
       line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
-      margin-top: 12px;
+      margin-top: 16px;
     }
 
     .flashcard-hint {
@@ -1114,10 +1030,7 @@
       transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
-    .sr-btn:hover {
-      transform: translateY(-2px);
-    }
-
+    .sr-btn:hover { transform: translateY(-2px); }
     .sr-btn.again { border-color: rgba(239, 68, 68, 0.5); color: var(--danger); }
     .sr-btn.hard { border-color: rgba(245, 158, 11, 0.5); color: var(--accent); }
     .sr-btn.good { border-color: rgba(16, 185, 129, 0.5); color: var(--break-color); }
@@ -1265,103 +1178,10 @@
       border-color: var(--break-color);
     }
 
-    .quick-chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin: 2px 0;
-    }
-
-    .quick-chip-btn {
-      padding: 5px 9px;
-      border-radius: 999px;
-      border: 1.5px solid var(--card-border);
-      background: var(--card-bg);
-      color: var(--sub-text);
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s ease;
-    }
-
-    .quick-chip-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .quick-chip-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--primary-text);
-    }
-
-    .weakness-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 340px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
-    .weakness-item {
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      border-left: 4px solid var(--danger);
-      border-radius: 14px;
-      padding: 11px 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .weakness-item.mastered {
-      border-left-color: var(--break-color);
-      opacity: 0.72;
-    }
-
-    .weakness-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .weakness-topic-badge {
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 7px;
-      background: var(--subject-bg);
-      color: var(--subject-color);
-      border: 1px solid var(--subject-color);
-    }
-
-    .weakness-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 7px;
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .weakness-cause {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 7px;
-      background: rgba(239, 68, 68, 0.12);
+    .manage-card-badge.weak {
+      background: rgba(239, 68, 68, 0.15);
       color: var(--danger);
-    }
-
-    .weakness-solution {
-      font-size: 0.85rem;
-      font-weight: 600;
-      line-height: 1.45;
+      border-color: var(--danger);
     }
 
     /* --- 🎧 環境音ミキサーモーダル（2列×3行） --- */
@@ -1599,8 +1419,7 @@
       transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn:hover,
-    .btn:focus-visible {
+    .btn:hover, .btn:focus-visible {
       transform: translateY(-2px);
       outline: none;
     }
@@ -1611,9 +1430,7 @@
       box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.2);
     }
 
-    .btn-primary:hover {
-      background-color: var(--primary-hover);
-    }
+    .btn-primary:hover { background-color: var(--primary-hover); }
 
     .btn-success {
       background-color: var(--break-color);
@@ -1695,9 +1512,7 @@
       transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .subject-tab:hover {
-      border-color: var(--primary);
-    }
+    .subject-tab:hover { border-color: var(--primary); }
 
     .subject-dot {
       width: 8px;
@@ -1712,11 +1527,8 @@
       border-color: var(--subject-color);
     }
 
-    .subject-tab.active .subject-dot {
-      background-color: #ffffff !important;
-    }
+    .subject-tab.active .subject-dot { background-color: #ffffff !important; }
 
-    /* Todoカード内カテゴリーチップバー（labTopicBarと統一感あるデザイン） */
     .todo-category-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1802,20 +1614,9 @@
       gap: 6px;
     }
 
-    .empty-state-icon {
-      font-size: 1.8rem;
-    }
-
-    .empty-state-title {
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-
-    .empty-state-sub {
-      font-size: 0.78rem;
-      line-height: 1.5;
-    }
+    .empty-state-icon { font-size: 1.8rem; }
+    .empty-state-title { font-weight: 800; font-size: 0.92rem; color: var(--text); }
+    .empty-state-sub { font-size: 0.78rem; line-height: 1.5; }
 
     .todo-item {
       display: flex;
@@ -1905,11 +1706,8 @@
       flex-shrink: 0;
     }
 
-    .delete-btn:hover {
-      opacity: 1;
-    }
+    .delete-btn:hover { opacity: 1; }
 
-    /* AIプロンプトコピーボックス（Todo一括追加モーダル内） */
     .ai-prompt-box {
       padding: 10px 12px;
       border-radius: 13px;
@@ -1943,8 +1741,7 @@
       transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .nav-btn:hover,
-    .nav-btn:focus-visible {
+    .nav-btn:hover, .nav-btn:focus-visible {
       transform: translateY(-3px);
       border-color: var(--primary);
       outline: none;
@@ -1964,10 +1761,7 @@
       gap: 6px;
     }
 
-    .nav-btn-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
+    .nav-btn-title { font-size: 1.08rem; font-weight: 800; }
 
     .streak-pill-badge {
       font-size: 0.72rem;
@@ -1980,17 +1774,8 @@
       white-space: nowrap;
     }
 
-    .nav-btn-sub {
-      font-size: 0.78rem;
-      color: var(--sub-text);
-    }
-
-    .nav-btn-icon {
-      font-size: 1.45rem;
-      color: var(--primary);
-      font-weight: 800;
-      flex-shrink: 0;
-    }
+    .nav-btn-sub { font-size: 0.78rem; color: var(--sub-text); }
+    .nav-btn-icon { font-size: 1.45rem; color: var(--primary); font-weight: 800; flex-shrink: 0; }
 
     /* --- 進捗バー・記録画面 --- */
     .goal-progress-card {
@@ -2037,9 +1822,7 @@
     }
 
     @media (max-width: 780px) {
-      .charts-grid {
-        grid-template-columns: 1fr;
-      }
+      .charts-grid { grid-template-columns: 1fr; }
     }
 
     .chart-box {
@@ -2081,16 +1864,8 @@
       padding: 16px;
     }
 
-    .chart-empty-overlay strong {
-      font-size: 0.92rem;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .chart-empty-overlay span {
-      font-size: 0.76rem;
-      color: var(--sub-text);
-    }
+    .chart-empty-overlay strong { font-size: 0.92rem; color: var(--text); margin-bottom: 4px; }
+    .chart-empty-overlay span { font-size: 0.76rem; color: var(--sub-text); }
 
     .stats-summary {
       display: grid;
@@ -2109,10 +1884,7 @@
       gap: 5px;
     }
 
-    .stat-value {
-      font-size: 1.28rem;
-      font-weight: 800;
-    }
+    .stat-value { font-size: 1.28rem; font-weight: 800; }
 
     .stat-label {
       font-size: 0.82rem;
@@ -2168,11 +1940,7 @@
       gap: 4px;
     }
 
-    .label-hint {
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--sub-text);
-    }
+    .label-hint { font-size: 0.75rem; font-weight: 500; color: var(--sub-text); }
 
     .date-input-wrapper {
       position: relative;
@@ -2194,15 +1962,9 @@
       cursor: pointer;
     }
 
-    .date-input-icon {
-      position: absolute;
-      right: 14px;
-      font-size: 1.15rem;
-      pointer-events: none;
-    }
+    .date-input-icon { position: absolute; right: 14px; font-size: 1.15rem; pointer-events: none; }
 
-    .form-group input[type="text"],
-    .form-group input[type="number"] {
+    .form-group input[type="text"], .form-group input[type="number"] {
       padding: 12px 14px;
       border-radius: 13px;
       border: var(--card-border-width) solid var(--input-border);
@@ -2224,16 +1986,8 @@
       gap: 3px;
     }
 
-    .pace-preview-main {
-      font-size: 1.06rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .pace-preview-sub {
-      font-size: 0.78rem;
-      color: var(--sub-text);
-    }
+    .pace-preview-main { font-size: 1.06rem; font-weight: 800; color: var(--primary); }
+    .pace-preview-sub { font-size: 0.78rem; color: var(--sub-text); }
 
     .goal-saved-card {
       margin-top: 18px;
@@ -2264,9 +2018,7 @@
       font-size: 0.86rem;
     }
 
-    .pace-badge strong {
-      color: var(--primary);
-    }
+    .pace-badge strong { color: var(--primary); }
 
     /* --- モーダル共通 --- */
     .modal-overlay {
@@ -2281,9 +2033,7 @@
       padding: 16px;
     }
 
-    .modal-overlay.active {
-      display: flex;
-    }
+    .modal-overlay.active { display: flex; }
 
     .modal-card {
       background-color: var(--card-bg);
@@ -2309,9 +2059,7 @@
     }
 
     @media (max-width: 480px) {
-      .ai-time-chips {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+      .ai-time-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     .ai-time-chip {
@@ -2369,27 +2117,9 @@
       border-color: var(--primary);
     }
 
-    .ai-plan-step {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 2px;
-    }
-
-    .ai-plan-main {
-      font-size: 0.94rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .ai-plan-reason {
-      font-size: 0.76rem;
-      color: var(--sub-text);
-      margin-top: 2px;
-    }
+    .ai-plan-step { font-size: 0.74rem; font-weight: 800; color: var(--primary); margin-bottom: 2px; }
+    .ai-plan-main { font-size: 0.94rem; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ai-plan-reason { font-size: 0.76rem; color: var(--sub-text); margin-top: 2px; }
 
     .ai-plan-duration {
       font-size: 0.84rem;
@@ -2403,7 +2133,7 @@
     }
 
     /* =========================================================================
-       4. 「ヘルプ・保存」縦長スクロール廃止 ＆ 1行タブ切り替え1画面完結化
+       軽量版「ヘルプ・保存」タブUI（SVG全廃・絵文字＆テキストカード）
        ========================================================================= */
     .help-tab-bar {
       display: grid;
@@ -2417,9 +2147,7 @@
     }
 
     @media (max-width: 780px) {
-      .help-tab-bar {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .help-tab-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     .help-tab-btn {
@@ -2438,9 +2166,7 @@
       transition: all 0.15s ease;
     }
 
-    .help-tab-btn:hover {
-      color: var(--text);
-    }
+    .help-tab-btn:hover { color: var(--text); }
 
     .help-tab-btn.active {
       background-color: var(--primary);
@@ -2448,120 +2174,56 @@
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
     }
 
-    .help-tab-panel {
-      display: none;
-    }
+    .help-tab-panel { display: none; }
+    .help-tab-panel.active { display: block; }
 
-    .help-tab-panel.active {
-      display: block;
-    }
-
-    .quickstart-grid {
+    .help-cards-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
+    }
+
+    .help-cards-grid.two-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     @media (max-width: 780px) {
-      .quickstart-grid {
-        grid-template-columns: 1fr;
-      }
+      .help-cards-grid, .help-cards-grid.two-cols { grid-template-columns: 1fr; }
     }
 
-    .quickstart-card {
-      background-color: var(--input-bg);
-      border: var(--card-border-width) solid var(--card-border);
-      border-radius: 18px;
-      padding: 16px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-    }
-
-    .quickstart-step-badge {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 11px;
-      border-radius: 999px;
-      background-color: var(--primary);
-      color: var(--primary-text);
-      letter-spacing: 0.04em;
-    }
-
-    .quickstart-svg-box {
-      width: 100%;
-      max-width: 220px;
-      height: 110px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 8px;
-    }
-
-    .quickstart-card h4 {
-      font-size: 0.96rem;
-      font-weight: 800;
-    }
-
-    .quickstart-card p {
-      font-size: 0.8rem;
-      color: var(--sub-text);
-      line-height: 1.5;
-    }
-
-    .help-panel-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .help-panel-grid.three-cols {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    @media (max-width: 820px) {
-      .help-panel-grid,
-      .help-panel-grid.three-cols {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .help-visual-card {
+    .help-clean-card {
       background-color: var(--input-bg);
       border: 1.5px solid var(--card-border);
       border-radius: 18px;
-      padding: 15px 16px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .help-mock-illustration {
-      width: 100%;
-      height: 104px;
-      background-color: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-    }
-
-    .help-content h4 {
-      font-size: 0.94rem;
+    .help-clean-badge {
+      align-self: flex-start;
+      font-size: 0.72rem;
       font-weight: 800;
-      margin-bottom: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .help-clean-icon {
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    .help-clean-card h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
       line-height: 1.35;
     }
 
-    .help-content p {
-      font-size: 0.8rem;
+    .help-clean-card p {
+      font-size: 0.81rem;
       color: var(--sub-text);
       line-height: 1.55;
     }
@@ -2616,6 +2278,9 @@
       <div class="brand-group">
         <button type="button" class="icon-btn header-back-btn" id="headerBackBtn" data-action="navigate" data-target="page-timer">← タイマーに戻る</button>
         <div class="logo" data-action="navigate" data-target="page-timer" title="タイマー画面へ">⏱ FOCUS TIMER</div>
+        <button type="button" class="header-live-timer-pill" id="headerLiveTimerPill" data-action="navigate" data-target="page-timer" title="タイマー画面へ移動">
+          ⏱ 計測中 25:00
+        </button>
       </div>
       <div class="header-controls">
         <button type="button" class="icon-btn" id="ambientHeaderBtn" data-action="open-sound-modal">🎧 環境音</button>
@@ -2634,7 +2299,6 @@
       <div class="timer-grid">
         <!-- 左：タイマーカード -->
         <section class="card timer-card" aria-label="タイマー計測パネル">
-          <!-- AI自動計画 一括キュー実行バナー -->
           <div class="ai-queue-banner" id="aiQueueBanner">
             <span id="aiQueueBannerText">✨ AI計画実行中：STEP 1 / 2</span>
             <button type="button" class="stat-edit-btn" style="margin-top:0; padding: 3px 9px;" data-action="cancel-ai-queue">キュー解除</button>
@@ -2656,7 +2320,6 @@
             </div>
           </div>
 
-          <!-- ポモドーロ自動サイクル & セット数カウンター -->
           <div class="pomodoro-meta-bar" id="pomodoroMetaBar">
             <button type="button" class="auto-cycle-toggle" id="autoCycleToggleBtn" data-action="toggle-auto-cycle">
               🔄 自動連続: OFF
@@ -2706,10 +2369,7 @@
             </div>
           </div>
 
-          <!-- 3列×2行 教科ボタン -->
           <div class="subject-tabs" id="subjectTabsContainer"></div>
-
-          <!-- カテゴリー階層チップバー（すべて ＋ 学校 ＋ 塾 ＋ ＋追加） -->
           <div class="todo-category-bar" id="todoCategoryBar"></div>
 
           <div class="todo-input-group">
@@ -2717,7 +2377,6 @@
             <button type="button" class="btn btn-primary" style="flex: 0 0 auto; padding: 10px 16px;" data-action="add-todo">追加</button>
           </div>
 
-          <!-- タスク目標時間ワンタップ付与チップ -->
           <div class="todo-est-chips" id="todoEstChips">
             <span style="font-size: 0.72rem; font-weight: 700; color: var(--sub-text);">⏱ 目安時間：</span>
             <button type="button" class="todo-est-chip active" data-action="select-todo-est" data-est="0">なし</button>
@@ -2731,7 +2390,7 @@
         </section>
       </div>
 
-      <!-- 下段ナビゲーション（3列均等グリッド） -->
+      <!-- 下段ナビゲーション -->
       <nav class="nav-buttons" aria-label="サブ画面への移動">
         <button type="button" class="nav-btn" data-action="navigate" data-target="page-goals">
           <div class="nav-btn-content">
@@ -2753,7 +2412,7 @@
         <button type="button" class="nav-btn nav-btn-lab" data-action="navigate" data-target="page-lab">
           <div class="nav-btn-content">
             <span class="nav-btn-title">🧠 暗記・弱点ラボ</span>
-            <span class="nav-btn-sub">忘却曲線カード・ミニテスト・弱点ノート</span>
+            <span class="nav-btn-sub">忘却曲線＆弱点カード・4択ミニテスト</span>
           </div>
           <span class="nav-btn-icon">➔</span>
         </button>
@@ -2849,7 +2508,6 @@
           <p id="displayDetails" style="margin-top: 5px; color: var(--sub-text); font-size: 0.85rem;"></p>
           <div class="goal-pace-badges" id="displayPaceBadges"></div>
 
-          <!-- 今日あと何分やればペース通りかリアルタイム進捗バー -->
           <div style="margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--card-bg); border: 1.5px solid var(--primary); text-align: left;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 0.84rem; font-weight: 800; margin-bottom: 6px;">
               <span id="todayQuotaStatusText" style="color: var(--primary);">🔥 今日あと 0分 でノルマ達成！</span>
@@ -2873,21 +2531,17 @@
       </div>
     </section>
 
-    <!-- ページ 4: 第3のメイン機能「🧠 暗記・弱点ラボ」（2カラム＆1行圧縮・1画面完結UI） -->
+    <!-- ページ 4: 第3のメイン機能「🧠 暗記・弱点ラボ」（弱点フラグ統合版・2タブ構成） -->
     <section class="page" id="page-lab" aria-label="暗記・弱点ラボ">
       <div class="lab-shell">
         <div class="lab-top-header">
           <div class="lab-title-group">
             <h2 style="font-weight: 800; font-size: 1.25rem;">🧠 暗記・弱点ラボ</h2>
             <span class="active-subject-pill" id="labSubjectBadge">国語モード</span>
-            <button type="button" class="lab-mini-timer-btn" id="labMiniTimerBtn" data-action="toggle-lab-mini-timer">
-              ⏱ 15分計測しながら暗記
-            </button>
           </div>
           <div class="lab-inline-pills">
             <span class="lab-stat-pill" id="labPillCards">🃏 0枚 / 習得 0</span>
-            <span class="lab-stat-pill due" id="labPillDue">🔥 要復習 0</span>
-            <span class="lab-stat-pill weak" id="labPillWeak">❌ 弱点 0</span>
+            <span class="lab-stat-pill weak" id="labPillWeak">🔥 要復習（弱点）0</span>
           </div>
         </div>
 
@@ -2895,12 +2549,11 @@
         <div class="lab-topic-bar" id="labTopicBar"></div>
 
         <div class="lab-subtabs">
-          <button type="button" class="lab-subtab-btn active" id="subtabCards" data-action="set-lab-tab" data-tab="cards">🧠 忘却曲線カード</button>
+          <button type="button" class="lab-subtab-btn active" id="subtabCards" data-action="set-lab-tab" data-tab="cards">🧠 忘却曲線＆弱点カード</button>
           <button type="button" class="lab-subtab-btn" id="subtabQuiz" data-action="set-lab-tab" data-tab="quiz">🎮 ミニテスト（4択・TA）</button>
-          <button type="button" class="lab-subtab-btn" id="subtabWeakness" data-action="set-lab-tab" data-tab="weakness">❌ 弱点ノート</button>
         </div>
 
-        <!-- パネルA: 忘却曲線フラッシュカード -->
+        <!-- パネルA: 忘却曲線フラッシュカード（弱点フラグ統合） -->
         <div id="labPanelCards">
           <div class="lab-two-col">
             <div class="lab-col-left">
@@ -2910,7 +2563,10 @@
                     <span class="flashcard-side-pill" id="flashcardSidePill">問題（表面）</span>
                     <span class="flashcard-topic-pill" id="flashcardTopicPill" style="display: none;"></span>
                   </div>
-                  <span class="flashcard-level-pill" id="flashcardLevelPill"></span>
+                  <div class="flashcard-top-right">
+                    <button type="button" class="card-weak-star-btn" id="toggleCardWeakFlagBtn" data-action="toggle-card-weak-flag" style="display: none;">🔥 弱点登録</button>
+                    <span class="flashcard-level-pill" id="flashcardLevelPill"></span>
+                  </div>
                   <div class="flashcard-text" id="flashcardText">右のフォームから問題と答えを登録しよう！</div>
                   <div class="flashcard-hint" id="flashcardHint">タップして答えをめくる</div>
                 </div>
@@ -2919,7 +2575,7 @@
               <div class="sr-rating-row" id="srRatingRow" style="display: none;">
                 <button type="button" class="sr-btn again" data-action="rate-flashcard" data-rating="again">
                   <span>😫 もう一回</span>
-                  <small style="font-size:0.68rem; opacity:0.85;">優先度UP・再出題</small>
+                  <small style="font-size:0.68rem; opacity:0.85;">自動で弱点（要復習）ON</small>
                 </button>
                 <button type="button" class="sr-btn hard" data-action="rate-flashcard" data-rating="hard">
                   <span>🤔 微妙</span>
@@ -2927,7 +2583,7 @@
                 </button>
                 <button type="button" class="sr-btn good" data-action="rate-flashcard" data-rating="good">
                   <span>✨ 完璧！</span>
-                  <small style="font-size:0.68rem; opacity:0.85;">習得レベルUP</small>
+                  <small style="font-size:0.68rem; opacity:0.85;">習得UP・弱点解除</small>
                 </button>
               </div>
             </div>
@@ -2940,10 +2596,13 @@
                 </div>
                 <input type="text" class="lab-input" id="cardFrontInput" placeholder="表面（問題・英単語・公式など）">
                 <input type="text" class="lab-input" id="cardBackInput" placeholder="裏面（答え・意味・解説）">
+                <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700; color: var(--danger); cursor: pointer;">
+                  <input type="checkbox" id="newCardIsWeakCheck" style="accent-color: var(--danger);">
+                  <span>🔥 最初から「要復習（弱点）」マークを付けて登録</span>
+                </label>
                 <button type="button" class="btn btn-primary" style="padding: 10px 14px; font-size: 0.86rem;" data-action="add-flashcard">1枚追加する</button>
 
                 <div class="lab-manage-actions" id="labManageActionsRow">
-                  <button type="button" class="stat-edit-btn" id="sendCardToWeaknessBtn" style="margin-top:0; color: var(--accent); border-color: var(--accent); display: none;" data-action="send-card-to-weakness">📌 弱点へ送る</button>
                   <button type="button" class="stat-edit-btn" id="openManageCardsBtn" style="margin-top:0; display: none;" data-action="open-manage-cards-modal">📋 一覧・削除</button>
                   <button type="button" class="stat-edit-btn" id="clearMasteredCardsBtn" style="margin-top:0; color: var(--break-color); border-color: var(--break-color); display: none;" data-action="clear-mastered-cards">✨ 習得済整理</button>
                   <button type="button" class="stat-edit-btn" id="deleteCurrentCardBtn" style="margin-top:0; color: var(--danger); display: none;" data-action="delete-current-flashcard">🗑️ 1枚削除</button>
@@ -2953,13 +2612,13 @@
           </div>
         </div>
 
-        <!-- パネルC: 🎮 暗記カード・ミニテストモード -->
+        <!-- パネルB: 🎮 暗記カード・ミニテストモード -->
         <div id="labPanelQuiz" style="display: none;">
           <div class="quiz-setup-box" id="quizSetupView">
             <div>
               <h3 style="font-weight: 800; font-size: 1.08rem;">🎮 暗記カード・ミニテスト（<span id="quizScopeLabel">国語</span>）</h3>
               <p style="font-size: 0.82rem; color: var(--sub-text); margin-top: 3px;" id="quizCardCountHint">
-                登録中のカードから自動で4択問題を生成します。間違えた問題は苦手度がUP！
+                登録中のカードから自動で4択問題を生成します。間違えた問題は自動で「🔥 要復習（弱点）」になります！
               </p>
             </div>
 
@@ -2967,7 +2626,7 @@
               <button type="button" class="quiz-mode-card" data-action="start-quiz" data-quiz-mode="standard">
                 <span style="font-size: 1.65rem;">📝</span>
                 <strong style="font-size: 0.94rem;">じっくり4択クイズ（最大10問）</strong>
-                <span style="font-size: 0.76rem; color: var(--sub-text);">苦手カードを優先出題！解説を確認しながら確実に定着</span>
+                <span style="font-size: 0.76rem; color: var(--sub-text);">要復習（弱点）カードを優先出題！解説を確認しながら確実に定着</span>
               </button>
 
               <button type="button" class="quiz-mode-card" data-action="start-quiz" data-quiz-mode="timeattack">
@@ -3005,312 +2664,112 @@
             <p style="font-size: 0.82rem; color: var(--sub-text);" id="quizResultSubText"></p>
 
             <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 4px;">
-              <button type="button" class="btn btn-secondary" id="sendWrongQuizToWeaknessBtn" style="flex: 0 0 auto; color: var(--accent); border-color: var(--accent); display: none;" data-action="send-wrong-quiz-to-weakness">
-                📌 間違えた問題を弱点ノートへ一括送信
+              <button type="button" class="btn btn-secondary" id="reviewWrongCardsNowBtn" style="flex: 0 0 auto; color: var(--danger); border-color: var(--danger); display: none;" data-action="jump-to-weak-cards">
+                🔥 間違えた弱点カードだけを復習する
               </button>
               <button type="button" class="btn btn-primary" style="flex: 0 0 auto;" data-action="reset-quiz-to-setup">🔄 もう一度挑戦する</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- パネルB: 間違い直し・弱点ノート -->
-        <div id="labPanelWeakness" style="display: none;">
-          <div class="lab-two-col">
-            <div class="lab-col-left">
-              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding: 4px 2px;">
-                <strong style="font-size: 0.88rem;">📋 ストック一覧</strong>
-                <label style="display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">
-                  <input type="checkbox" id="weaknessFilterUnresolved" checked>
-                  <span>未克服のみ表示</span>
-                </label>
-              </div>
-              <div class="weakness-list" id="weaknessList"></div>
-            </div>
-
-            <div class="lab-col-right">
-              <div class="lab-form-box">
-                <div class="lab-form-header">
-                  <strong style="font-size: 0.85rem;">✍️ 弱点ストック（<span id="weaknessFormSubjectLabel">国語</span>）</strong>
-                  <button type="button" class="quick-chip-btn" id="lastUsedUnitBtn" style="display: none; border-color: var(--primary); color: var(--primary);" data-action="apply-last-unit"></button>
-                </div>
-                <input type="text" class="lab-input" id="weaknessUnitInput" placeholder="単元名（空欄ならフォルダ名 or 自動番号）">
-                <select class="lab-input" id="weaknessCauseSelect">
-                  <option value="公式・知識不足">原因：公式・知識不足</option>
-                  <option value="計算・ケアレスミス">原因：計算・ケアレスミス</option>
-                  <option value="問題文の読み違い">原因：問題文の読み違い</option>
-                  <option value="解法が思いつかない">原因：解法が思いつかない</option>
-                  <option value="時間切れ">原因：時間切れ</option>
-                </select>
-
-                <div>
-                  <span style="font-size: 0.72rem; font-weight: 700; color: var(--sub-text); display: block; margin-bottom: 4px;">⚡ ワンタップ対策チップ（選ぶだけでもOK）</span>
-                  <div class="quick-chip-group" id="weaknessQuickChips">
-                    <button type="button" class="quick-chip-btn" data-action="toggle-weakness-chip" data-chip="公式・語句を覚え直す">公式・語句を覚え直す</button>
-                    <button type="button" class="quick-chip-btn" data-action="toggle-weakness-chip" data-chip="符号・計算ミスに注意">符号・計算ミスに注意</button>
-                    <button type="button" class="quick-chip-btn" data-action="toggle-weakness-chip" data-chip="問題文の条件に線を引く">問題文の条件に線を引く</button>
-                    <button type="button" class="quick-chip-btn" data-action="toggle-weakness-chip" data-chip="図や表を書いて整理する">図や表を書いて整理する</button>
-                    <button type="button" class="quick-chip-btn" data-action="toggle-weakness-chip" data-chip="類題を3問解き直す">類題を3問解き直す</button>
-                  </div>
-                </div>
-
-                <input type="text" class="lab-input" id="weaknessSolutionInput" placeholder="自由メモ（空欄でも自動補完されます）">
-                <button type="button" class="btn btn-primary" style="padding: 10px 14px; font-size: 0.86rem;" data-action="add-weakness">弱点ノートに記録する</button>
-              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         「ヘルプ・保存」縦長スクロール廃止 ＆ 1行タブ切り替え1画面化（page-help）
-         ========================================================================= -->
-    <section class="page" id="page-help" aria-label="使い方図解ガイドとデータ保存">
+    <!-- ページ 5: 軽量版「ヘルプ・保存」 -->
+    <section class="page" id="page-help" aria-label="使い方ガイドとデータ保存">
       <div class="card">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
           <div>
-            <h2 style="font-weight: 800;">💡 FOCUS TIMER 図解ガイド & データ保存</h2>
-            <p style="color: var(--sub-text); font-size: 0.84rem; margin-top: 2px;">上のタブを切り替えると、各機能の図解やデータ保存画面をスクロールなしで一覧できます。</p>
+            <h2 style="font-weight: 800;">💡 FOCUS TIMER クイックガイド & データ保存</h2>
+            <p style="color: var(--sub-text); font-size: 0.84rem; margin-top: 2px;">各タブを切り替えると、主要な使い方やJSONデータ保存画面を一覧できます。</p>
           </div>
-          <span class="active-subject-pill" style="border-color: var(--primary); color: var(--primary); background: var(--primary-light);">1画面タブ表示</span>
         </div>
 
-        <!-- タブ切り替えピルバー（全5タブ1行統一） -->
         <div class="help-tab-bar" role="tablist" aria-label="ヘルプタブ">
           <button type="button" class="help-tab-btn active" data-action="select-help-tab" data-help-tab="quickstart">🚀 3ステップ基本</button>
           <button type="button" class="help-tab-btn" data-action="select-help-tab" data-help-tab="timer">⏱ 計測・タスク・音</button>
-          <button type="button" class="help-tab-btn" data-action="select-help-tab" data-help-tab="lab">🧠 暗記・4択・弱点</button>
-          <button type="button" class="help-tab-btn" data-action="select-help-tab" data-help-tab="ai">✨ AI計画・目標・色</button>
+          <button type="button" class="help-tab-btn" data-action="select-help-tab" data-help-tab="lab">🧠 暗記・弱点・4択</button>
+          <button type="button" class="help-tab-btn" data-action="select-help-tab" data-help-tab="ai">✨ AI計画・目標</button>
           <button type="button" class="help-tab-btn" data-action="select-help-tab" data-help-tab="backup">💾 データ保存・復元</button>
         </div>
 
-        <!-- タブ1：3ステップ基本の流れ -->
+        <!-- タブ1：3ステップ基本 -->
         <div class="help-tab-panel active" id="help-panel-quickstart">
-          <div class="quickstart-grid">
-            <div class="quickstart-card">
-              <span class="quickstart-step-badge">STEP 1</span>
-              <div class="quickstart-svg-box">
-                <svg width="190" height="94" viewBox="0 0 190 94" fill="none">
-                  <rect x="8" y="8" width="54" height="20" rx="6" fill="var(--primary)" />
-                  <text x="35" y="21" text-anchor="middle" fill="var(--primary-text)" font-size="9" font-weight="800">英語</text>
-                  <rect x="68" y="8" width="54" height="20" rx="6" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1.5" />
-                  <text x="95" y="21" text-anchor="middle" fill="var(--sub-text)" font-size="9" font-weight="700">数学</text>
-                  <rect x="128" y="8" width="54" height="20" rx="6" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1.5" />
-                  <text x="155" y="21" text-anchor="middle" fill="var(--sub-text)" font-size="9" font-weight="700">理科</text>
-                  <rect x="8" y="36" width="174" height="23" rx="8" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="1.5" />
-                  <circle cx="21" cy="47.5" r="4" fill="var(--primary)" />
-                  <text x="32" y="51" fill="var(--text)" font-size="9" font-weight="800">[学校] 単語帳 p.10〜20（集中対象）</text>
-                  <rect x="8" y="65" width="174" height="21" rx="8" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1" />
-                  <text x="21" y="78" fill="var(--sub-text)" font-size="8.5" font-weight="700">□ [塾] ワーク問題演習 [目安 30分]</text>
-                </svg>
-              </div>
-              <h4>1. 教科・カテゴリーとタスクを選ぶ</h4>
+          <div class="help-cards-grid">
+            <div class="help-clean-card">
+              <span class="help-clean-badge">STEP 1</span>
+              <div class="help-clean-icon">📋</div>
+              <h4>教科・カテゴリーとタスクを選ぶ</h4>
               <p>勉強する教科や「学校・塾」カテゴリーを選び、タスクをタップして「集中対象」にセットします。</p>
             </div>
-
-            <div class="quickstart-card">
-              <span class="quickstart-step-badge">STEP 2</span>
-              <div class="quickstart-svg-box">
-                <svg width="190" height="94" viewBox="0 0 190 94" fill="none">
-                  <circle cx="54" cy="47" r="34" stroke="var(--ring-bg)" stroke-width="7" />
-                  <path d="M54 13 A 34 34 0 1 1 22 58" stroke="var(--primary)" stroke-width="7" stroke-linecap="round" />
-                  <text x="54" y="51" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="800">25:00</text>
-                  <rect x="106" y="18" width="74" height="23" rx="11.5" fill="var(--primary)" />
-                  <text x="143" y="33" text-anchor="middle" fill="var(--primary-text)" font-size="9" font-weight="800">▶ スタート</text>
-                  <rect x="106" y="49" width="74" height="23" rx="11.5" fill="var(--break-light)" stroke="var(--break-color)" stroke-width="1.5" />
-                  <text x="143" y="64" text-anchor="middle" fill="var(--break-color)" font-size="8.5" font-weight="800">🔄 自動連続</text>
-                </svg>
-              </div>
-              <h4>2. タイマーで集中計測</h4>
-              <p>スタートを押すと計測開始！ポモドーロ自動連続やBGM再生にも対応しています。</p>
+            <div class="help-clean-card">
+              <span class="help-clean-badge">STEP 2</span>
+              <div class="help-clean-icon">⏱️</div>
+              <h4>タイマーで集中計測</h4>
+              <p>スタートを押すと計測開始！他の画面（ラボや記録）を開いている間も、ヘッダー右上に残り時間が表示されます。</p>
             </div>
-
-            <div class="quickstart-card">
-              <span class="quickstart-step-badge">STEP 3</span>
-              <div class="quickstart-svg-box">
-                <svg width="190" height="94" viewBox="0 0 190 94" fill="none">
-                  <rect x="12" y="52" width="14" height="28" rx="4" fill="var(--primary)" />
-                  <rect x="32" y="34" width="14" height="46" rx="4" fill="var(--accent)" />
-                  <rect x="52" y="22" width="14" height="58" rx="4" fill="var(--break-color)" />
-                  <line x1="8" y1="80" x2="72" y2="80" stroke="var(--card-border)" stroke-width="1.5" />
-                  <rect x="86" y="14" width="92" height="66" rx="12" fill="var(--input-bg)" stroke="var(--primary)" stroke-width="1.5" />
-                  <rect x="94" y="22" width="42" height="12" rx="6" fill="var(--primary-light)" />
-                  <text x="115" y="30" text-anchor="middle" fill="var(--primary)" font-size="7" font-weight="800">2カラムラボ</text>
-                  <text x="132" y="52" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="800">問題 ⇄ 答え</text>
-                  <text x="132" y="68" text-anchor="middle" fill="var(--accent)" font-size="7.5" font-weight="700">🃏 弱点→カード化</text>
-                </svg>
-              </div>
-              <h4>3. 分析・4択テスト & 弱点復習</h4>
-              <p>「きろく」で目標ラインと比較し、「暗記・弱点ラボ」の4択クイズや弱点ノートで復習します。</p>
+            <div class="help-clean-card">
+              <span class="help-clean-badge">STEP 3</span>
+              <div class="help-clean-icon">🧠</div>
+              <h4>分析・4択テスト & 弱点特訓</h4>
+              <p>「きろく」で目標ラインと比較し、「暗記・弱点ラボ」の4択クイズや「🔥 要復習（弱点）」フィルタで苦手を克服します。</p>
             </div>
           </div>
         </div>
 
-        <!-- タブ2：計測・タスク・環境音 -->
+        <!-- タブ2：計測・タスク・音 -->
         <div class="help-tab-panel" id="help-panel-timer">
-          <div class="help-panel-grid three-cols">
-            <div class="help-visual-card">
-              <div class="help-mock-illustration">
-                <svg width="160" height="92" viewBox="0 0 160 92" fill="none">
-                  <rect x="14" y="6" width="132" height="20" rx="10" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1.5" />
-                  <rect x="17" y="9" width="60" height="14" rx="7" fill="var(--primary)" />
-                  <text x="47" y="19" text-anchor="middle" fill="var(--primary-text)" font-size="7.5" font-weight="800">🔄 自動連続</text>
-                  <text x="110" y="19" text-anchor="middle" fill="var(--sub-text)" font-size="7.5" font-weight="700">🔥 2セット完了</text>
-                  <circle cx="80" cy="59" r="23" stroke="var(--ring-bg)" stroke-width="5" />
-                  <path d="M80 36 A 23 23 0 1 1 59 69" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" />
-                  <text x="80" y="63" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="800">25:00</text>
-                </svg>
-              </div>
-              <div class="help-content">
-                <h4>1. ポモドーロ自動連続 & バックグラウンド復帰</h4>
-                <p>「🔄 自動連続: ON」にすると25分集中→5分休憩→次の集中へ自動で切り替わります。画面を閉じても復帰時に経過時間を自動復元します。</p>
-              </div>
+          <div class="help-cards-grid">
+            <div class="help-clean-card">
+              <div class="help-clean-icon">🔄</div>
+              <h4>ポモドーロ自動連続 & バックグラウンド精度</h4>
+              <p>「🔄 自動連続: ON」にすると25分集中→5分休憩→次の集中へ自動移行します。別タブやスリープ復帰時も経過時間を正確に補正します。</p>
             </div>
-
-            <div class="help-visual-card">
-              <div class="help-mock-illustration">
-                <svg width="160" height="92" viewBox="0 0 160 92" fill="none">
-                  <rect x="10" y="10" width="140" height="31" rx="9" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="1.5" />
-                  <rect x="17" y="18" width="38" height="14" rx="5" fill="var(--primary)" />
-                  <text x="36" y="28" text-anchor="middle" fill="var(--primary-text)" font-size="7" font-weight="800">学校</text>
-                  <text x="61" y="28" fill="var(--text)" font-size="8" font-weight="800">英語長文 [目安30分]</text>
-                  <rect x="10" y="50" width="140" height="30" rx="9" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1" />
-                  <text x="20" y="68" fill="var(--sub-text)" font-size="8.2" font-weight="700">📥 テキスト・AIプロンプト一括追加</text>
-                </svg>
-              </div>
-              <div class="help-content">
-                <h4>2. カテゴリー分けTodo & AI一括追加</h4>
-                <p>「学校」「塾」などのカテゴリーチップでタスクを整理！右上の「📥 一括追加」からAI用プロンプトをコピーして大量の宿題を一瞬で取り込めます。</p>
-              </div>
+            <div class="help-clean-card">
+              <div class="help-clean-icon">📥</div>
+              <h4>カテゴリー分けTodo & AI一括追加</h4>
+              <p>「学校」「塾」などのカテゴリーチップでタスクを整理！右上の「📥 一括追加」からAI用プロンプトをコピーして大量の宿題を一瞬で取り込めます。</p>
             </div>
-
-            <div class="help-visual-card">
-              <div class="help-mock-illustration">
-                <svg width="160" height="92" viewBox="0 0 160 92" fill="none">
-                  <rect x="12" y="10" width="64" height="30" rx="9" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="1.5" />
-                  <text x="44" y="28" text-anchor="middle" fill="var(--primary)" font-size="8" font-weight="800">🎹 チル和音</text>
-                  <rect x="84" y="10" width="64" height="30" rx="9" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1" />
-                  <text x="116" y="28" text-anchor="middle" fill="var(--sub-text)" font-size="8" font-weight="700">🎶 オルゴール</text>
-                  <line x1="18" y1="58" x2="142" y2="58" stroke="var(--ring-bg)" stroke-width="5" stroke-linecap="round" />
-                  <line x1="18" y1="58" x2="92" y2="58" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" />
-                  <circle cx="92" cy="58" r="6.5" fill="var(--primary)" />
-                  <text x="80" y="80" text-anchor="middle" fill="var(--break-color)" font-size="7.5" font-weight="800">⏱️ 集中タイマー稼働中のみ再生</text>
-                </svg>
-              </div>
-              <div class="help-content">
-                <h4>3. 集中サウンド＆癒やしBGM</h4>
-                <p>通信ゼロで合成する<strong>雨音・カフェ音・焚き火</strong>に加え、<strong>カフェ風チル和音・癒やしオルゴール</strong>を搭載！勉強中だけ自動再生されます。</p>
-              </div>
+            <div class="help-clean-card">
+              <div class="help-clean-icon">🎹</div>
+              <h4>集中サウンド＆癒やしBGM</h4>
+              <p>通信ゼロで合成する<strong>雨音・カフェ音・焚き火</strong>に加え、<strong>カフェ風チル和音・癒やしオルゴール</strong>を搭載！集中タイマー稼働中だけ自動再生されます。</p>
             </div>
           </div>
         </div>
 
-        <!-- タブ3：暗記・ミニテスト・弱点ラボ -->
+        <!-- タブ3：暗記・弱点・4択 -->
         <div class="help-tab-panel" id="help-panel-lab">
-          <div class="help-panel-grid three-cols">
-            <div class="help-visual-card">
-              <div class="help-mock-illustration">
-                <svg width="160" height="92" viewBox="0 0 160 92" fill="none">
-                  <rect x="10" y="10" width="76" height="72" rx="10" fill="var(--input-bg)" stroke="var(--primary)" stroke-width="1.5" />
-                  <text x="48" y="38" text-anchor="middle" fill="var(--text)" font-size="8" font-weight="800">表→裏 ⇄ 裏→表</text>
-                  <rect x="18" y="54" width="60" height="14" rx="5" fill="var(--break-light)" />
-                  <text x="48" y="64" text-anchor="middle" fill="var(--break-color)" font-size="7" font-weight="800">⏱ 15分暗記タイマー</text>
-                  <rect x="94" y="10" width="56" height="72" rx="10" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1" />
-                  <rect x="100" y="18" width="44" height="14" rx="5" fill="var(--primary)" />
-                  <text x="122" y="28" text-anchor="middle" fill="var(--primary-text)" font-size="7" font-weight="800">＋1枚追加</text>
-                  <rect x="100" y="38" width="44" height="14" rx="5" fill="var(--card-bg)" stroke="var(--primary)" />
-                  <text x="122" y="48" text-anchor="middle" fill="var(--primary)" font-size="7" font-weight="800">📥一括追加</text>
-                  <rect x="100" y="58" width="44" height="14" rx="5" fill="var(--card-bg)" stroke="var(--card-border)" />
-                  <text x="122" y="68" text-anchor="middle" fill="var(--sub-text)" font-size="7" font-weight="700">📋一覧削除</text>
-                </svg>
-              </div>
-              <div class="help-content">
-                <h4>4. 出題方向切替 & ラボ内ミニタイマー</h4>
-                <p>「表→裏 ⇄ 裏→表」の逆方向出題や、ラボ上部「⏱ 15分計測しながら暗記」で画面を移動せずそのまま学習時間を記録できます。</p>
-              </div>
+          <div class="help-cards-grid">
+            <div class="help-clean-card">
+              <div class="help-clean-icon">🔥</div>
+              <h4>忘却曲線カード＆弱点マーク一本化</h4>
+              <p>カード右上の「🔥 弱点」ボタンや、「😫 もう一回」・4択ミスで自動的に弱点マークが付与されます。上部バーの「🔥 要復習（弱点）のみ」で苦手だけを一気に復習できます。</p>
             </div>
-
-            <div class="help-visual-card">
-              <div class="help-mock-illustration">
-                <svg width="160" height="92" viewBox="0 0 160 92" fill="none">
-                  <rect x="12" y="8" width="136" height="22" rx="8" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="1.5" />
-                  <text x="80" y="22" text-anchor="middle" fill="var(--primary)" font-size="8" font-weight="800">🎮 4択クイズ & ⚡ 60秒TA</text>
-                  <rect x="12" y="36" width="65" height="21" rx="7" fill="var(--break-light)" stroke="var(--break-color)" stroke-width="1.5" />
-                  <text x="44" y="49" text-anchor="middle" fill="var(--break-color)" font-size="7.5" font-weight="800">A. 正解！</text>
-                  <rect x="83" y="36" width="65" height="21" rx="7" fill="var(--input-bg)" stroke="var(--card-border)" />
-                  <text x="115" y="49" text-anchor="middle" fill="var(--sub-text)" font-size="7.5" font-weight="700">B. ひっかけ</text>
-                  <rect x="12" y="63" width="136" height="20" rx="10" fill="var(--primary)" />
-                  <text x="80" y="76" text-anchor="middle" fill="var(--primary-text)" font-size="7.5" font-weight="800">📌 誤答を弱点ノートへ一括送信</text>
-                </svg>
-              </div>
-              <div class="help-content">
-                <h4>5. ミニテスト（4択クイズ＆60秒TA）</h4>
-                <p>登録カードから4択問題を自動生成。じっくり10問と60秒タイムアタックで遊べ、間違えた問題はワンタップで弱点ノートへ送れます。</p>
-              </div>
+            <div class="help-clean-card">
+              <div class="help-clean-icon">⇄</div>
+              <h4>出題方向ワンタップ反転</h4>
+              <p>「⇄ 出題：表面→裏面 / 裏面→表面」を切り替えると、カードめくりと4択クイズの両方が逆方向出題になります。</p>
             </div>
-
-            <div class="help-visual-card">
-              <div class="help-mock-illustration">
-                <svg width="160" height="92" viewBox="0 0 160 92" fill="none">
-                  <rect x="12" y="10" width="136" height="44" rx="10" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1" />
-                  <rect x="12" y="10" width="4" height="44" rx="2" fill="var(--danger)" />
-                  <rect x="22" y="16" width="52" height="12" rx="4" fill="var(--primary-light)" />
-                  <text x="48" y="25" text-anchor="middle" fill="var(--primary)" font-size="7" font-weight="800">📌 二次関数</text>
-                  <text x="22" y="42" fill="var(--text)" font-size="8" font-weight="700">💡 軸と定義域で場合分け</text>
-                  <rect x="12" y="62" width="136" height="21" rx="10.5" fill="var(--primary)" />
-                  <text x="80" y="76" text-anchor="middle" fill="var(--primary-text)" font-size="7.5" font-weight="800">🃏 ワンタップで暗記カードへ変換</text>
-                </svg>
-              </div>
-              <div class="help-content">
-                <h4>6. 弱点ノート ⇄ 暗記カード相互変換</h4>
-                <p>弱点ノートにストックした項目を「🃏 カード化」ボタンで即暗記カードに変換可能！間違い直しから反復暗記へシームレスに繋がります。</p>
-              </div>
+            <div class="help-clean-card">
+              <div class="help-clean-icon">🎮</div>
+              <h4>じっくり4択クイズ & 60秒タイムアタック</h4>
+              <p>登録カードからひっかけ4択問題を自動生成！テスト終了後、間違えた弱点カードだけをワンタップで再復習できます。</p>
             </div>
           </div>
         </div>
 
-        <!-- タブ4：AI計画・目標・着せ替え -->
+        <!-- タブ4：AI計画・目標 -->
         <div class="help-tab-panel" id="help-panel-ai">
-          <div class="help-panel-grid">
-            <div class="help-visual-card">
-              <div class="help-mock-illustration">
-                <svg width="180" height="92" viewBox="0 0 180 92" fill="none">
-                  <rect x="14" y="10" width="46" height="18" rx="6" fill="var(--primary)" />
-                  <text x="37" y="22" text-anchor="middle" fill="var(--primary-text)" font-size="8" font-weight="800">60分</text>
-                  <rect x="67" y="10" width="46" height="18" rx="6" fill="var(--input-bg)" stroke="var(--card-border)" />
-                  <text x="90" y="22" text-anchor="middle" fill="var(--sub-text)" font-size="8" font-weight="700">90分</text>
-                  <rect x="120" y="10" width="46" height="18" rx="6" fill="var(--input-bg)" stroke="var(--card-border)" />
-                  <text x="143" y="22" text-anchor="middle" fill="var(--sub-text)" font-size="8" font-weight="700">2時間</text>
-                  <rect x="14" y="36" width="152" height="22" rx="8" fill="var(--input-bg)" stroke="var(--primary)" stroke-width="1.5" />
-                  <text x="22" y="50" fill="var(--text)" font-size="8" font-weight="800">🚀 全セット順番に自動スタート</text>
-                  <rect x="14" y="64" width="152" height="21" rx="8" fill="var(--input-bg)" stroke="var(--card-border)" stroke-width="1" />
-                  <text x="22" y="77" fill="var(--sub-text)" font-size="8" font-weight="700">STEP1 数学 → STEP2 英語 自動移行</text>
-                </svg>
-              </div>
-              <div class="help-content">
-                <h4>7. AI自動計画の「全セット一括キュー実行」</h4>
-                <p>ヘッダーの「✨ AI自動計画」から空き時間を選ぶと、遅れている教科と未完了タスクを分析して最適ルートを作成。「🚀 このメニューを順番にスタート」でSTEP1〜3を順番に自動進行できます。</p>
-              </div>
+          <div class="help-cards-grid two-cols">
+            <div class="help-clean-card">
+              <div class="help-clean-icon">🚀</div>
+              <h4>AI自動計画の「全セット一括キュー実行」</h4>
+              <p>ヘッダーの「✨ AI自動計画」から空き時間を選ぶと、遅れている教科と未完了タスクから最適ルートを作成。「🚀 このメニューを順番にスタート」でSTEP1〜3を順番に自動進行します。</p>
             </div>
-
-            <div class="help-visual-card">
-              <div class="help-mock-illustration">
-                <svg width="180" height="92" viewBox="0 0 180 92" fill="none">
-                  <rect x="14" y="12" width="152" height="12" rx="6" fill="var(--ring-bg)" />
-                  <rect x="14" y="12" width="102" height="12" rx="6" fill="var(--primary)" />
-                  <text x="90" y="38" text-anchor="middle" fill="var(--primary)" font-size="8.5" font-weight="800">🔥 今日あと 35分 でノルマ達成！</text>
-                  <circle cx="34" cy="66" r="10" fill="#4f46e5" />
-                  <circle cx="62" cy="66" r="10" fill="#06b6d4" />
-                  <circle cx="90" cy="66" r="10" fill="#2d6a4f" />
-                  <circle cx="118" cy="66" r="10" fill="#18181b" />
-                  <circle cx="146" cy="66" r="10" fill="var(--accent)" />
-                </svg>
-              </div>
-              <div class="help-content">
-                <h4>8. 今日のノルマ進捗・目標ライン & 自動コントラスト着せ替え</h4>
-                <p>・<strong>🎯 目標 & 📊 きろく</strong>：「今日あと◯分」のリアルタイム進捗と、7日間グラフへの1日目標点線表示に対応。<br>
-                ・<strong>🎨 着せ替えメーカー</strong>：文字コントラスト自動補正付きでどんな色でも読みやすくカスタムできます。</p>
-              </div>
+            <div class="help-clean-card">
+              <div class="help-clean-icon">🎯</div>
+              <h4>今日のノルマ進捗 & 7日間目標ライン</h4>
+              <p>テスト日までの合計目標を設定すると「今日あと◯分でノルマ達成！」の進捗バーと、7日間グラフへの1日目標点線ラインが自動表示されます。</p>
             </div>
           </div>
         </div>
@@ -3320,7 +2779,7 @@
           <div class="backup-box">
             <strong style="font-size: 1.02rem;">💾 JSONファイルで全データを安全に保存・復元</strong>
             <p style="font-size: 0.85rem; color: var(--sub-text); line-height: 1.6;">
-              ブラウザのデータ消去や端末変更に備えて、これまでの<strong>学習時間・Todo・カテゴリー・暗記カード・弱点ノート・カスタムフォルダ・オリジナルテーマ・目標設定</strong>を1つのJSONファイルに書き出して保存できます。
+              ブラウザのデータ消去や端末変更に備えて、これまでの<strong>学習時間・Todo・カテゴリー・暗記＆弱点カード・カスタムフォルダ・テーマ・目標設定</strong>を1つのJSONファイルに書き出して保存できます。
             </p>
             <div class="backup-actions">
               <button type="button" class="btn btn-primary" style="flex: 0 0 auto; padding: 12px 20px; font-size: 0.9rem;" data-action="export-data">📥 データをファイルに保存</button>
@@ -3356,7 +2815,7 @@
     </div>
   </div>
 
-  <!-- 📥 Todoテキスト一括追加（AIプロンプトコピー付き）モーダル -->
+  <!-- 📥 Todoテキスト一括追加モーダル -->
   <div class="modal-overlay" id="bulkTodoModal" data-action="close-modal-overlay" data-modal-id="bulkTodoModal">
     <div class="modal-card" style="max-width: 560px;">
       <div class="modal-header-row">
@@ -3395,7 +2854,7 @@
     </div>
   </div>
 
-  <!-- 🏷️ 自由フォルダ・単元・学年追加モーダル -->
+  <!-- 🏷️ 自由フォルダ追加モーダル -->
   <div class="modal-overlay" id="addTopicModal" data-action="close-modal-overlay" data-modal-id="addTopicModal">
     <div class="modal-card" style="max-width: 420px;">
       <div class="modal-header-row">
@@ -3455,7 +2914,7 @@
     </div>
   </div>
 
-  <!-- 📥 テキストから一括追加（コピペ貼り付け）モーダル -->
+  <!-- 📥 テキストから一括追加モーダル -->
   <div class="modal-overlay" id="bulkCardModal" data-action="close-modal-overlay" data-modal-id="bulkCardModal">
     <div class="modal-card" style="max-width: 540px;">
       <div class="modal-header-row">
@@ -3482,122 +2941,79 @@
     </div>
   </div>
 
-  <!-- テーマ着せ替えモーダル：横広2カラム化 ＆ 大型「✕ 閉じる」ピルボタン -->
+  <!-- テーマ着せ替えモーダル（厳選5大テーマ） -->
   <div class="modal-overlay" id="themeModal" data-action="close-modal-overlay" data-modal-id="themeModal">
-    <div class="modal-card theme-modal-wide">
+    <div class="modal-card" style="max-width: 560px;">
       <div class="modal-header-row">
         <div>
-          <h2 style="font-weight: 800;">🎨 テーマ着せ替え & オリジナル作成</h2>
+          <h2 style="font-weight: 800;">🎨 テーマ着せ替え（全5種）</h2>
           <p style="font-size: 0.82rem; color: var(--sub-text); margin-top: 2px;">
-            左からプリセット6種を選ぶか、右のメーカーで自由な色にリアルタイム着せ替えできます（文字コントラスト自動補正付き）。
+            気分や時間帯に合わせてお好みのデザインスタイルに切り替えられます。
           </p>
         </div>
         <button type="button" class="modal-close-pill" data-action="close-modal" data-modal-id="themeModal">✕ 閉じる</button>
       </div>
 
-      <div class="theme-modal-two-col">
-        <!-- 左カラム：プリセット6種（2列×3行コンパクトグリッド） -->
-        <div class="theme-preset-grid-compact" id="themeSelectorGrid">
-          <button type="button" class="theme-option-card active" data-action="select-theme" data-theme-id="standard">
-            <div class="theme-option-top">
-              <span class="theme-option-title">☀️ スタンダード</span>
-              <div class="theme-swatches">
-                <span class="theme-swatch-dot" style="background:#e2e8f0"></span>
-                <span class="theme-swatch-dot" style="background:#4f46e5"></span>
-              </div>
+      <div class="theme-preset-grid" id="themeSelectorGrid">
+        <button type="button" class="theme-option-card active" data-action="select-theme" data-theme-id="standard">
+          <div class="theme-option-top">
+            <span class="theme-option-title">☀️ スタンダード</span>
+            <div class="theme-swatches">
+              <span class="theme-swatch-dot" style="background:#e2e8f0"></span>
+              <span class="theme-swatch-dot" style="background:#4f46e5"></span>
             </div>
-            <span class="theme-option-desc">視認性が高く爽やかな王道の学習スタイル</span>
-          </button>
-
-          <button type="button" class="theme-option-card" data-action="select-theme" data-theme-id="cyber">
-            <div class="theme-option-top">
-              <span class="theme-option-title">🌌 サイバーグラス</span>
-              <div class="theme-swatches">
-                <span class="theme-swatch-dot" style="background:#070b14"></span>
-                <span class="theme-swatch-dot" style="background:#06b6d4"></span>
-              </div>
-            </div>
-            <span class="theme-option-desc">漆黒ネイビー×半透明ガラスの没入型UI</span>
-          </button>
-
-          <button type="button" class="theme-option-card" data-action="select-theme" data-theme-id="botanical">
-            <div class="theme-option-top">
-              <span class="theme-option-title">🌿 ボタニカル</span>
-              <div class="theme-swatches">
-                <span class="theme-swatch-dot" style="background:#f5f3ee"></span>
-                <span class="theme-swatch-dot" style="background:#2d6a4f"></span>
-              </div>
-            </div>
-            <span class="theme-option-desc">目に優しい北欧カフェ＆紙ノート風</span>
-          </button>
-
-          <button type="button" class="theme-option-card" data-action="select-theme" data-theme-id="monochrome">
-            <div class="theme-option-top">
-              <span class="theme-option-title">⬛ モノクローム</span>
-              <div class="theme-swatches">
-                <span class="theme-swatch-dot" style="background:#ffffff"></span>
-                <span class="theme-swatch-dot" style="background:#18181b"></span>
-              </div>
-            </div>
-            <span class="theme-option-desc">装飾を削ぎ落としたプロ仕様ミニマルUI</span>
-          </button>
-
-          <button type="button" class="theme-option-card" data-action="select-theme" data-theme-id="dark">
-            <div class="theme-option-top">
-              <span class="theme-option-title">🌙 夜モード</span>
-              <div class="theme-swatches">
-                <span class="theme-swatch-dot" style="background:#0f172a"></span>
-                <span class="theme-swatch-dot" style="background:#6366f1"></span>
-              </div>
-            </div>
-            <span class="theme-option-desc">夜の部屋でも眩しくないダークブルー</span>
-          </button>
-
-          <button type="button" class="theme-option-card" data-action="select-theme" data-theme-id="custom" id="customThemeOptionCard">
-            <div class="theme-option-top">
-              <span class="theme-option-title">🖌️ オリジナル</span>
-              <div class="theme-swatches">
-                <span class="theme-swatch-dot" id="customSwatchBg" style="background:#fdf2f8"></span>
-                <span class="theme-swatch-dot" id="customSwatchPrimary" style="background:#db2777"></span>
-              </div>
-            </div>
-            <span class="theme-option-desc">右で作った自分だけのカスタム配色</span>
-          </button>
-        </div>
-
-        <!-- 右カラム：オリジナル着せ替えメーカー -->
-        <div class="custom-theme-maker">
-          <div>
-            <strong style="font-size: 0.88rem; display: block;">🖌️ オリジナル着せ替えメーカー</strong>
-            <span style="font-size: 0.72rem; color: var(--sub-text);">明るい色・暗い色に合わせて文字色を自動補正します</span>
           </div>
-          <div class="custom-color-stack">
-            <label class="color-picker-item">
-              <span>🖼️ 背景色</span>
-              <input type="color" id="customColorBg" value="#fdf2f8">
-            </label>
-            <label class="color-picker-item">
-              <span>🃏 カード色</span>
-              <input type="color" id="customColorCard" value="#ffffff">
-            </label>
-            <label class="color-picker-item">
-              <span>🔘 ボタン色</span>
-              <input type="color" id="customColorPrimary" value="#db2777">
-            </label>
-            <label class="color-picker-item">
-              <span>✨ アクセント色</span>
-              <input type="color" id="customColorAccent" value="#f59e0b">
-            </label>
+          <span class="theme-option-desc">視認性が高く爽やかな王道の学習スタイル</span>
+        </button>
+
+        <button type="button" class="theme-option-card" data-action="select-theme" data-theme-id="cyber">
+          <div class="theme-option-top">
+            <span class="theme-option-title">🌌 サイバーグラス</span>
+            <div class="theme-swatches">
+              <span class="theme-swatch-dot" style="background:#070b14"></span>
+              <span class="theme-swatch-dot" style="background:#06b6d4"></span>
+            </div>
           </div>
-          <button type="button" class="btn btn-primary" style="padding: 10px 12px; font-size: 0.84rem; flex: 0 0 auto;" data-action="apply-custom-maker">
-            ✨ オリジナル配色を保存
-          </button>
-        </div>
+          <span class="theme-option-desc">漆黒ネイビー×半透明ガラスの没入型UI</span>
+        </button>
+
+        <button type="button" class="theme-option-card" data-action="select-theme" data-theme-id="botanical">
+          <div class="theme-option-top">
+            <span class="theme-option-title">🌿 ボタニカル</span>
+            <div class="theme-swatches">
+              <span class="theme-swatch-dot" style="background:#f5f3ee"></span>
+              <span class="theme-swatch-dot" style="background:#2d6a4f"></span>
+            </div>
+          </div>
+          <span class="theme-option-desc">目に優しい北欧カフェ＆紙ノート風</span>
+        </button>
+
+        <button type="button" class="theme-option-card" data-action="select-theme" data-theme-id="monochrome">
+          <div class="theme-option-top">
+            <span class="theme-option-title">⬛ モノクローム</span>
+            <div class="theme-swatches">
+              <span class="theme-swatch-dot" style="background:#ffffff"></span>
+              <span class="theme-swatch-dot" style="background:#18181b"></span>
+            </div>
+          </div>
+          <span class="theme-option-desc">装飾を削ぎ落としたプロ仕様ミニマルUI</span>
+        </button>
+
+        <button type="button" class="theme-option-card" data-action="select-theme" data-theme-id="dark" style="grid-column: 1 / -1;">
+          <div class="theme-option-top">
+            <span class="theme-option-title">🌙 夜モード（ダークブルー）</span>
+            <div class="theme-swatches">
+              <span class="theme-swatch-dot" style="background:#0f172a"></span>
+              <span class="theme-swatch-dot" style="background:#6366f1"></span>
+            </div>
+          </div>
+          <span class="theme-option-desc">夜の部屋でも眩しくない落ち着いたダークテーマ</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- 🎧 集中サウンド＆環境音ミキサー（Web Audio API）モーダル（2列×3行・全6種類） -->
+  <!-- 🎧 集中サウンド＆環境音ミキサーモーダル -->
   <div class="modal-overlay" id="soundModal" data-action="close-modal-overlay" data-modal-id="soundModal">
     <div class="modal-card" style="max-width: 490px;">
       <div class="modal-header-row">
@@ -3663,7 +3079,7 @@
     </div>
   </div>
 
-  <!-- ① 「今日なにやる？」ワンタップ自動計画AI モーダル -->
+  <!-- ✨ AI自動計画モーダル -->
   <div class="modal-overlay" id="aiPlanModal" data-action="close-modal-overlay" data-modal-id="aiPlanModal">
     <div class="modal-card">
       <div class="modal-header-row" style="margin-bottom: 6px;">
@@ -3740,7 +3156,8 @@
     (() => {
       'use strict';
 
-      const STORAGE_KEY = 'focus_timer_clean_arch_v2';
+      const STORAGE_KEY = 'focus_timer_clean_arch_v3';
+      const LEGACY_STORAGE_KEY = 'focus_timer_clean_arch_v2';
       const CIRCUMFERENCE = 2 * Math.PI * 100;
 
       const THEME_META = {
@@ -3748,8 +3165,7 @@
         cyber:      { label: '🌌 サイバー',   isDark: true,  chartBar: '#06b6d4' },
         botanical:  { label: '🌿 ボタニカル', isDark: false, chartBar: '#2d6a4f' },
         monochrome: { label: '⬛ モノクロ',   isDark: false, chartBar: '#18181b' },
-        dark:       { label: '🌙 ダーク',     isDark: true,  chartBar: '#6366f1' },
-        custom:     { label: '🖌️ オリジナル', isDark: false, chartBar: '#db2777' }
+        dark:       { label: '🌙 ダーク',     isDark: true,  chartBar: '#6366f1' }
       };
 
       const SUBJECT_CONFIG = {
@@ -3801,44 +3217,26 @@
         selectedTaskIndex: null,
         savedGoal: null,
         theme: 'standard',
-        customThemeColors: {
-          bg: '#fdf2f8',
-          card: '#ffffff',
-          primary: '#db2777',
-          accent: '#f59e0b'
-        },
         editingSubject: null,
 
-        // ポモドーロ自動サイクル & セット数カウンター
         pomodoroAutoCycle: false,
         pomodoroSetsByDate: {},
 
-        // AI計画一括キュー
         aiPlanQueue: [],
         aiPlanQueueIndex: 0,
 
-        // 第3機能：暗記カード & 弱点ノート & 自由フォルダ
+        // 暗記＆弱点カード（統合モデル）
         flashcards: { '国語': [], '数学': [], '英語': [], '理科': [], '社会': [], 'その他': [] },
-        weaknesses: { '国語': [], '数学': [], '英語': [], '理科': [], '社会': [], 'その他': [] },
         customTopics: { '国語': [], '数学': [], '英語': [], '理科': [], '社会': [], 'その他': [] },
         selectedLabTopic: 'すべて',
         labReverseDirection: false,
-        lastUsedUnits: { '国語': '', '数学': '', '英語': '', '理科': '', '社会': '', 'その他': '' },
+        labWeakOnlyFilter: false,
         labActiveTab: 'cards',
         currentCardId: null,
         isCardFlipped: false,
-        selectedWeaknessChips: [],
         selectedCardIdsForDelete: new Set(),
         confirmDeleteAllArmed: false,
         confirmDeleteAllTimer: null,
-
-        // ラボ専用ミニタイマー（15分）
-        labMiniTimer: {
-          running: false,
-          secondsLeft: 15 * 60,
-          totalSeconds: 15 * 60,
-          intervalId: null
-        },
 
         // 🎮 ミニテストモード状態
         quizHighScore: 0,
@@ -3911,95 +3309,14 @@
         toast: document.getElementById('toast')
       };
 
-      // --- 色の相対輝度計算・WCAG文字コントラスト自動補正ユーティリティ ---
-      function hexToRgb(hex) {
-        const clean = hex.replace('#', '');
-        const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
-        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
-      }
-
-      function getRelativeLuminance(hex) {
-        const { r, g, b } = hexToRgb(hex);
-        const toLinear = (c) => {
-          const v = c / 255;
-          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-        };
-        return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
-      }
-
-      function isColorDark(hex) {
-        return getRelativeLuminance(hex) < 0.35;
-      }
-
-      function rgbaFromHex(hex, alpha) {
-        const { r, g, b } = hexToRgb(hex);
-        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-      }
-
-      function clearCustomCssVars() {
-        const rootStyle = document.documentElement.style;
-        ['--bg', '--bg-image', '--card-bg', '--card-border', '--text', '--sub-text',
-         '--primary', '--primary-hover', '--primary-text', '--primary-light',
-         '--accent', '--input-bg', '--input-border', '--ring-bg'].forEach(prop => {
-          rootStyle.removeProperty(prop);
-        });
-      }
-
-      function applyCustomCssVars(colors) {
-        const rootStyle = document.documentElement.style;
-        const cardDark = isColorDark(colors.card);
-        const primaryDark = isColorDark(colors.primary);
-
-        rootStyle.setProperty('--bg', colors.bg);
-        rootStyle.setProperty('--bg-image', 'none');
-        rootStyle.setProperty('--card-bg', colors.card);
-        rootStyle.setProperty('--card-border', rgbaFromHex(colors.primary, 0.35));
-        rootStyle.setProperty('--text', cardDark ? '#f8fafc' : '#0f172a');
-        rootStyle.setProperty('--sub-text', cardDark ? '#cbd5e1' : '#475569');
-        rootStyle.setProperty('--primary', colors.primary);
-        rootStyle.setProperty('--primary-hover', colors.primary);
-        rootStyle.setProperty('--primary-text', primaryDark ? '#ffffff' : '#0f172a');
-        rootStyle.setProperty('--primary-light', rgbaFromHex(colors.primary, cardDark ? 0.24 : 0.14));
-        rootStyle.setProperty('--accent', colors.accent);
-        rootStyle.setProperty('--input-bg', cardDark ? 'rgba(255,255,255,0.08)' : rgbaFromHex(colors.bg, 0.55));
-        rootStyle.setProperty('--input-border', rgbaFromHex(colors.primary, 0.35));
-        rootStyle.setProperty('--ring-bg', cardDark ? '#334155' : '#cbd5e1');
-
-        THEME_META.custom.isDark = cardDark;
-        THEME_META.custom.chartBar = colors.primary;
-      }
-
-      function syncCustomMakerUI() {
-        const c = state.customThemeColors;
-        const bgEl = document.getElementById('customColorBg');
-        const cardEl = document.getElementById('customColorCard');
-        const priEl = document.getElementById('customColorPrimary');
-        const accEl = document.getElementById('customColorAccent');
-        if (bgEl) bgEl.value = c.bg;
-        if (cardEl) cardEl.value = c.card;
-        if (priEl) priEl.value = c.primary;
-        if (accEl) accEl.value = c.accent;
-
-        const swBg = document.getElementById('customSwatchBg');
-        const swPri = document.getElementById('customSwatchPrimary');
-        if (swBg) swBg.style.background = c.bg;
-        if (swPri) swPri.style.background = c.primary;
-      }
-
       function applyTheme(themeId, silent = false) {
         const validId = THEME_META[themeId] ? themeId : 'standard';
         state.theme = validId;
 
-        if (validId === 'custom') {
-          document.documentElement.setAttribute('data-theme', 'custom');
-          applyCustomCssVars(state.customThemeColors);
+        if (validId === 'standard') {
+          document.documentElement.removeAttribute('data-theme');
         } else {
-          clearCustomCssVars();
-          if (validId === 'standard') {
-            document.documentElement.removeAttribute('data-theme');
-          } else {
-            document.documentElement.setAttribute('data-theme', validId);
-          }
+          document.documentElement.setAttribute('data-theme', validId);
         }
 
         const meta = THEME_META[validId];
@@ -4012,7 +3329,6 @@
           card.classList.toggle('active', card.dataset.themeId === validId);
         });
 
-        syncCustomMakerUI();
         saveState();
         updateAllCharts();
         if (!silent) {
@@ -4037,12 +3353,6 @@
           ctx.fillStyle = bgGrad;
           ctx.fillRect(0, 0, size, size);
 
-          const glossGrad = ctx.createLinearGradient(0, 0, 0, size * 0.55);
-          glossGrad.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
-          glossGrad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
-          ctx.fillStyle = glossGrad;
-          ctx.fillRect(0, 0, size, size * 0.55);
-
           const cx = size * 0.5;
           const cy = size * 0.54;
           const radius = size * 0.28;
@@ -4053,40 +3363,11 @@
           ctx.roundRect(cx - 38, cy - radius - 60, 76, 22, 11);
           ctx.fill();
 
-          ctx.save();
-          ctx.translate(cx + radius * 0.74, cy - radius * 0.74);
-          ctx.rotate(Math.PI / 4);
-          ctx.beginPath();
-          ctx.roundRect(-18, -22, 36, 28, 8);
-          ctx.fill();
-          ctx.restore();
-
-          ctx.save();
-          ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
-          ctx.shadowBlur = 24;
-          ctx.shadowOffsetY = 10;
-
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 28;
           ctx.beginPath();
           ctx.arc(cx, cy, radius, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.restore();
-
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-          ctx.beginPath();
-          ctx.arc(cx, cy, radius - 14, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-          const tickAngles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
-          tickAngles.forEach(ang => {
-            const tx = cx + Math.cos(ang) * (radius - 36);
-            const ty = cy + Math.sin(ang) * (radius - 36);
-            ctx.beginPath();
-            ctx.arc(tx, ty, 6, 0, Math.PI * 2);
-            ctx.fill();
-          });
 
           ctx.strokeStyle = '#ffffff';
           ctx.lineCap = 'round';
@@ -4103,51 +3384,11 @@
           ctx.lineTo(cx + radius * 0.48, cy + radius * 0.22);
           ctx.stroke();
 
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(cx, cy, 15, 0, Math.PI * 2);
-          ctx.fill();
-
-          const drawSparkle = (sx, sy, sr, fill) => {
-            ctx.save();
-            ctx.fillStyle = fill;
-            ctx.shadowColor = 'rgba(245, 158, 11, 0.55)';
-            ctx.shadowBlur = 16;
-            ctx.beginPath();
-            ctx.moveTo(sx, sy - sr);
-            ctx.quadraticCurveTo(sx, sy, sx + sr, sy);
-            ctx.quadraticCurveTo(sx, sy, sx, sy + sr);
-            ctx.quadraticCurveTo(sx, sy, sx - sr, sy);
-            ctx.quadraticCurveTo(sx, sy, sx, sy - sr);
-            ctx.closePath();
-            ctx.fill();
-            ctx.restore();
-          };
-
-          drawSparkle(size * 0.77, size * 0.75, 44, '#fbbf24');
-          drawSparkle(size * 0.85, size * 0.63, 20, '#fef08a');
-
           const pngDataUrl = canvas.toDataURL('image/png');
-
-          let appleLink = document.getElementById('appleTouchIconLink');
-          if (!appleLink) {
-            appleLink = document.createElement('link');
-            appleLink.id = 'appleTouchIconLink';
-            appleLink.rel = 'apple-touch-icon';
-            appleLink.setAttribute('sizes', '180x180');
-            document.head.appendChild(appleLink);
-          }
-          appleLink.href = pngDataUrl;
-
-          let favLink = document.getElementById('faviconLink');
-          if (!favLink) {
-            favLink = document.createElement('link');
-            favLink.id = 'faviconLink';
-            favLink.rel = 'icon';
-            favLink.type = 'image/png';
-            document.head.appendChild(favLink);
-          }
-          favLink.href = pngDataUrl;
+          const appleLink = document.getElementById('appleTouchIconLink');
+          const favLink = document.getElementById('faviconLink');
+          if (appleLink) appleLink.href = pngDataUrl;
+          if (favLink) favLink.href = pngDataUrl;
         } catch (e) {}
       }
 
@@ -4205,7 +3446,6 @@
         } catch (e) {}
       }
 
-      // --- 今日の合計学習時間 & 連続学習日数 & ポモドーロセット数計算 ---
       function calculateStreakDays() {
         let streak = 0;
         const todayKey = getDateString(0);
@@ -4256,9 +3496,7 @@
             todos: state.todos,
             todoCategories: state.todoCategories,
             flashcards: state.flashcards,
-            weaknesses: state.weaknesses,
             customTopics: state.customTopics,
-            lastUsedUnits: state.lastUsedUnits,
             quizHighScore: state.quizHighScore,
             pomodoroAutoCycle: state.pomodoroAutoCycle,
             pomodoroSetsByDate: state.pomodoroSetsByDate,
@@ -4269,7 +3507,6 @@
             },
             savedGoal: state.savedGoal,
             theme: state.theme,
-            customThemeColors: state.customThemeColors,
             timerState: {
               activeMode: state.activeMode,
               studyMinutes: state.studyMinutes,
@@ -4285,10 +3522,12 @@
               selectedTaskIndex: state.selectedTaskIndex
             }
           }));
-        } catch (e) {}
+        } catch (e) {
+          showToast('⚠️ データの保存容量上限に達しました。不要なカード等を整理してください');
+        }
       }
 
-      function normalizeTodoData() {
+      function normalizeTodoAndCardData(legacyWeaknesses) {
         SUBJECT_NAMES.forEach(sub => {
           if (!Array.isArray(state.todoCategories[sub])) {
             state.todoCategories[sub] = ['学校', '塾'];
@@ -4303,12 +3542,42 @@
             estMinutes: item.estMinutes || 0,
             category: typeof item.category === 'string' ? item.category : ''
           }));
+
+          if (!Array.isArray(state.flashcards[sub])) {
+            state.flashcards[sub] = [];
+          }
+          state.flashcards[sub] = state.flashcards[sub].map(c => ({
+            id: c.id || `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            topic: c.topic || '',
+            front: c.front || '',
+            back: c.back || '',
+            weight: typeof c.weight === 'number' ? c.weight : 3,
+            level: typeof c.level === 'number' ? c.level : 0,
+            isWeak: typeof c.isWeak === 'boolean' ? c.isWeak : (c.weight >= 5)
+          }));
+
+          // 旧バージョンの未克服弱点ノートがあれば自動で弱点カードへ統合移行
+          if (legacyWeaknesses && Array.isArray(legacyWeaknesses[sub])) {
+            legacyWeaknesses[sub].forEach(w => {
+              if (!w.resolved && !w.convertedToCard && w.unit) {
+                state.flashcards[sub].push({
+                  id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                  topic: w.topic || '',
+                  front: w.unit,
+                  back: (w.solution || '').replace(/^答え：/, ''),
+                  weight: 5,
+                  level: 0,
+                  isWeak: true
+                });
+              }
+            });
+          }
         });
       }
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
           if (!raw) {
             const welcomeEl = document.getElementById('firstVisitWelcome');
             if (welcomeEl) welcomeEl.style.display = 'flex';
@@ -4319,15 +3588,12 @@
           if (parsed.dailyRecords) state.dailyRecords = parsed.dailyRecords;
           if (parsed.todos) Object.assign(state.todos, parsed.todos);
           if (parsed.todoCategories) Object.assign(state.todoCategories, parsed.todoCategories);
-          normalizeTodoData();
           if (parsed.flashcards) Object.assign(state.flashcards, parsed.flashcards);
-          if (parsed.weaknesses) Object.assign(state.weaknesses, parsed.weaknesses);
+          normalizeTodoAndCardData(parsed.weaknesses);
           if (parsed.customTopics) Object.assign(state.customTopics, parsed.customTopics);
-          if (parsed.lastUsedUnits) Object.assign(state.lastUsedUnits, parsed.lastUsedUnits);
           if (typeof parsed.quizHighScore === 'number') state.quizHighScore = parsed.quizHighScore;
           if (typeof parsed.pomodoroAutoCycle === 'boolean') state.pomodoroAutoCycle = parsed.pomodoroAutoCycle;
           if (parsed.pomodoroSetsByDate) state.pomodoroSetsByDate = parsed.pomodoroSetsByDate;
-          if (parsed.customThemeColors) Object.assign(state.customThemeColors, parsed.customThemeColors);
           if (parsed.soundSettings) {
             state.soundPreset = parsed.soundSettings.preset || 'none';
             state.soundVolume = typeof parsed.soundSettings.volume === 'number' ? parsed.soundSettings.volume : 0.4;
@@ -4341,8 +3607,6 @@
           }
           if (parsed.theme && THEME_META[parsed.theme]) {
             state.theme = parsed.theme;
-          } else if (parsed.isDarkMode) {
-            state.theme = 'dark';
           }
           applyTheme(state.theme, true);
           return parsed.timerState || null;
@@ -4358,14 +3622,12 @@
           todos: state.todos,
           todoCategories: state.todoCategories,
           flashcards: state.flashcards,
-          weaknesses: state.weaknesses,
           customTopics: state.customTopics,
           quizHighScore: state.quizHighScore,
           pomodoroAutoCycle: state.pomodoroAutoCycle,
           pomodoroSetsByDate: state.pomodoroSetsByDate,
           savedGoal: state.savedGoal,
-          theme: state.theme,
-          customThemeColors: state.customThemeColors
+          theme: state.theme
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -4388,14 +3650,12 @@
             if (imported.dailyRecords) state.dailyRecords = imported.dailyRecords;
             if (imported.todos) Object.assign(state.todos, imported.todos);
             if (imported.todoCategories) Object.assign(state.todoCategories, imported.todoCategories);
-            normalizeTodoData();
             if (imported.flashcards) Object.assign(state.flashcards, imported.flashcards);
-            if (imported.weaknesses) Object.assign(state.weaknesses, imported.weaknesses);
+            normalizeTodoAndCardData(imported.weaknesses);
             if (imported.customTopics) Object.assign(state.customTopics, imported.customTopics);
             if (typeof imported.quizHighScore === 'number') state.quizHighScore = imported.quizHighScore;
             if (typeof imported.pomodoroAutoCycle === 'boolean') state.pomodoroAutoCycle = imported.pomodoroAutoCycle;
             if (imported.pomodoroSetsByDate) state.pomodoroSetsByDate = imported.pomodoroSetsByDate;
-            if (imported.customThemeColors) Object.assign(state.customThemeColors, imported.customThemeColors);
             if (imported.theme && THEME_META[imported.theme]) {
               applyTheme(imported.theme, true);
             }
@@ -4445,9 +3705,6 @@
 
         const cardFormLabel = document.getElementById('cardFormSubjectLabel');
         if (cardFormLabel) cardFormLabel.textContent = `${sub}${topicSuffix}`;
-
-        const weakFormLabel = document.getElementById('weaknessFormSubjectLabel');
-        if (weakFormLabel) weakFormLabel.textContent = `${sub}${topicSuffix}`;
 
         const bulkLabel = document.getElementById('bulkCardSubjectLabel');
         if (bulkLabel) bulkLabel.textContent = `${sub}${topicSuffix}`;
@@ -4533,10 +3790,10 @@
 
       function playChillChordProgression(ctx, masterGain) {
         const chords = [
-          [174.61, 220.00, 261.63, 329.63], // Fmaj7
-          [164.81, 196.00, 246.94, 293.66], // Em7
-          [146.83, 174.61, 220.00, 261.63], // Dm7
-          [130.81, 196.00, 246.94, 329.63]  // Cmaj7
+          [174.61, 220.00, 261.63, 329.63],
+          [164.81, 196.00, 246.94, 293.66],
+          [146.83, 174.61, 220.00, 261.63],
+          [130.81, 196.00, 246.94, 329.63]
         ];
         let step = 0;
 
@@ -4769,55 +4026,14 @@
         if (syncCheck) syncCheck.checked = state.soundSyncWithTimer;
       }
 
-      // --- ラボ専用ミニタイマー（15分） ---
-      function toggleLabMiniTimer() {
-        const mt = state.labMiniTimer;
-        const btn = document.getElementById('labMiniTimerBtn');
-        if (!btn) return;
-
-        if (mt.running) {
-          clearInterval(mt.intervalId);
-          mt.running = false;
-          mt.secondsLeft = mt.totalSeconds;
-          btn.classList.remove('running');
-          btn.textContent = '⏱ 15分計測しながら暗記';
-          showToast('⏹ ラボミニタイマーを停止しました');
-          return;
-        }
-
-        mt.running = true;
-        mt.secondsLeft = mt.totalSeconds;
-        btn.classList.add('running');
-        const updateBtnLabel = () => {
-          const m = Math.floor(mt.secondsLeft / 60).toString().padStart(2, '0');
-          const s = (mt.secondsLeft % 60).toString().padStart(2, '0');
-          btn.textContent = `🔥 暗記計測中 ${m}:${s}（タップで停止）`;
-        };
-        updateBtnLabel();
-        showToast(`⏱ ${state.currentSubject}の暗記15分タイマーを開始しました！`);
-
-        mt.intervalId = setInterval(() => {
-          mt.secondsLeft--;
-          if (mt.secondsLeft > 0) {
-            updateBtnLabel();
-          } else {
-            clearInterval(mt.intervalId);
-            mt.running = false;
-            mt.secondsLeft = mt.totalSeconds;
-            btn.classList.remove('running');
-            btn.textContent = '⏱ 15分計測しながら暗記';
-            playAlarmSound();
-            recordStudySeconds(mt.totalSeconds);
-            showToast(`🎉 暗記ラボ15分完了！${state.currentSubject}に15分加算しました`);
-          }
-        }, 1000);
-      }
-
-      // --- 🧠 忘却曲線フラッシュカード & 🎮 ミニテスト & ❌ 弱点ノート ロジック ---
-      function getFilteredFlashcards(subject) {
+      // --- 🧠 忘却曲線＆弱点カード + 🎮 ミニテスト ロジック ---
+      function getFilteredFlashcards(subject, applyWeakFilter = true) {
         const allCards = state.flashcards[subject] || [];
-        if (state.selectedLabTopic === 'すべて') return allCards;
-        return allCards.filter(c => c.topic === state.selectedLabTopic);
+        return allCards.filter(c => {
+          const topicMatch = state.selectedLabTopic === 'すべて' || c.topic === state.selectedLabTopic;
+          const weakMatch = !applyWeakFilter || !state.labWeakOnlyFilter || Boolean(c.isWeak);
+          return topicMatch && weakMatch;
+        });
       }
 
       function renderLabTopicBar() {
@@ -4842,9 +4058,17 @@
 
         html += `<button type="button" class="topic-chip-add" data-action="open-add-topic-modal">＋ フォルダ追加</button></div>`;
 
-        const dirLabel = state.labReverseDirection ? '⇄ 出題：裏面→表面' : '⇄ 出題：表面→裏面';
+        const weakLabel = state.labWeakOnlyFilter ? '🔥 要復習（弱点）のみ: ON' : '🔥 要復習（弱点）のみ';
+        const weakClass = state.labWeakOnlyFilter ? 'active' : '';
+        const dirLabel = state.labReverseDirection ? '⇄ 裏面→表面' : '⇄ 表面→裏面';
         const dirClass = state.labReverseDirection ? 'reversed' : '';
-        html += `<button type="button" class="direction-toggle-btn ${dirClass}" data-action="toggle-lab-direction">${dirLabel}</button>`;
+
+        html += `
+          <div class="lab-topic-right">
+            <button type="button" class="weak-filter-btn ${weakClass}" data-action="toggle-weak-only-filter">${weakLabel}</button>
+            <button type="button" class="direction-toggle-btn ${dirClass}" data-action="toggle-lab-direction">${dirLabel}</button>
+          </div>
+        `;
 
         barEl.innerHTML = html;
       }
@@ -4889,16 +4113,16 @@
       }
 
       function pickNextFlashcard(subject) {
-        const cards = getFilteredFlashcards(subject);
+        const cards = getFilteredFlashcards(subject, true);
         if (cards.length === 0) {
           state.currentCardId = null;
           return null;
         }
         const pool = cards.length > 1 ? cards.filter(c => c.id !== state.currentCardId) : cards;
-        const totalWeight = pool.reduce((sum, c) => sum + (c.weight || 3), 0);
+        const totalWeight = pool.reduce((sum, c) => sum + ((c.weight || 3) + (c.isWeak ? 3 : 0)), 0);
         let r = Math.random() * totalWeight;
         for (const card of pool) {
-          r -= (card.weight || 3);
+          r -= ((card.weight || 3) + (card.isWeak ? 3 : 0));
           if (r <= 0) {
             state.currentCardId = card.id;
             return card;
@@ -4908,7 +4132,7 @@
         return pool[0];
       }
 
-      // --- 🎮 ミニテストモード実装（出題方向反転対応） ---
+      // --- 🎮 ミニテストモード実装 ---
       function abortQuizSilently() {
         clearInterval(state.quizState.timerId);
         state.quizState.active = false;
@@ -4916,7 +4140,7 @@
       }
 
       function buildQuizQuestions(subject, mode) {
-        const filtered = getFilteredFlashcards(subject);
+        const filtered = getFilteredFlashcards(subject, true);
         if (filtered.length < 2) return null;
 
         const isRev = state.labReverseDirection;
@@ -4930,18 +4154,13 @@
 
         const generateMutatedDistractors = (cleanAns) => {
           const variants = new Set();
-
           const dirPairs = [
             ['南東', ['北西', '南西', '北東']],
             ['北西', ['南東', '北東', '南西']],
             ['南西', ['北東', '南東', '北西']],
             ['北東', ['南西', '北西', '南東']],
             ['東経', ['西経']], ['西経', ['東経']],
-            ['北緯', ['南緯']], ['南緯', ['北緯']],
-            ['東部', ['西部', '北部', '南部']],
-            ['西部', ['東部', '北部', '南部']],
-            ['北部', ['南部', '東部', '西部']],
-            ['南部', ['北部', '東部', '西部']]
+            ['北緯', ['南緯']], ['南緯', ['北緯']]
           ];
           for (const [src, targets] of dirPairs) {
             if (cleanAns.includes(src)) {
@@ -4955,7 +4174,6 @@
             ['輸入', '輸出'], ['輸出', '輸入'],
             ['需要', '供給'], ['供給', '需要'],
             ['黒潮', '親潮'], ['親潮', '黒潮'],
-            ['暖流', '寒流'], ['寒流', '暖流'],
             ['上昇', '下降'], ['下降', '上昇'],
             ['増加', '減少'], ['減少', '増加'],
             ['比例', '反比例'], ['反比例', '比例'],
@@ -4976,9 +4194,7 @@
             const deltas = num >= 1000 ? [-2, 3, -5] : num >= 10 ? [-2, 2, 5] : [-1, 1, 2];
             deltas.forEach(d => {
               const shifted = num + d;
-              if (shifted > 0) {
-                variants.add(cleanAns.replace(numMatch[0], String(shifted)));
-              }
+              if (shifted > 0) variants.add(cleanAns.replace(numMatch[0], String(shifted)));
             });
           }
 
@@ -4986,7 +4202,7 @@
           return Array.from(variants).sort(() => Math.random() - 0.5);
         };
 
-        const sameTopicCards = filtered;
+        const sameTopicCards = getFilteredFlashcards(subject, false);
         const sameSubjectCards = state.flashcards[subject] || [];
         const otherSubjectCards = [];
         SUBJECT_NAMES.forEach(s => {
@@ -4996,7 +4212,7 @@
         const fallbackDummies = ['（該当なし）', '（別の用語）', '（定義が異なる）', '（条件が不十分）'];
 
         const weightedPool = [...filtered]
-          .map(c => ({ card: c, sortKey: Math.random() / Math.max(1, c.weight || 3) }))
+          .map(c => ({ card: c, sortKey: Math.random() / Math.max(1, (c.weight || 3) + (c.isWeak ? 3 : 0)) }))
           .sort((a, b) => a.sortKey - b.sortKey)
           .map(item => item.card);
 
@@ -5019,7 +4235,6 @@
             const lenDiff = Math.abs(candidateText.length - cleanCorrect.length);
             score += Math.max(0, 6 - lenDiff);
             if (candidateText.slice(-1) === cleanCorrect.slice(-1)) score += 3;
-            if (candidateText.slice(-2) === cleanCorrect.slice(-2) && cleanCorrect.length >= 2) score += 4;
             return score;
           };
 
@@ -5058,7 +4273,7 @@
         const sub = state.currentSubject;
         const questions = buildQuizQuestions(sub, mode);
         if (!questions) {
-          showToast('⚠️ 4択テストを始めるには最低2枚以上の暗記カードが必要です');
+          showToast('⚠️ 4択テストを始めるには対象カードが最低2枚以上必要です');
           return;
         }
 
@@ -5180,10 +4395,12 @@
           qs.combo++;
           currentQ.card.weight = Math.max(1, (currentQ.card.weight || 3) - 1);
           currentQ.card.level = (currentQ.card.level || 0) + 1;
+          if (currentQ.card.level >= 2) currentQ.card.isWeak = false;
         } else {
           qs.combo = 0;
           currentQ.card.weight = Math.min(10, (currentQ.card.weight || 3) + 2);
           currentQ.card.level = 0;
+          currentQ.card.isWeak = true;
           if (!qs.wrongCards.some(c => c.id === currentQ.card.id)) {
             qs.wrongCards.push(currentQ.card);
           }
@@ -5216,7 +4433,7 @@
         const titleEl = document.getElementById('quizResultTitle');
         const scoreEl = document.getElementById('quizResultScoreText');
         const subEl = document.getElementById('quizResultSubText');
-        const sendWrongBtn = document.getElementById('sendWrongQuizToWeaknessBtn');
+        const reviewBtn = document.getElementById('reviewWrongCardsNowBtn');
 
         if (qs.mode === 'timeattack') {
           const isNewRecord = qs.score > state.quizHighScore;
@@ -5228,7 +4445,7 @@
           titleEl.textContent = isTimeUp ? 'TIME UP！60秒タイムアタック結果' : 'タイムアタック終了！';
           scoreEl.textContent = `記録：${qs.score} 問正解！`;
           subEl.textContent = isNewRecord
-            ? `🏆 自己ベスト更新！（これまでの記録を塗り替えました）`
+            ? `🏆 自己ベスト更新！間違えた問題には自動で「🔥 弱点」マークを付けました`
             : `現在のハイスコア: ${state.quizHighScore}問`;
         } else {
           const total = qs.questions.length;
@@ -5237,40 +4454,16 @@
           titleEl.textContent = rate === 100 ? 'パーフェクト達成！' : '4択ミニテスト完了！';
           scoreEl.textContent = `${total}問中 ${qs.score}問正解（正答率 ${rate}%）`;
           subEl.textContent = qs.wrongCards.length > 0
-            ? `間違えた ${qs.wrongCards.length}問の優先度を自動で引き上げました。`
+            ? `間違えた ${qs.wrongCards.length}問に自動で「🔥 弱点（要復習）」マークを付与しました！`
             : '全問正解です！記憶がしっかり定着しています。';
         }
 
         if (qs.wrongCards.length > 0) {
-          sendWrongBtn.style.display = 'inline-flex';
-          sendWrongBtn.textContent = `📌 間違えた${qs.wrongCards.length}問を弱点ノートへ一括送信`;
+          reviewBtn.style.display = 'inline-flex';
+          reviewBtn.textContent = `🔥 間違えた${qs.wrongCards.length}枚の弱点カードだけを今すぐ復習`;
         } else {
-          sendWrongBtn.style.display = 'none';
+          reviewBtn.style.display = 'none';
         }
-      }
-
-      function sendWrongQuizCardsToWeakness() {
-        const sub = state.currentSubject;
-        const wrongList = state.quizState.wrongCards || [];
-        if (wrongList.length === 0) return;
-
-        wrongList.forEach(card => {
-          state.weaknesses[sub].unshift({
-            topic: card.topic || (state.selectedLabTopic !== 'すべて' ? state.selectedLabTopic : ''),
-            unit: card.front,
-            cause: '原因：公式・知識不足',
-            solution: card.back,
-            resolved: false,
-            convertedToCard: true
-          });
-        });
-
-        const count = wrongList.length;
-        state.quizState.wrongCards = [];
-        document.getElementById('sendWrongQuizToWeaknessBtn').style.display = 'none';
-        saveState();
-        renderLabView();
-        showToast(`📌 間違えた${count}問を弱点ノートへ登録しました！`);
       }
 
       function renderLabView() {
@@ -5278,72 +4471,55 @@
         renderLabTopicBar();
         updateLabLabels();
 
-        const cards = getFilteredFlashcards(sub);
-        const allWeakList = state.weaknesses[sub] || [];
-        const topicWeakList = state.selectedLabTopic === 'すべて'
-          ? allWeakList
-          : allWeakList.filter(w => w.topic === state.selectedLabTopic);
+        const topicAllCards = getFilteredFlashcards(sub, false);
+        const activePoolCards = getFilteredFlashcards(sub, true);
 
-        const masteredCount = cards.filter(c => (c.level || 0) >= 2).length;
-        const dueCount = cards.filter(c => (c.weight || 3) >= 4).length;
-        const unresolvedWeakCount = topicWeakList.filter(w => !w.resolved).length;
+        const masteredCount = topicAllCards.filter(c => (c.level || 0) >= 2).length;
+        const weakCount = topicAllCards.filter(c => Boolean(c.isWeak)).length;
 
-        document.getElementById('labPillCards').textContent = `🃏 ${cards.length}枚 / 習得 ${masteredCount}`;
-        document.getElementById('labPillDue').textContent = `🔥 要復習 ${dueCount}`;
-        document.getElementById('labPillWeak').textContent = `❌ 弱点 ${unresolvedWeakCount}`;
+        document.getElementById('labPillCards').textContent = `🃏 ${topicAllCards.length}枚 / 習得 ${masteredCount}`;
+        document.getElementById('labPillWeak').textContent = `🔥 要復習（弱点）${weakCount}`;
 
         document.getElementById('subtabCards').classList.toggle('active', state.labActiveTab === 'cards');
         document.getElementById('subtabQuiz').classList.toggle('active', state.labActiveTab === 'quiz');
-        document.getElementById('subtabWeakness').classList.toggle('active', state.labActiveTab === 'weakness');
 
         document.getElementById('labPanelCards').style.display = state.labActiveTab === 'cards' ? 'block' : 'none';
         document.getElementById('labPanelQuiz').style.display = state.labActiveTab === 'quiz' ? 'block' : 'none';
-        document.getElementById('labPanelWeakness').style.display = state.labActiveTab === 'weakness' ? 'block' : 'none';
 
         const highBadge = document.getElementById('quizHighScoreBadge');
         if (highBadge) highBadge.textContent = `ハイスコア: ${state.quizHighScore}問`;
         const countHint = document.getElementById('quizCardCountHint');
         if (countHint) {
-          const dirText = state.labReverseDirection ? '【裏面→表面モード】' : '【表面→裏面モード】';
-          countHint.textContent = cards.length >= 2
-            ? `${dirText} 対象カード ${cards.length}枚 から4択問題を自動生成します`
-            : `※テストを始めるには、まず「忘却曲線カード」で2枚以上カードを登録してください（現在 ${cards.length}枚）`;
+          const dirText = state.labReverseDirection ? '【裏面→表面】' : '【表面→裏面】';
+          const weakText = state.labWeakOnlyFilter ? '・要復習のみ' : '';
+          countHint.textContent = activePoolCards.length >= 2
+            ? `${dirText}${weakText} 対象カード ${activePoolCards.length}枚 から4択問題を自動生成します`
+            : `※テストを始めるには対象カードが2枚以上必要です（現在 ${activePoolCards.length}枚）`;
         }
         if (!state.quizState.active && document.getElementById('quizResultView').style.display !== 'block') {
           document.getElementById('quizSetupView').style.display = 'flex';
           document.getElementById('quizPlayView').style.display = 'none';
         }
 
-        const lastUnitBtn = document.getElementById('lastUsedUnitBtn');
-        const savedUnit = state.lastUsedUnits[sub] || '';
-        if (lastUnitBtn) {
-          if (savedUnit) {
-            lastUnitBtn.style.display = 'inline-block';
-            lastUnitBtn.textContent = `🕒 ${savedUnit}`;
-          } else {
-            lastUnitBtn.style.display = 'none';
-          }
-        }
-
-        let activeCard = cards.find(c => c.id === state.currentCardId);
-        if (!activeCard && cards.length > 0) {
+        let activeCard = activePoolCards.find(c => c.id === state.currentCardId);
+        if (!activeCard && activePoolCards.length > 0) {
           activeCard = pickNextFlashcard(sub);
         }
 
         const sidePill = document.getElementById('flashcardSidePill');
         const cardTopicPill = document.getElementById('flashcardTopicPill');
+        const weakFlagBtn = document.getElementById('toggleCardWeakFlagBtn');
         const levelPill = document.getElementById('flashcardLevelPill');
         const cardText = document.getElementById('flashcardText');
         const cardHint = document.getElementById('flashcardHint');
         const ratingRow = document.getElementById('srRatingRow');
-        const sendWeakBtn = document.getElementById('sendCardToWeaknessBtn');
         const deleteBtn = document.getElementById('deleteCurrentCardBtn');
         const manageBtn = document.getElementById('openManageCardsBtn');
         const clearMasteredBtn = document.getElementById('clearMasteredCardsBtn');
 
         if (manageBtn) {
-          manageBtn.style.display = cards.length > 0 ? 'inline-flex' : 'none';
-          manageBtn.textContent = `📋 一覧・削除 (${cards.length})`;
+          manageBtn.style.display = topicAllCards.length > 0 ? 'inline-flex' : 'none';
+          manageBtn.textContent = `📋 一覧・削除 (${topicAllCards.length})`;
         }
         if (clearMasteredBtn) {
           clearMasteredBtn.style.display = masteredCount > 0 ? 'inline-flex' : 'none';
@@ -5351,27 +4527,34 @@
         }
 
         if (!activeCard) {
-          sidePill.textContent = 'カード未登録';
+          sidePill.textContent = state.labWeakOnlyFilter ? '弱点カード0枚' : 'カード未登録';
           sidePill.classList.remove('back');
           cardTopicPill.style.display = 'none';
+          if (weakFlagBtn) weakFlagBtn.style.display = 'none';
           levelPill.textContent = '';
-          const targetLabel = state.selectedLabTopic === 'すべて' ? sub : `${sub}（${state.selectedLabTopic}）`;
-          cardText.textContent = `「${targetLabel}」の暗記カードを追加しよう！`;
-          cardHint.textContent = '右のフォームや「テキスト一括追加」で登録できます';
+          cardText.textContent = state.labWeakOnlyFilter
+            ? '🔥 要復習（弱点）マークの付いたカードはありません！'
+            : `「${sub}」の暗記カードを追加しよう！`;
+          cardHint.textContent = state.labWeakOnlyFilter
+            ? '上の「🔥 要復習（弱点）のみ」をOFFにすると全カードが表示されます'
+            : '右のフォームや「テキスト一括追加」で登録できます';
           ratingRow.style.display = 'none';
-          if (sendWeakBtn) sendWeakBtn.style.display = 'none';
           deleteBtn.style.display = 'none';
         } else {
-          if (sendWeakBtn) sendWeakBtn.style.display = 'inline-flex';
           deleteBtn.style.display = 'inline-flex';
+          if (weakFlagBtn) {
+            weakFlagBtn.style.display = 'inline-flex';
+            weakFlagBtn.classList.toggle('is-weak', Boolean(activeCard.isWeak));
+            weakFlagBtn.textContent = activeCard.isWeak ? '🔥 弱点ON' : '☆ 弱点マーク';
+          }
           if (activeCard.topic) {
             cardTopicPill.style.display = 'inline-block';
             cardTopicPill.textContent = `📂 ${activeCard.topic}`;
           } else {
             cardTopicPill.style.display = 'none';
           }
-          const masteryLabel = (activeCard.level || 0) >= 2 ? '✨ 習得済' : (activeCard.weight || 3) >= 5 ? '🔥 要復習' : '📖 学習中';
-          levelPill.textContent = `${masteryLabel}（優先度:${activeCard.weight || 3}）`;
+          const masteryLabel = (activeCard.level || 0) >= 2 ? '✨ 習得済' : '📖 学習中';
+          levelPill.textContent = masteryLabel;
 
           const isRev = state.labReverseDirection;
           const questionContent = isRev ? activeCard.back : activeCard.front;
@@ -5391,75 +4574,12 @@
             ratingRow.style.display = 'grid';
           }
         }
-
-        const onlyUnresolved = document.getElementById('weaknessFilterUnresolved').checked;
-        const filteredWeak = allWeakList
-          .map((w, idx) => ({ ...w, idx }))
-          .filter(w => (state.selectedLabTopic === 'すべて' || w.topic === state.selectedLabTopic))
-          .filter(w => !onlyUnresolved || !w.resolved);
-
-        const weakContainer = document.getElementById('weaknessList');
-        if (filteredWeak.length === 0) {
-          weakContainer.innerHTML = `
-            <div class="empty-state" style="min-height: 185px;">
-              <div class="empty-state-icon">🎯</div>
-              <div class="empty-state-title">${onlyUnresolved ? '未克服の弱点はありません！' : 'まだ弱点ノートがありません'}</div>
-              <div class="empty-state-sub">右のフォームでフォルダと対策チップを選ぶだけで、1文字も打たずに即ストックできます。</div>
-            </div>
-          `;
-        } else {
-          weakContainer.innerHTML = filteredWeak.map(item => `
-            <div class="weakness-item ${item.resolved ? 'mastered' : ''}">
-              <div style="flex: 1; min-width: 0;">
-                <div class="weakness-meta">
-                  ${item.topic ? `<span class="weakness-topic-badge">📂 ${escapeHtml(item.topic)}</span>` : ''}
-                  ${item.unit ? `<span class="weakness-tag">📌 ${escapeHtml(item.unit)}</span>` : ''}
-                  <span class="weakness-cause">${escapeHtml(item.cause)}</span>
-                </div>
-                <div class="weakness-solution">💡 ${escapeHtml(item.solution)}</div>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 5px; flex-shrink: 0;">
-                <button type="button" class="stat-edit-btn" style="margin-top:0; border-color: var(--primary); color: var(--primary);" data-action="convert-weakness-to-card" data-index="${item.idx}">
-                  ${item.convertedToCard ? '🃏 再追加' : '🃏 カード化'}
-                </button>
-                <button type="button" class="stat-edit-btn" style="margin-top:0;" data-action="toggle-weakness" data-index="${item.idx}">
-                  ${item.resolved ? '↩ 戻す' : '✅ 克服'}
-                </button>
-                <button type="button" class="delete-btn" style="font-size: 0.78rem;" data-action="delete-weakness" data-index="${item.idx}">削除</button>
-              </div>
-            </div>
-          `).join('');
-        }
-      }
-
-      function convertWeaknessToFlashcard(index) {
-        const sub = state.currentSubject;
-        const item = state.weaknesses[sub][index];
-        if (!item) return;
-
-        const front = item.unit || `${sub}の弱点ポイント`;
-        const back = item.solution.replace(/^答え：/, '');
-
-        const newCard = {
-          id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          topic: item.topic || (state.selectedLabTopic !== 'すべて' ? state.selectedLabTopic : ''),
-          front,
-          back,
-          weight: 5,
-          level: 0
-        };
-        state.flashcards[sub].push(newCard);
-        state.currentCardId = newCard.id;
-        item.convertedToCard = true;
-        saveState();
-        renderLabView();
-        showToast('🃏 弱点項目を暗記カードへ変換しました！');
       }
 
       // --- 📋 カード一覧・まとめて削除モーダル描画＆操作 ---
       function renderManageCardsModal() {
         const sub = state.currentSubject;
-        const cards = getFilteredFlashcards(sub);
+        const cards = getFilteredFlashcards(sub, false);
 
         updateLabLabels();
         document.getElementById('manageCardsCountLabel').textContent = `全${cards.length}枚`;
@@ -5488,9 +4608,11 @@
             const isChecked = state.selectedCardIdsForDelete.has(card.id);
             const isMastered = (card.level || 0) >= 2;
             const topicTag = card.topic ? `[${escapeHtml(card.topic)}] ` : '';
-            const badgeHtml = isMastered
+            const badgeHtml = card.isWeak
+              ? '<span class="manage-card-badge weak">🔥 要復習（弱点）</span>'
+              : isMastered
               ? '<span class="manage-card-badge mastered">✨ 習得済み</span>'
-              : `<span class="manage-card-badge">優先度 ${card.weight || 3}</span>`;
+              : '<span class="manage-card-badge">📖 学習中</span>';
 
             return `
               <div class="manage-card-row ${isChecked ? 'checked' : ''}" data-action="toggle-manage-card" data-card-id="${card.id}">
@@ -5551,7 +4673,7 @@
 
       function executeDeleteAllSubjectCards() {
         const sub = state.currentSubject;
-        const targetCards = getFilteredFlashcards(sub);
+        const targetCards = getFilteredFlashcards(sub, false);
         if (targetCards.length === 0) return;
 
         if (!state.confirmDeleteAllArmed) {
@@ -5581,17 +4703,17 @@
 
       function clearMasteredFlashcards() {
         const sub = state.currentSubject;
-        const targetCards = getFilteredFlashcards(sub);
-        const mastered = targetCards.filter(c => (c.level || 0) >= 2);
+        const targetCards = getFilteredFlashcards(sub, false);
+        const mastered = targetCards.filter(c => (c.level || 0) >= 2 && !c.isWeak);
         if (mastered.length === 0) {
-          showToast('✨ 習得済み（level 2以上）のカードはありません');
+          showToast('✨ 整理対象の習得済みカードはありません');
           return;
         }
 
         const masteredIds = new Set(mastered.map(c => c.id));
         const removedCount = mastered.length;
         state.flashcards[sub] = (state.flashcards[sub] || []).filter(c => !masteredIds.has(c.id));
-        if (!getFilteredFlashcards(sub).some(c => c.id === state.currentCardId)) {
+        if (!getFilteredFlashcards(sub, true).some(c => c.id === state.currentCardId)) {
           state.currentCardId = null;
           state.isCardFlipped = false;
         }
@@ -5607,6 +4729,7 @@
       function addFlashcard() {
         const frontEl = document.getElementById('cardFrontInput');
         const backEl = document.getElementById('cardBackInput');
+        const isWeakEl = document.getElementById('newCardIsWeakCheck');
         const front = frontEl.value.trim();
         const back = backEl.value.trim();
         if (!front || !back) {
@@ -5614,41 +4737,38 @@
           return;
         }
         const topic = state.selectedLabTopic !== 'すべて' ? state.selectedLabTopic : '';
+        const isWeak = Boolean(isWeakEl && isWeakEl.checked);
         const newCard = {
           id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           topic,
           front,
           back,
-          weight: 4,
-          level: 0
+          weight: isWeak ? 6 : 4,
+          level: 0,
+          isWeak
         };
         state.flashcards[state.currentSubject].push(newCard);
         state.currentCardId = newCard.id;
         state.isCardFlipped = false;
         frontEl.value = '';
         backEl.value = '';
+        if (isWeakEl) isWeakEl.checked = false;
         saveState();
         renderLabView();
-        showToast(`🧠 暗記カードを追加しました${topic ? `（${topic}）` : ''}！`);
+        showToast(`🧠 ${isWeak ? '弱点' : '暗記'}カードを追加しました！`);
       }
 
-      function sendCurrentCardToWeakness() {
+      function toggleCurrentCardWeakFlag() {
         const sub = state.currentSubject;
-        const cards = getFilteredFlashcards(sub);
-        const card = cards.find(c => c.id === state.currentCardId);
+        const card = (state.flashcards[sub] || []).find(c => c.id === state.currentCardId);
         if (!card) return;
-
-        state.weaknesses[sub].unshift({
-          topic: card.topic || (state.selectedLabTopic !== 'すべて' ? state.selectedLabTopic : ''),
-          unit: card.front,
-          cause: '原因：公式・知識不足',
-          solution: `答え：${card.back}`,
-          resolved: false,
-          convertedToCard: true
-        });
+        card.isWeak = !card.isWeak;
+        if (card.isWeak) {
+          card.weight = Math.max(5, card.weight || 4);
+        }
         saveState();
         renderLabView();
-        showToast('📌 弱点ノートへ転送しました！');
+        showToast(card.isWeak ? '🔥 要復習（弱点）マークをONにしました' : '☆ 弱点マークを解除しました');
       }
 
       function parseAndAddBulkCards() {
@@ -5692,7 +4812,8 @@
               front,
               back,
               weight: 4,
-              level: 0
+              level: 0,
+              isWeak: false
             });
           }
         });
@@ -5713,19 +4834,21 @@
       }
 
       function rateFlashcard(rating) {
-        const cards = getFilteredFlashcards(state.currentSubject);
+        const cards = getFilteredFlashcards(state.currentSubject, true);
         const card = cards.find(c => c.id === state.currentCardId);
         if (!card) return;
 
         if (rating === 'again') {
           card.weight = Math.min(10, (card.weight || 3) + 3);
           card.level = 0;
+          card.isWeak = true;
         } else if (rating === 'hard') {
           card.weight = Math.min(10, (card.weight || 3) + 1);
           card.level = Math.max(0, (card.level || 0));
         } else if (rating === 'good') {
           card.weight = Math.max(1, (card.weight || 3) - 2);
           card.level = (card.level || 0) + 1;
+          if (card.level >= 2) card.isWeak = false;
         }
 
         state.isCardFlipped = false;
@@ -5741,67 +4864,11 @@
         allCards.splice(idx, 1);
         state.currentCardId = null;
         state.isCardFlipped = false;
-        if (getFilteredFlashcards(state.currentSubject).length > 0) {
+        if (getFilteredFlashcards(state.currentSubject, true).length > 0) {
           pickNextFlashcard(state.currentSubject);
         }
         saveState();
         renderLabView();
-      }
-
-      function toggleWeaknessChip(chipText) {
-        const idx = state.selectedWeaknessChips.indexOf(chipText);
-        if (idx === -1) {
-          state.selectedWeaknessChips.push(chipText);
-        } else {
-          state.selectedWeaknessChips.splice(idx, 1);
-        }
-        document.querySelectorAll('#weaknessQuickChips .quick-chip-btn').forEach(btn => {
-          btn.classList.toggle('active', state.selectedWeaknessChips.includes(btn.dataset.chip));
-        });
-      }
-
-      function addWeaknessNote() {
-        const sub = state.currentSubject;
-        const topic = state.selectedLabTopic !== 'すべて' ? state.selectedLabTopic : '';
-        const unitEl = document.getElementById('weaknessUnitInput');
-        const causeEl = document.getElementById('weaknessCauseSelect');
-        const solEl = document.getElementById('weaknessSolutionInput');
-        const rawUnit = unitEl.value.trim();
-        const cause = causeEl.value;
-        const customMemo = solEl.value.trim();
-
-        let unit = rawUnit;
-        if (unit) {
-          state.lastUsedUnits[sub] = unit;
-        } else if (!topic) {
-          const nextNum = (state.weaknesses[sub] || []).length + 1;
-          const now = new Date();
-          unit = `${sub} 弱点 #${nextNum}（${now.getMonth() + 1}/${now.getDate()}）`;
-        }
-
-        const parts = [...state.selectedWeaknessChips];
-        if (customMemo) parts.push(customMemo);
-        const solution = parts.length > 0
-          ? parts.join(' ／ ')
-          : `${cause.replace(/^原因：/, '')}を意識して類題を解き直す`;
-
-        state.weaknesses[sub].unshift({
-          topic,
-          unit,
-          cause,
-          solution,
-          resolved: false,
-          convertedToCard: false
-        });
-
-        unitEl.value = '';
-        solEl.value = '';
-        state.selectedWeaknessChips = [];
-        document.querySelectorAll('#weaknessQuickChips .quick-chip-btn').forEach(btn => btn.classList.remove('active'));
-
-        saveState();
-        renderLabView();
-        showToast(`❌ 弱点ノートに記録しました${topic ? `（${topic}）` : ''}！`);
       }
 
       // --- Todoカテゴリーチップバー＆リスト描画・一括追加 ---
@@ -5874,7 +4941,6 @@
           clearBtn.style.display = hasCompleted ? 'inline-flex' : 'none';
         }
 
-        // originalIndex を保持したまま現在選択中のカテゴリーで安全にフィルタリング
         const indexedList = currentList
           .map((todo, originalIndex) => ({ todo, originalIndex }))
           .filter(({ todo }) => state.selectedTodoCategory === 'すべて' || todo.category === state.selectedTodoCategory);
@@ -5978,7 +5044,6 @@
         let addedCount = 0;
 
         lines.forEach(rawLine => {
-          // 先頭の箇条書き記号や番号を除去
           const cleaned = rawLine.replace(/^[-*・•\d]+[.)．、\s]*/, '').trim();
           if (!cleaned) return;
 
@@ -5987,7 +5052,6 @@
           let estMinutes = state.selectedTodoEstMinutes || 0;
           let taskText = '';
 
-          // タブ・全角縦棒・半角縦棒・全角/半角コロンで分割
           const tokens = cleaned
             .split(/\t|[｜|]|[：:]/)
             .map(t => t.trim())
@@ -5995,12 +5059,10 @@
 
           if (tokens.length === 0) return;
 
-          // 先頭トークンが教科名か判定
           if (SUBJECT_NAMES.includes(tokens[0])) {
             targetSubject = tokens.shift();
           }
 
-          // 末尾トークンが目安時間（例: 30分 / 45m / 1時間）か判定
           if (tokens.length >= 2) {
             const lastToken = tokens[tokens.length - 1];
             const minMatch = lastToken.match(/^(\d+)\s*(?:分|m|min|mins)$/i);
@@ -6014,7 +5076,6 @@
             }
           }
 
-          // 残りが2つ以上なら先頭をカテゴリーとして扱い、未登録なら自動追加
           if (tokens.length >= 2) {
             targetCategory = tokens.shift();
             if (targetCategory && targetCategory !== 'すべて') {
@@ -6029,7 +5090,6 @@
 
           taskText = tokens.join(' ').trim();
 
-          // タスク本文末尾に「(30分)」や「 30分」が含まれる場合も抽出
           if (estMinutes === 0) {
             const inlineMinMatch = taskText.match(/[（(\s](\d+)\s*分[）)]?$/);
             if (inlineMinMatch) {
@@ -6098,7 +5158,7 @@
         showToast(`🧹 完了済みタスク ${completedCount}件を整理しました`);
       }
 
-      // --- タイマーUI・計測・ポモドーロ自動サイクル・AIキュー進行 ---
+      // --- タイマーUI・計測・ヘッダー常駐ライブ表示 ---
       function syncModeUI() {
         document.getElementById('tabTimer').classList.toggle('active', state.activeMode === 'timer');
         document.getElementById('tabStopwatch').classList.toggle('active', state.activeMode === 'stopwatch');
@@ -6166,21 +5226,39 @@
         }
       }
 
+      function updateHeaderLiveTimerPill(timeStr) {
+        const pill = document.getElementById('headerLiveTimerPill');
+        if (!pill) return;
+        const isOnMainTimer = document.getElementById('page-timer').classList.contains('active');
+        if (state.isRunning && !isOnMainTimer) {
+          const icon = state.activeMode === 'timer' && state.isBreakMode ? '☕' : '⏱';
+          const label = state.activeMode === 'timer' && state.isBreakMode ? '休憩中' : `${state.currentSubject} 計測中`;
+          pill.textContent = `${icon} ${label} ${timeStr}`;
+          pill.classList.add('visible');
+        } else {
+          pill.classList.remove('visible');
+        }
+      }
+
       function updateTimerDisplay() {
+        let timeStr = '25:00';
         if (state.activeMode === 'timer') {
           const mins = Math.floor(state.secondsLeft / 60).toString().padStart(2, '0');
           const secs = (state.secondsLeft % 60).toString().padStart(2, '0');
-          dom.timeDisplay.textContent = `${mins}:${secs}`;
+          timeStr = `${mins}:${secs}`;
+          dom.timeDisplay.textContent = timeStr;
           const progress = state.totalSeconds > 0 ? state.secondsLeft / state.totalSeconds : 0;
           dom.progressCircle.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
           dom.finishStopwatchBtn.style.display = 'none';
         } else {
           const mins = Math.floor(state.stopwatchSeconds / 60).toString().padStart(2, '0');
           const secs = (state.stopwatchSeconds % 60).toString().padStart(2, '0');
-          dom.timeDisplay.textContent = `${mins}:${secs}`;
+          timeStr = `${mins}:${secs}`;
+          dom.timeDisplay.textContent = timeStr;
           dom.progressCircle.style.strokeDashoffset = 0;
           dom.finishStopwatchBtn.style.display = state.stopwatchSeconds >= 1 ? 'inline-flex' : 'none';
         }
+        updateHeaderLiveTimerPill(timeStr);
       }
 
       function resetTimer() {
@@ -6645,7 +5723,7 @@
         showToast(`🚀 AI自動計画（全${state.aiPlanQueue.length}セット）を順番にスタートしました！`);
       }
 
-      // --- グラフ描画（7日間グラフへの1日目標ライン描画プラグイン付き） ---
+      // --- グラフ描画 ---
       function renderStatsSummaryCards() {
         document.getElementById('statsSummary').innerHTML = SUBJECT_NAMES.map(sub => {
           const conf = SUBJECT_CONFIG[sub];
@@ -6826,7 +5904,7 @@
         showToast('🗑️ すべての学習記録をリセットしました');
       }
 
-      // --- 目標設定 & ペース計算 & 今日のノルマ進捗 ---
+      // --- 目標設定 & ペース計算 ---
       function getTotalStudySeconds() {
         return Object.values(state.subjectSeconds).reduce((sum, s) => sum + (s || 0), 0);
       }
@@ -6976,6 +6054,7 @@
           backBtn.classList.toggle('visible', pageId !== 'page-timer');
         }
 
+        updateTimerDisplay();
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
         if (pageId === 'page-stats') {
@@ -7055,8 +6134,25 @@
             case 'clear-completed-todos':
               clearCompletedTodos();
               break;
-            case 'toggle-lab-mini-timer':
-              toggleLabMiniTimer();
+            case 'toggle-weak-only-filter':
+              abortQuizSilently();
+              state.labWeakOnlyFilter = !state.labWeakOnlyFilter;
+              state.currentCardId = null;
+              state.isCardFlipped = false;
+              document.getElementById('quizResultView').style.display = 'none';
+              renderLabView();
+              break;
+            case 'toggle-card-weak-flag':
+              e.stopPropagation();
+              toggleCurrentCardWeakFlag();
+              break;
+            case 'jump-to-weak-cards':
+              state.labWeakOnlyFilter = true;
+              state.labActiveTab = 'cards';
+              state.currentCardId = null;
+              state.isCardFlipped = false;
+              document.getElementById('quizResultView').style.display = 'none';
+              renderLabView();
               break;
             case 'toggle-lab-direction':
               abortQuizSilently();
@@ -7066,28 +6162,14 @@
               renderLabView();
               showToast(state.labReverseDirection ? '⇄ 出題方向を「裏面 → 表面」に切り替えました' : '⇄ 出題方向を「表面 → 裏面」に切り替えました');
               break;
-            case 'convert-weakness-to-card':
-              convertWeaknessToFlashcard(Number(actionEl.dataset.index));
-              break;
             case 'select-help-tab':
               selectHelpTab(actionEl.dataset.helpTab);
               break;
             case 'open-theme-modal':
-              syncCustomMakerUI();
               openModal('themeModal');
               break;
             case 'select-theme':
               applyTheme(actionEl.dataset.themeId, false);
-              closeModal('themeModal');
-              break;
-            case 'apply-custom-maker':
-              state.customThemeColors = {
-                bg: document.getElementById('customColorBg').value,
-                card: document.getElementById('customColorCard').value,
-                primary: document.getElementById('customColorPrimary').value,
-                accent: document.getElementById('customColorAccent').value
-              };
-              applyTheme('custom', false);
               closeModal('themeModal');
               break;
             case 'open-ai-plan-modal':
@@ -7177,11 +6259,8 @@
               document.getElementById('quizSetupView').style.display = 'flex';
               renderLabView();
               break;
-            case 'send-wrong-quiz-to-weakness':
-              sendWrongQuizCardsToWeakness();
-              break;
             case 'flip-flashcard':
-              if (getFilteredFlashcards(state.currentSubject).length > 0) {
+              if (getFilteredFlashcards(state.currentSubject, true).length > 0) {
                 state.isCardFlipped = !state.isCardFlipped;
                 renderLabView();
               }
@@ -7191,9 +6270,6 @@
               break;
             case 'add-flashcard':
               addFlashcard();
-              break;
-            case 'send-card-to-weakness':
-              sendCurrentCardToWeakness();
               break;
             case 'open-bulk-card-modal':
               updateLabLabels();
@@ -7226,34 +6302,6 @@
               break;
             case 'delete-current-flashcard':
               deleteCurrentFlashcard();
-              break;
-            case 'apply-last-unit': {
-              const savedUnit = state.lastUsedUnits[state.currentSubject];
-              if (savedUnit) {
-                document.getElementById('weaknessUnitInput').value = savedUnit;
-              }
-              break;
-            }
-            case 'toggle-weakness-chip':
-              toggleWeaknessChip(actionEl.dataset.chip);
-              break;
-            case 'add-weakness':
-              addWeaknessNote();
-              break;
-            case 'toggle-weakness': {
-              const item = state.weaknesses[state.currentSubject][Number(actionEl.dataset.index)];
-              if (item) {
-                item.resolved = !item.resolved;
-                saveState();
-                renderLabView();
-              }
-              break;
-            }
-            case 'delete-weakness':
-              state.weaknesses[state.currentSubject].splice(Number(actionEl.dataset.index), 1);
-              saveState();
-              renderLabView();
-              showToast('🗑️ 弱点ノートを削除しました');
               break;
             case 'open-reset-modal':
               openModal('resetConfirmModal');
@@ -7321,23 +6369,6 @@
           }
         });
 
-        // オリジナル着せ替えメーカー リアルタイムプレビュー連動
-        ['customColorBg', 'customColorCard', 'customColorPrimary', 'customColorAccent'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) {
-            el.addEventListener('input', () => {
-              state.customThemeColors = {
-                bg: document.getElementById('customColorBg').value,
-                card: document.getElementById('customColorCard').value,
-                primary: document.getElementById('customColorPrimary').value,
-                accent: document.getElementById('customColorAccent').value
-              };
-              syncCustomMakerUI();
-              applyTheme('custom', true);
-            });
-          }
-        });
-
         dom.todoList.addEventListener('change', (e) => {
           if (e.target.matches('input[type="checkbox"][data-action="toggle-todo"]')) {
             toggleTodo(Number(e.target.dataset.index));
@@ -7347,7 +6378,7 @@
         const selectAllCheck = document.getElementById('manageCardsSelectAll');
         if (selectAllCheck) {
           selectAllCheck.addEventListener('change', (e) => {
-            const cards = getFilteredFlashcards(state.currentSubject);
+            const cards = getFilteredFlashcards(state.currentSubject, false);
             if (e.target.checked) {
               cards.forEach(c => state.selectedCardIdsForDelete.add(c.id));
             } else {
@@ -7402,11 +6433,6 @@
             saveState();
             syncAmbientSoundWithTimer();
           });
-        }
-
-        const weakFilter = document.getElementById('weaknessFilterUnresolved');
-        if (weakFilter) {
-          weakFilter.addEventListener('change', renderLabView);
         }
 
         document.addEventListener('visibilitychange', syncTimerOnVisibilityChange);
