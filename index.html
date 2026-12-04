@@ -1491,7 +1491,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .subject-tab {
@@ -1529,62 +1529,60 @@
 
     .subject-tab.active .subject-dot { background-color: #ffffff !important; }
 
+    /* iPadタッチ操作に最適化した大型「分類」バー＆チップ */
     .todo-category-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 5px;
-      padding: 6px 9px;
-      border-radius: 12px;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 15px;
       background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      margin-bottom: 9px;
+      border: 1.5px solid var(--card-border);
+      margin-bottom: 11px;
+    }
+
+    .todo-category-bar .lab-topic-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-right: 2px;
+    }
+
+    .todo-category-bar .topic-chip {
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      gap: 7px;
+    }
+
+    .todo-category-bar .topic-chip-del {
+      font-size: 0.78rem;
+      padding: 1px 3px;
+    }
+
+    .todo-category-bar .topic-chip-add {
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
     }
 
     .todo-input-group {
       display: flex;
       gap: 8px;
-      margin-bottom: 7px;
+      margin-bottom: 10px;
     }
 
     .todo-input-group input {
       flex: 1;
       min-width: 0;
-      padding: 10px 13px;
+      padding: 11px 14px;
       border-radius: 13px;
       border: var(--card-border-width) solid var(--input-border);
       background-color: var(--input-bg);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       outline: none;
       font-family: inherit;
-    }
-
-    .todo-est-chips {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
-    .todo-est-chip {
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1.5px solid var(--card-border);
-      background: var(--input-bg);
-      color: var(--sub-text);
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s ease;
-    }
-
-    .todo-est-chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--primary-text);
     }
 
     .todo-list {
@@ -1592,15 +1590,15 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      min-height: 175px;
-      max-height: 225px;
+      min-height: 195px;
+      max-height: 250px;
       overflow-y: auto;
       flex: 1;
     }
 
     .empty-state {
       flex: 1;
-      min-height: 170px;
+      min-height: 185px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1675,9 +1673,9 @@
     }
 
     .task-category-badge {
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 8px;
       background-color: var(--primary-light);
       color: var(--primary);
@@ -2374,16 +2372,7 @@
 
           <div class="todo-input-group">
             <input type="text" id="todoInput" placeholder="タスクを入力してEnter...">
-            <button type="button" class="btn btn-primary" style="flex: 0 0 auto; padding: 10px 16px;" data-action="add-todo">追加</button>
-          </div>
-
-          <div class="todo-est-chips" id="todoEstChips">
-            <span style="font-size: 0.72rem; font-weight: 700; color: var(--sub-text);">⏱ 目安時間：</span>
-            <button type="button" class="todo-est-chip active" data-action="select-todo-est" data-est="0">なし</button>
-            <button type="button" class="todo-est-chip" data-action="select-todo-est" data-est="15">15分</button>
-            <button type="button" class="todo-est-chip" data-action="select-todo-est" data-est="30">30分</button>
-            <button type="button" class="todo-est-chip" data-action="select-todo-est" data-est="45">45分</button>
-            <button type="button" class="todo-est-chip" data-action="select-todo-est" data-est="60">60分</button>
+            <button type="button" class="btn btn-primary" style="flex: 0 0 auto; padding: 10px 18px;" data-action="add-todo">追加</button>
           </div>
 
           <ul class="todo-list" id="todoList"></ul>
@@ -2698,8 +2687,8 @@
             <div class="help-clean-card">
               <span class="help-clean-badge">STEP 1</span>
               <div class="help-clean-icon">📋</div>
-              <h4>教科・カテゴリーとタスクを選ぶ</h4>
-              <p>勉強する教科や「学校・塾」カテゴリーを選び、タスクをタップして「集中対象」にセットします。</p>
+              <h4>教科・分類とタスクを選ぶ</h4>
+              <p>勉強する教科や「学校・塾」分類を選び、タスクをタップして「集中対象」にセットします。</p>
             </div>
             <div class="help-clean-card">
               <span class="help-clean-badge">STEP 2</span>
@@ -2726,8 +2715,8 @@
             </div>
             <div class="help-clean-card">
               <div class="help-clean-icon">📥</div>
-              <h4>カテゴリー分けTodo & AI一括追加</h4>
-              <p>「学校」「塾」などのカテゴリーチップでタスクを整理！右上の「📥 一括追加」からAI用プロンプトをコピーして大量の宿題を一瞬で取り込めます。</p>
+              <h4>分類分けTodo & AI一括追加</h4>
+              <p>「学校」「塾」などの大型分類チップでタスクを整理！右上の「📥 一括追加」からAI用プロンプトをコピーして大量の宿題を一瞬で取り込めます。</p>
             </div>
             <div class="help-clean-card">
               <div class="help-clean-icon">🎹</div>
@@ -2779,7 +2768,7 @@
           <div class="backup-box">
             <strong style="font-size: 1.02rem;">💾 JSONファイルで全データを安全に保存・復元</strong>
             <p style="font-size: 0.85rem; color: var(--sub-text); line-height: 1.6;">
-              ブラウザのデータ消去や端末変更に備えて、これまでの<strong>学習時間・Todo・カテゴリー・暗記＆弱点カード・カスタムフォルダ・テーマ・目標設定</strong>を1つのJSONファイルに書き出して保存できます。
+              ブラウザのデータ消去や端末変更に備えて、これまでの<strong>学習時間・Todo・分類・暗記＆弱点カード・カスタムフォルダ・テーマ・目標設定</strong>を1つのJSONファイルに書き出して保存できます。
             </p>
             <div class="backup-actions">
               <button type="button" class="btn btn-primary" style="flex: 0 0 auto; padding: 12px 20px; font-size: 0.9rem;" data-action="export-data">📥 データをファイルに保存</button>
@@ -2792,20 +2781,20 @@
     </section>
   </div>
 
-  <!-- 🏷️ Todoカテゴリー追加モーダル -->
+  <!-- 🏷️ Todo分類追加モーダル -->
   <div class="modal-overlay" id="addTodoCategoryModal" data-action="close-modal-overlay" data-modal-id="addTodoCategoryModal">
     <div class="modal-card" style="max-width: 420px;">
       <div class="modal-header-row">
         <div>
-          <h2 style="font-weight: 800;">🏷️ Todoカテゴリーを追加</h2>
+          <h2 style="font-weight: 800;">🏷️ Todo分類を追加</h2>
           <p style="font-size: 0.82rem; color: var(--sub-text); margin-top: 3px;">
-            「<span id="addTodoCatSubjectLabel">国語</span>」のタスクを分類するカテゴリーを作成します。
+            「<span id="addTodoCatSubjectLabel">国語</span>」のタスクを分類するグループを作成します。
           </p>
         </div>
         <button type="button" class="modal-close-pill" data-action="close-modal" data-modal-id="addTodoCategoryModal">✕ 閉じる</button>
       </div>
       <div class="form-group">
-        <label for="newTodoCategoryInput">カテゴリー名</label>
+        <label for="newTodoCategoryInput">分類名</label>
         <input type="text" id="newTodoCategoryInput" placeholder="例: テスト対策 / 模試復習 / 週末課題">
       </div>
       <div style="display: flex; gap: 10px; margin-top: 16px;">
@@ -2822,7 +2811,7 @@
         <div>
           <h2 style="font-weight: 800;">📥 やるべきこと一括追加</h2>
           <p style="font-size: 0.82rem; color: var(--sub-text); margin-top: 3px;">
-            複数行のタスクをまとめて登録！先頭に教科名やカテゴリー名、末尾に「〇〇分」を書くと自動で振り分けます。
+            複数行のタスクをまとめて登録！先頭に教科名や分類名、末尾に「〇〇分」を書くと自動で振り分けます。
           </p>
         </div>
         <button type="button" class="modal-close-pill" data-action="close-modal" data-modal-id="bulkTodoModal">✕ 閉じる</button>
@@ -2840,9 +2829,9 @@
 
       <div class="ai-summary-banner" style="margin-bottom: 10px; font-size: 0.78rem;">
         <strong>💡 書式例（どのパターンでもOK・1行1タスク）</strong><br>
-        ・<code>数学｜学校｜ワークp.24〜30｜30分</code>（教科・カテゴリー・目安時間を自動判定）<br>
+        ・<code>数学｜学校｜ワークp.24〜30｜30分</code>（教科・分類・目安時間を自動判定）<br>
         ・<code>塾｜英単語100個暗記｜15分</code>（現在選択中の教科に追加）<br>
-        ・<code>漢字プリント直し</code>（現在の教科・選択中カテゴリーに追加）
+        ・<code>漢字プリント直し</code>（現在の教科・選択中分類に追加）
       </div>
 
       <textarea class="lab-textarea" id="bulkTodoTextarea" placeholder="例：&#10;数学｜学校｜二次関数のワーク p.40〜45｜45分&#10;英語｜塾｜長文読解プリント 1枚｜30分&#10;理科｜化学変化のまとめノート作成｜20分"></textarea>
@@ -3193,9 +3182,9 @@
 
 【出力ルール】
 ・1行につき1タスクのみ出力（箇条書き記号や番号、余計な挨拶文は一切書かない）
-・書式：教科名｜カテゴリー｜タスク内容｜目安分数分
+・書式：教科名｜分類｜タスク内容｜目安分数分
 ・教科名は必ず「国語」「数学」「英語」「理科」「社会」「その他」のいずれかにする
-・カテゴリーは「学校」「塾」「テスト対策」など適切なものを入れる
+・分類は「学校」「塾」「テスト対策」など適切なものを入れる
 ・目安分数は15分〜60分程度で適切に見積もる
 
 【出力例】
@@ -3212,7 +3201,6 @@
         todos: { '国語': [], '数学': [], '英語': [], '理科': [], '社会': [], 'その他': [] },
         todoCategories: createDefaultTodoCategories(),
         selectedTodoCategory: 'すべて',
-        selectedTodoEstMinutes: 0,
         currentSubject: '国語',
         selectedTaskIndex: null,
         savedGoal: null,
@@ -4871,7 +4859,7 @@
         renderLabView();
       }
 
-      // --- Todoカテゴリーチップバー＆リスト描画・一括追加 ---
+      // --- Todo分類チップバー＆リスト描画・一括追加 ---
       function renderTodoCategoryBar() {
         const sub = state.currentSubject;
         const cats = state.todoCategories[sub] || ['学校', '塾'];
@@ -4887,7 +4875,7 @@
           html += `
             <button type="button" class="topic-chip ${act}" data-action="select-todo-category" data-category="${escapeHtml(cat)}">
               <span>${escapeHtml(cat)}</span>
-              <span class="topic-chip-del" data-action="delete-todo-category" data-category="${escapeHtml(cat)}" title="このカテゴリーを削除">✕</span>
+              <span class="topic-chip-del" data-action="delete-todo-category" data-category="${escapeHtml(cat)}" title="この分類を削除">✕</span>
             </button>
           `;
         });
@@ -4901,12 +4889,12 @@
         const inputEl = document.getElementById('newTodoCategoryInput');
         const name = inputEl.value.trim();
         if (!name) {
-          showToast('⚠️ カテゴリー名を入力してください');
+          showToast('⚠️ 分類名を入力してください');
           return;
         }
         const existing = ['すべて', ...(state.todoCategories[sub] || [])];
         if (existing.includes(name)) {
-          showToast('⚠️ そのカテゴリー名はすでに存在します');
+          showToast('⚠️ その分類名はすでに存在します');
           return;
         }
         state.todoCategories[sub].push(name);
@@ -4916,7 +4904,7 @@
         applySubjectTheme(sub);
         renderTodos();
         closeModal('addTodoCategoryModal');
-        showToast(`🏷️ カテゴリー「${name}」を追加しました`);
+        showToast(`🏷️ 分類「${name}」を追加しました`);
       }
 
       function deleteTodoCategory(catName) {
@@ -4928,7 +4916,7 @@
         saveState();
         applySubjectTheme(sub);
         renderTodos();
-        showToast(`🗑️ カテゴリー「${catName}」を削除しました`);
+        showToast(`🗑️ 分類「${catName}」を削除しました`);
       }
 
       function renderTodos() {
@@ -5005,7 +4993,7 @@
           text,
           completed: false,
           seconds: 0,
-          estMinutes: state.selectedTodoEstMinutes || 0,
+          estMinutes: 0,
           category
         });
         dom.todoInput.value = '';
@@ -5049,7 +5037,7 @@
 
           let targetSubject = state.currentSubject;
           let targetCategory = state.selectedTodoCategory !== 'すべて' ? state.selectedTodoCategory : '';
-          let estMinutes = state.selectedTodoEstMinutes || 0;
+          let estMinutes = 0;
           let taskText = '';
 
           const tokens = cleaned
@@ -6124,12 +6112,6 @@
               break;
             case 'execute-bulk-todos':
               parseAndAddBulkTodos();
-              break;
-            case 'select-todo-est':
-              state.selectedTodoEstMinutes = Number(actionEl.dataset.est) || 0;
-              document.querySelectorAll('.todo-est-chip').forEach(chip => {
-                chip.classList.toggle('active', Number(chip.dataset.est) === state.selectedTodoEstMinutes);
-              });
               break;
             case 'clear-completed-todos':
               clearCompletedTodos();
