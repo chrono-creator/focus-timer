@@ -6,7 +6,34 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="FOCUS TIMER">
-  <title>FOCUS TIMER - 勉強タイマー & Todo</title>
+
+  <!-- SEO・検索対策メタタグ -->
+  <title>FOCUS TIMER｜無料・登録不要のシンプル勉強タイマー＆教科別記録・暗記アプリ</title>
+  <meta name="description" content="インストール・会員登録不要ですぐ使える無料のシンプル勉強タイマー（集中タイマー）。ポモドーロ計測・ストップウォッチ・教科別Todoリスト・学習時間グラフ分析・忘却曲線暗記カード・環境音BGMまでブラウザ1つで完結します。">
+  <meta name="keywords" content="勉強タイマー,集中タイマー,無料,シンプル,ポモドーロタイマー,勉強時間記録,受験勉強,Todoリスト,暗記カード,Webアプリ">
+  <meta property="og:title" content="FOCUS TIMER｜無料・登録不要のシンプル勉強タイマー＆学習記録アプリ">
+  <meta property="og:description" content="ブラウザですぐ使える完全無料の集中タイマー・勉強記録・暗記カードアプリ。教科別の時間計測とグラフ分析で毎日の学習を効率化。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Google向け構造化データ（無料Webアプリとして認識させる） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FOCUS TIMER（シンプル勉強タイマー＆学習記録）",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    },
+    "description": "インストール・登録不要で使える無料の勉強タイマー・集中タイマー。ポモドーロ計測、教科別Todo、学習時間グラフ、忘却曲線暗記カード、4択ミニテストを搭載。"
+  }
+  </script>
+
   <link id="faviconLink" rel="icon" type="image/png">
   <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -286,6 +313,19 @@
       gap: 6px;
       letter-spacing: -0.5px;
       cursor: pointer;
+      margin: 0;
+    }
+
+    .logo-sub-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     [data-theme="monochrome"] .logo {
@@ -1775,6 +1815,51 @@
     .nav-btn-sub { font-size: 0.78rem; color: var(--sub-text); }
     .nav-btn-icon { font-size: 1.45rem; color: var(--primary); font-weight: 800; flex-shrink: 0; }
 
+    /* --- SEO向けアプリ概要・機能紹介セクション（デザイン調和型） --- */
+    .seo-about-section {
+      margin-top: 18px;
+      padding: 18px 22px;
+      background-color: var(--card-bg);
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
+      border: var(--card-border-width) solid var(--card-border);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow);
+    }
+
+    .seo-about-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .seo-about-text {
+      font-size: 0.8rem;
+      color: var(--sub-text);
+      line-height: 1.65;
+    }
+
+    .seo-keyword-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .seo-keyword-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--sub-text);
+    }
+
     /* --- 進捗バー・記録画面 --- */
     .goal-progress-card {
       background-color: var(--input-bg);
@@ -2275,7 +2360,9 @@
     <header>
       <div class="brand-group">
         <button type="button" class="icon-btn header-back-btn" id="headerBackBtn" data-action="navigate" data-target="page-timer">← タイマーに戻る</button>
-        <div class="logo" data-action="navigate" data-target="page-timer" title="タイマー画面へ">⏱ FOCUS TIMER</div>
+        <h1 class="logo" data-action="navigate" data-target="page-timer" title="タイマー画面へ">
+          ⏱ FOCUS TIMER<span class="logo-sub-sr">｜無料・登録不要のシンプル勉強タイマー＆集中タイマー・学習記録アプリ</span>
+        </h1>
         <button type="button" class="header-live-timer-pill" id="headerLiveTimerPill" data-action="navigate" data-target="page-timer" title="タイマー画面へ移動">
           ⏱ 計測中 25:00
         </button>
@@ -2406,6 +2493,24 @@
           <span class="nav-btn-icon">➔</span>
         </button>
       </nav>
+
+      <!-- SEO向けシンプル解説セクション（既存カードデザインに完全調和） -->
+      <footer class="seo-about-section" aria-label="FOCUS TIMER（無料勉強タイマー）の概要">
+        <h2 class="seo-about-title">📖 FOCUS TIMER｜無料・登録不要のシンプル勉強タイマー＆学習記録Webアプリ</h2>
+        <p class="seo-about-text">
+          FOCUS TIMERは、アプリのインストールや会員登録なしですぐに使える<strong>無料のシンプル勉強タイマー（集中タイマー）</strong>です。
+          ポモドーロテクニック対応のカウントダウンタイマーやストップウォッチで、国語・数学・英語・理科・社会などの教科別・課題別に勉強時間を自動記録。
+          テスト日までの1日目標ペース計算や週間グラフ分析に加え、忘却曲線アルゴリズム搭載の暗記カード・4択ミニテスト・集中用環境音BGM（雨音・カフェ和音・オルゴール）もすべて無料で利用できます。
+        </p>
+        <div class="seo-keyword-tags">
+          <span class="seo-keyword-tag">#勉強タイマー無料</span>
+          <span class="seo-keyword-tag">#シンプル集中タイマー</span>
+          <span class="seo-keyword-tag">#ポモドーロタイマー</span>
+          <span class="seo-keyword-tag">#教科別勉強時間記録</span>
+          <span class="seo-keyword-tag">#受験勉強・定期テスト対策</span>
+          <span class="seo-keyword-tag">#暗記カード・4択テスト</span>
+        </div>
+      </footer>
     </main>
 
     <!-- ページ 2: 勉強時間のきろく画面 -->
@@ -3544,7 +3649,6 @@
             isWeak: typeof c.isWeak === 'boolean' ? c.isWeak : (c.weight >= 5)
           }));
 
-          // 旧バージョンの未克服弱点ノートがあれば自動で弱点カードへ統合移行
           if (legacyWeaknesses && Array.isArray(legacyWeaknesses[sub])) {
             legacyWeaknesses[sub].forEach(w => {
               if (!w.resolved && !w.convertedToCard && w.unit) {
