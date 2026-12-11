@@ -7,31 +7,44 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="FOCUS TIMER">
 
-  <!-- SEO・検索対策メタタグ -->
-  <title>FOCUS TIMER｜無料・登録不要のシンプル勉強タイマー＆教科別記録・暗記アプリ</title>
-  <meta name="description" content="インストール・会員登録不要ですぐ使える無料のシンプル勉強タイマー（集中タイマー）。ポモドーロ計測・ストップウォッチ・教科別Todoリスト・学習時間グラフ分析・忘却曲線暗記カード・環境音BGMまでブラウザ1つで完結します。">
-  <meta name="keywords" content="勉強タイマー,集中タイマー,無料,シンプル,ポモドーロタイマー,勉強時間記録,受験勉強,Todoリスト,暗記カード,Webアプリ">
-  <meta property="og:title" content="FOCUS TIMER｜無料・登録不要のシンプル勉強タイマー＆学習記録アプリ">
-  <meta property="og:description" content="ブラウザですぐ使える完全無料の集中タイマー・勉強記録・暗記カードアプリ。教科別の時間計測とグラフ分析で毎日の学習を効率化。">
+  <!-- SEO・検索結果サイト名＆スニペット最適化メタタグ -->
+  <title>FOCUS TIMER｜無料・登録不要の勉強タイマー＆受験生向け学習記録・暗記カードアプリ</title>
+  <meta name="description" content="【完全無料・登録不要】受験生や中高生に最適なシンプル勉強タイマー（集中タイマー）。ポモドーロ計測・教科別勉強時間グラフ・Todoリスト・忘却曲線暗記カード・4択ミニテスト・集中環境音BGMまでブラウザ1つですぐ使えます。">
+  <meta name="keywords" content="勉強タイマー,集中タイマー,無料,受験生,暗記カード,シンプル,ポモドーロタイマー,勉強時間記録,テスト勉強,Todoリスト,Webアプリ">
+  <link rel="canonical" href="https://chrono-creator.github.io/focus-timer/">
+  <meta property="og:site_name" content="FOCUS TIMER">
+  <meta property="og:title" content="FOCUS TIMER｜無料・登録不要の勉強タイマー＆受験生向け学習記録・暗記カードアプリ">
+  <meta property="og:description" content="ブラウザですぐ使える完全無料の勉強タイマー・受験生向け学習記録・暗記カードアプリ。教科別の時間計測とグラフ分析、4択クイズで毎日の勉強を効率化。">
+  <meta property="og:url" content="https://chrono-creator.github.io/focus-timer/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary">
 
-  <!-- Google向け構造化データ（無料Webアプリとして認識させる） -->
+  <!-- Google検索結果のサイト名を「FOCUS TIMER」として認識させる構造化データ（WebSite + WebApplication） -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "FOCUS TIMER（シンプル勉強タイマー＆学習記録）",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "JPY"
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "FOCUS TIMER",
+      "alternateName": ["フォーカスタイマー", "FOCUS TIMER 勉強タイマー"],
+      "url": "https://chrono-creator.github.io/focus-timer/"
     },
-    "description": "インストール・登録不要で使える無料の勉強タイマー・集中タイマー。ポモドーロ計測、教科別Todo、学習時間グラフ、忘却曲線暗記カード、4択ミニテストを搭載。"
-  }
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "FOCUS TIMER",
+      "url": "https://chrono-creator.github.io/focus-timer/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
+      "description": "インストール・登録不要で使える完全無料の勉強タイマー・集中タイマー。受験生向けの教科別時間記録、ポモドーロ計測、学習グラフ、忘却曲線暗記カード、4択ミニテストを搭載。"
+    }
+  ]
   </script>
 
   <link id="faviconLink" rel="icon" type="image/png">
@@ -280,7 +293,6 @@
       transform: translateY(-2px);
     }
 
-    /* ヘッダー常駐：メインタイマー計測中ピル */
     .header-live-timer-pill {
       display: none;
       align-items: center;
@@ -565,7 +577,7 @@
     }
 
     /* =========================================================================
-       「暗記・弱点ラボ」統合2タブ（忘却曲線＆弱点カード ／ ミニテスト）
+       「暗記・弱点ラボ」統合2タブ + 2連進捗メーター + 神ギミック群
        ========================================================================= */
     .lab-shell {
       background-color: var(--card-bg);
@@ -617,6 +629,71 @@
     .lab-stat-pill.weak {
       border-color: rgba(239, 68, 68, 0.45);
       color: var(--danger);
+    }
+
+    /* 📊 習得率＆正答率の2連ドーナツ進捗メーター */
+    .lab-dual-meters {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .lab-dual-meters { grid-template-columns: 1fr; }
+    }
+
+    .lab-meter-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--card-border);
+    }
+
+    .lab-meter-ring-wrap {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lab-meter-pct {
+      position: absolute;
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+    }
+
+    .lab-meter-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .lab-meter-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--sub-text);
+    }
+
+    .lab-meter-main {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .lab-meter-sub {
+      font-size: 0.72rem;
+      color: var(--sub-text);
     }
 
     .lab-subject-tabs {
@@ -800,6 +877,28 @@
       min-width: 0;
     }
 
+    /* 🔊 音声読み上げスピーカーボタン */
+    .tts-speak-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--primary);
+      background: var(--card-bg);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .tts-speak-btn:hover {
+      background: var(--primary-light);
+      transform: scale(1.08);
+    }
+
     /* --- 🎮 ミニテストモード --- */
     .quiz-setup-box {
       background: var(--input-bg);
@@ -814,11 +913,11 @@
 
     .quiz-mode-cards {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
     }
 
-    @media (max-width: 580px) {
+    @media (max-width: 720px) {
       .quiz-mode-cards { grid-template-columns: 1fr; }
     }
 
@@ -826,15 +925,16 @@
       background: var(--card-bg);
       border: 2px solid var(--card-border);
       border-radius: 16px;
-      padding: 16px 14px;
+      padding: 15px 12px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      justify-content: space-between;
+      gap: 6px;
       font-family: inherit;
       color: var(--text);
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.15s ease;
     }
 
     .quiz-mode-card:hover {
@@ -842,28 +942,58 @@
       border-color: var(--primary);
     }
 
+    .quiz-mode-card.weak-priority {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.06), var(--card-bg));
+    }
+
+    .quiz-mode-card.weak-priority:hover {
+      border-color: var(--danger);
+    }
+
     .quiz-hud-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       padding: 10px 14px;
       border-radius: 14px;
       background: var(--input-bg);
       border: 1.5px solid var(--primary);
       margin-bottom: 12px;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+    }
+
+    .quiz-q-elapsed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-family: 'Outfit', sans-serif;
+      color: var(--sub-text);
     }
 
     .quiz-question-card {
+      position: relative;
       background: var(--input-bg);
       border: 2px solid var(--card-border);
       border-radius: 18px;
-      padding: 18px 16px;
+      padding: 20px 44px 18px 18px;
       text-align: center;
       margin-bottom: 12px;
+    }
+
+    .quiz-question-speaker {
+      position: absolute;
+      top: 10px;
+      right: 10px;
     }
 
     .quiz-question-text {
@@ -898,12 +1028,19 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, opacity 0.2s ease;
     }
 
     .quiz-choice-btn:hover:not(:disabled) {
       transform: translateY(-2px);
       border-color: var(--primary);
+    }
+
+    .quiz-choice-btn.eliminated {
+      opacity: 0.28;
+      text-decoration: line-through;
+      pointer-events: none;
+      background: var(--input-bg);
     }
 
     .quiz-choice-btn.correct {
@@ -929,6 +1066,25 @@
       justify-content: center;
       font-size: 0.76rem;
       flex-shrink: 0;
+    }
+
+    .btn-fifty {
+      background-color: #facc15;
+      color: #422006;
+      border: 2px solid #eab308;
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.28);
+    }
+
+    .btn-fifty:hover:not(:disabled) {
+      background-color: #fde047;
+      transform: translateY(-2px);
+    }
+
+    .btn-fifty:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
     }
 
     .quiz-result-card {
@@ -1037,7 +1193,7 @@
       line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
-      margin-top: 16px;
+      margin-top: 18px;
     }
 
     .flashcard-hint {
@@ -1312,11 +1468,51 @@
       color: var(--primary-text);
     }
 
+    .time-settings-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
     .time-settings {
       display: flex;
       gap: 16px;
-      margin-bottom: 10px;
       justify-content: center;
+    }
+
+    .study-preset-chips {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-min-chip {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background-color: var(--input-bg);
+      color: var(--sub-text);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .preset-min-chip:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .preset-min-chip.active {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      color: var(--primary);
     }
 
     .setting-item {
@@ -1815,7 +2011,7 @@
     .nav-btn-sub { font-size: 0.78rem; color: var(--sub-text); }
     .nav-btn-icon { font-size: 1.45rem; color: var(--primary); font-weight: 800; flex-shrink: 0; }
 
-    /* --- SEO向けアプリ概要・機能紹介セクション（デザイン調和型） --- */
+    /* --- SEO向けアプリ概要・機能紹介セクション --- */
     .seo-about-section {
       margin-top: 18px;
       padding: 18px 22px;
@@ -2216,7 +2412,7 @@
     }
 
     /* =========================================================================
-       軽量版「ヘルプ・保存」タブUI（SVG全廃・絵文字＆テキストカード）
+       軽量版「ヘルプ・保存」タブUI
        ========================================================================= */
     .help-tab-bar {
       display: grid;
@@ -2361,7 +2557,7 @@
       <div class="brand-group">
         <button type="button" class="icon-btn header-back-btn" id="headerBackBtn" data-action="navigate" data-target="page-timer">← タイマーに戻る</button>
         <h1 class="logo" data-action="navigate" data-target="page-timer" title="タイマー画面へ">
-          ⏱ FOCUS TIMER<span class="logo-sub-sr">｜無料・登録不要のシンプル勉強タイマー＆集中タイマー・学習記録アプリ</span>
+          ⏱ FOCUS TIMER<span class="logo-sub-sr">｜無料・登録不要の勉強タイマー＆受験生向け学習記録・暗記カードアプリ</span>
         </h1>
         <button type="button" class="header-live-timer-pill" id="headerLiveTimerPill" data-action="navigate" data-target="page-timer" title="タイマー画面へ移動">
           ⏱ 計測中 25:00
@@ -2377,7 +2573,7 @@
 
     <!-- ページ 1: タイマー & Todo 画面 -->
     <main class="page active" id="page-timer">
-      <div id="firstVisitWelcome" style="display: none; margin-bottom: 12px; padding: 11px 16px; border-radius: 16px; background: var(--primary-light); border: 1.5px solid var(--primary); justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <div id="firstVisitWelcome" data-nosnippet style="display: none; margin-bottom: 12px; padding: 11px 16px; border-radius: 16px; background: var(--primary-light); border: 1.5px solid var(--primary); justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
         <span style="font-size: 0.83rem; font-weight: 700;">👋 はじめての方へ：まずは<strong>「教科を選んでスタート」</strong>だけで記録できます！慣れてきたら下のラボやAI計画も試してみてね。</span>
         <button type="button" class="stat-edit-btn" style="margin-top: 0;" data-action="dismiss-welcome">OK・閉じる</button>
       </div>
@@ -2394,14 +2590,22 @@
             <button type="button" class="mode-tab-btn" id="tabStopwatch" data-action="set-timer-mode" data-mode="stopwatch">⏱️ ストップウォッチ</button>
           </div>
 
-          <div class="time-settings" id="timeSettingsGroup">
-            <div class="setting-item">
-              <label for="studyMinInput">勉強 (分)</label>
-              <input type="number" id="studyMinInput" value="25" min="1" max="180">
+          <div class="time-settings-wrap" id="timeSettingsGroup">
+            <div class="time-settings">
+              <div class="setting-item">
+                <label for="studyMinInput">勉強 (分)</label>
+                <input type="number" id="studyMinInput" value="25" min="1" max="180">
+              </div>
+              <div class="setting-item">
+                <label for="breakMinInput">休憩 (分)</label>
+                <input type="number" id="breakMinInput" value="5" min="1" max="60">
+              </div>
             </div>
-            <div class="setting-item">
-              <label for="breakMinInput">休憩 (分)</label>
-              <input type="number" id="breakMinInput" value="5" min="1" max="60">
+            <div class="study-preset-chips" id="studyPresetChips">
+              <button type="button" class="preset-min-chip" data-action="set-study-preset" data-mins="15">15分</button>
+              <button type="button" class="preset-min-chip active" data-action="set-study-preset" data-mins="25">25分</button>
+              <button type="button" class="preset-min-chip" data-action="set-study-preset" data-mins="45">45分</button>
+              <button type="button" class="preset-min-chip" data-action="set-study-preset" data-mins="60">60分</button>
             </div>
           </div>
 
@@ -2494,21 +2698,21 @@
         </button>
       </nav>
 
-      <!-- SEO向けシンプル解説セクション（既存カードデザインに完全調和） -->
+      <!-- SEO向けシンプル解説セクション -->
       <footer class="seo-about-section" aria-label="FOCUS TIMER（無料勉強タイマー）の概要">
-        <h2 class="seo-about-title">📖 FOCUS TIMER｜無料・登録不要のシンプル勉強タイマー＆学習記録Webアプリ</h2>
+        <h2 class="seo-about-title">📖 FOCUS TIMER｜無料・登録不要の勉強タイマー＆受験生向け学習記録・暗記カードアプリ</h2>
         <p class="seo-about-text">
-          FOCUS TIMERは、アプリのインストールや会員登録なしですぐに使える<strong>無料のシンプル勉強タイマー（集中タイマー）</strong>です。
-          ポモドーロテクニック対応のカウントダウンタイマーやストップウォッチで、国語・数学・英語・理科・社会などの教科別・課題別に勉強時間を自動記録。
-          テスト日までの1日目標ペース計算や週間グラフ分析に加え、忘却曲線アルゴリズム搭載の暗記カード・4択ミニテスト・集中用環境音BGM（雨音・カフェ和音・オルゴール）もすべて無料で利用できます。
+          FOCUS TIMERは、アプリのインストールや会員登録なしですぐに使える<strong>完全無料の勉強タイマー（集中タイマー）</strong>です。
+          受験生や中高生の定期テスト・入試対策に役立つポモドーロタイマーやストップウォッチで、国語・数学・英語・理科・社会などの教科別・課題別に勉強時間を自動記録。
+          志望校合格やテスト日までの1日目標ペース計算・週間グラフ分析に加え、忘却曲線アルゴリズム搭載の<strong>暗記カード・4択ミニテスト・音声読み上げ・集中用環境音BGM</strong>もすべて無料で利用できます。
         </p>
         <div class="seo-keyword-tags">
           <span class="seo-keyword-tag">#勉強タイマー無料</span>
-          <span class="seo-keyword-tag">#シンプル集中タイマー</span>
+          <span class="seo-keyword-tag">#受験生勉強アプリ</span>
+          <span class="seo-keyword-tag">#暗記カードWebアプリ</span>
           <span class="seo-keyword-tag">#ポモドーロタイマー</span>
           <span class="seo-keyword-tag">#教科別勉強時間記録</span>
-          <span class="seo-keyword-tag">#受験勉強・定期テスト対策</span>
-          <span class="seo-keyword-tag">#暗記カード・4択テスト</span>
+          <span class="seo-keyword-tag">#4択ミニテスト</span>
         </div>
       </footer>
     </main>
@@ -2625,7 +2829,7 @@
       </div>
     </section>
 
-    <!-- ページ 4: 第3のメイン機能「🧠 暗記・弱点ラボ」（弱点フラグ統合版・2タブ構成） -->
+    <!-- ページ 4: 第3のメイン機能「🧠 暗記・弱点ラボ」 -->
     <section class="page" id="page-lab" aria-label="暗記・弱点ラボ">
       <div class="lab-shell">
         <div class="lab-top-header">
@@ -2639,6 +2843,33 @@
           </div>
         </div>
 
+        <!-- 📊 習得率＆平均正答率の2連ドーナツ進捗メーター -->
+        <div class="lab-dual-meters">
+          <div class="lab-meter-card">
+            <div class="lab-meter-ring-wrap">
+              <canvas id="labMasteryRingCanvas" width="58" height="58"></canvas>
+              <span class="lab-meter-pct" id="labMasteryPctText">0%</span>
+            </div>
+            <div class="lab-meter-info">
+              <span class="lab-meter-title">🃏 カード習得率（表示中スコープ）</span>
+              <span class="lab-meter-main" id="labMasteryMainText">習得済 0枚 / 全 0枚</span>
+              <span class="lab-meter-sub" id="labMasterySubText">未習得 0枚 ・ 弱点マーク 0枚</span>
+            </div>
+          </div>
+
+          <div class="lab-meter-card">
+            <div class="lab-meter-ring-wrap">
+              <canvas id="labAccuracyRingCanvas" width="58" height="58"></canvas>
+              <span class="lab-meter-pct" id="labAccuracyPctText">0%</span>
+            </div>
+            <div class="lab-meter-info">
+              <span class="lab-meter-title">🎯 ミニテスト累積正答率</span>
+              <span class="lab-meter-main" id="labAccuracyMainText">正解 0問 / 全 0問</span>
+              <span class="lab-meter-sub" id="labAccuracySubText">4択＆タイムアタックの通算成績</span>
+            </div>
+          </div>
+        </div>
+
         <div class="lab-subject-tabs" id="labSubjectTabsContainer"></div>
         <div class="lab-topic-bar" id="labTopicBar"></div>
 
@@ -2647,7 +2878,7 @@
           <button type="button" class="lab-subtab-btn" id="subtabQuiz" data-action="set-lab-tab" data-tab="quiz">🎮 ミニテスト（4択・TA）</button>
         </div>
 
-        <!-- パネルA: 忘却曲線フラッシュカード（弱点フラグ統合） -->
+        <!-- パネルA: 忘却曲線フラッシュカード -->
         <div id="labPanelCards">
           <div class="lab-two-col">
             <div class="lab-col-left">
@@ -2658,6 +2889,7 @@
                     <span class="flashcard-topic-pill" id="flashcardTopicPill" style="display: none;"></span>
                   </div>
                   <div class="flashcard-top-right">
+                    <button type="button" class="tts-speak-btn" id="speakFlashcardBtn" data-action="speak-flashcard" title="音声で読み上げ（英語・日本語自動判定）" style="display: none;">🔊</button>
                     <button type="button" class="card-weak-star-btn" id="toggleCardWeakFlagBtn" data-action="toggle-card-weak-flag" style="display: none;">🔥 弱点登録</button>
                     <span class="flashcard-level-pill" id="flashcardLevelPill"></span>
                   </div>
@@ -2712,21 +2944,30 @@
             <div>
               <h3 style="font-weight: 800; font-size: 1.08rem;">🎮 暗記カード・ミニテスト（<span id="quizScopeLabel">国語</span>）</h3>
               <p style="font-size: 0.82rem; color: var(--sub-text); margin-top: 3px;" id="quizCardCountHint">
-                登録中のカードから自動で4択問題を生成します。間違えた問題は自動で「🔥 要復習（弱点）」になります！
+                項目別の4択テスト、またはチェックした「要復習（弱点）カード」だけの集中テストを選べます。
               </p>
             </div>
 
             <div class="quiz-mode-cards">
               <button type="button" class="quiz-mode-card" data-action="start-quiz" data-quiz-mode="standard">
                 <span style="font-size: 1.65rem;">📝</span>
-                <strong style="font-size: 0.94rem;">じっくり4択クイズ（最大10問）</strong>
-                <span style="font-size: 0.76rem; color: var(--sub-text);">要復習（弱点）カードを優先出題！解説を確認しながら確実に定着</span>
+                <strong style="font-size: 0.92rem;">項目別・通常4択（最大10問）</strong>
+                <span style="font-size: 0.74rem; color: var(--sub-text);">選択中の教科・フォルダからランダム出題</span>
+                <span style="font-size: 0.72rem; font-weight: 800; color: var(--primary);" id="quizStandardCountBadge">対象: 0枚</span>
+              </button>
+
+              <button type="button" class="quiz-mode-card weak-priority" data-action="start-quiz" data-quiz-mode="weak">
+                <span style="font-size: 1.65rem;">🔥</span>
+                <strong style="font-size: 0.92rem; color: var(--danger);">要復習カードだけ集中テスト</strong>
+                <span style="font-size: 0.74rem; color: var(--sub-text);">🔥弱点マークが付いた苦手問題だけを集中攻略</span>
+                <span style="font-size: 0.72rem; font-weight: 800; color: var(--danger);" id="quizWeakCountBadge">要復習: 0枚</span>
               </button>
 
               <button type="button" class="quiz-mode-card" data-action="start-quiz" data-quiz-mode="timeattack">
                 <span style="font-size: 1.65rem;">⚡</span>
-                <strong style="font-size: 0.94rem;">60秒タイムアタック</strong>
-                <span style="font-size: 0.76rem; color: var(--sub-text);">制限時間60秒で何問連続正解できるか挑戦！<br><b style="color: var(--primary);" id="quizHighScoreBadge">ハイスコア: 0問</b></span>
+                <strong style="font-size: 0.92rem;">60秒タイムアタック</strong>
+                <span style="font-size: 0.74rem; color: var(--sub-text);">制限時間60秒で何問連続正解できるか挑戦！</span>
+                <span style="font-size: 0.72rem; font-weight: 800; color: var(--primary);" id="quizHighScoreBadge">ハイスコア: 0問</span>
               </button>
             </div>
           </div>
@@ -2735,19 +2976,22 @@
             <div class="quiz-hud-bar">
               <span id="quizProgressHud">第 1 / 10 問</span>
               <span id="quizTimerHud" style="color: var(--primary);">📝 じっくり4択</span>
-              <span id="quizScoreHud" style="color: var(--break-color);">正解: 0 ｜ コンボ: 0</span>
+              <span class="quiz-q-elapsed-pill" id="quizQuestionElapsedHud" title="この問題の経過時間">⏱ 00:00</span>
+              <span id="quizScoreHud" style="color: var(--break-color);">正解: 0 ｜ 0連続</span>
             </div>
 
             <div class="quiz-question-card">
+              <button type="button" class="tts-speak-btn quiz-question-speaker" data-action="speak-quiz-question" title="問題文を音声で読み上げ">🔊</button>
               <div style="font-size: 0.72rem; font-weight: 800; color: var(--sub-text); margin-bottom: 4px;" id="quizDirectionHint">次の意味・答えとして正しいものを選択</div>
               <div class="quiz-question-text" id="quizQuestionText">問題文</div>
             </div>
 
             <div class="quiz-choices-grid" id="quizChoicesGrid"></div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-              <button type="button" class="btn btn-secondary" style="flex: 0 0 auto; padding: 9px 14px; font-size: 0.82rem;" data-action="abort-quiz">✕ 中断する</button>
-              <button type="button" class="btn btn-primary" id="quizNextBtn" style="flex: 1; display: none;" data-action="next-quiz-question">次の問題へ ➔</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary" style="flex: 0 0 auto; padding: 9px 14px; font-size: 0.82rem;" data-action="abort-quiz">✕ 中断</button>
+              <button type="button" class="btn btn-fifty" id="quizFiftyBtn" style="flex: 0 0 auto; padding: 9px 16px; font-size: 0.84rem;" data-action="use-quiz-fifty">⚡ 50/50（2択に絞る）</button>
+              <button type="button" class="btn btn-primary" id="quizNextBtn" style="flex: 1; min-width: 140px; display: none;" data-action="next-quiz-question">次の問題へ ➔</button>
             </div>
           </div>
 
@@ -2805,7 +3049,7 @@
               <span class="help-clean-badge">STEP 3</span>
               <div class="help-clean-icon">🧠</div>
               <h4>分析・4択テスト & 弱点特訓</h4>
-              <p>「きろく」で目標ラインと比較し、「暗記・弱点ラボ」の4択クイズや「🔥 要復習（弱点）」フィルタで苦手を克服します。</p>
+              <p>「きろく」で目標ラインと比較し、「暗記・弱点ラボ」の4択クイズや「🔥 要復習（弱点）」集中テストで苦手を克服します。</p>
             </div>
           </div>
         </div>
@@ -2835,19 +3079,19 @@
         <div class="help-tab-panel" id="help-panel-lab">
           <div class="help-cards-grid">
             <div class="help-clean-card">
+              <div class="help-clean-icon">⚡</div>
+              <h4>「50/50（2択に絞る）」＆ 思考タイマー</h4>
+              <p>4択ミニテストで迷ったらイエローの「⚡ 50/50」ボタンでハズレを2つ消去！右上の ⏱ 00:00 バッジで1問ごとの解答スピードも意識できます。</p>
+            </div>
+            <div class="help-clean-card">
+              <div class="help-clean-icon">🔊</div>
+              <h4>ネイティブ音声読み上げ（スピーカー）</h4>
+              <p>カードと4択問題の右上にある「🔊」ボタンを押すと、英語の単語・英文をネイティブ発音で自動読み上げ！リスニング・発音確認に最適です。</p>
+            </div>
+            <div class="help-clean-card">
               <div class="help-clean-icon">🔥</div>
-              <h4>忘却曲線カード＆弱点マーク一本化</h4>
-              <p>カード右上の「🔥 弱点」ボタンや、「😫 もう一回」・4択ミスで自動的に弱点マークが付与されます。上部バーの「🔥 要復習（弱点）のみ」で苦手だけを一気に復習できます。</p>
-            </div>
-            <div class="help-clean-card">
-              <div class="help-clean-icon">⇄</div>
-              <h4>出題方向ワンタップ反転</h4>
-              <p>「⇄ 出題：表面→裏面 / 裏面→表面」を切り替えると、カードめくりと4択クイズの両方が逆方向出題になります。</p>
-            </div>
-            <div class="help-clean-card">
-              <div class="help-clean-icon">🎮</div>
-              <h4>じっくり4択クイズ & 60秒タイムアタック</h4>
-              <p>登録カードからひっかけ4択問題を自動生成！テスト終了後、間違えた弱点カードだけをワンタップで再復習できます。</p>
+              <h4>2連リング進捗メーター & 弱点集中テスト</h4>
+              <p>ラボ上部の2つのドーナツグラフで「カード習得率」と「累積正答率」を一目で確認。「🔥 要復習カードだけ集中テスト」で苦手だけを徹底反復できます。</p>
             </div>
           </div>
         </div>
@@ -2858,7 +3102,7 @@
             <div class="help-clean-card">
               <div class="help-clean-icon">🚀</div>
               <h4>AI自動計画の「全セット一括キュー実行」</h4>
-              <p>ヘッダーの「✨ AI自動計画」から空き時間を選ぶと、遅れている教科と未完了タスクから最適ルートを作成。「🚀 このメニューを順番にスタート」でSTEP1〜3を順番に自動進行します。</p>
+              <p>ヘッダーの「✨ AI自動計画」から空き時間を選ぶと、遅れている教科と未完了タスクから最適ルートを作成。「🚀 このメニューを順番にスタート」でSTEP1〜3を自動休憩付きで順番に進行します。</p>
             </div>
             <div class="help-clean-card">
               <div class="help-clean-icon">🎯</div>
@@ -2916,7 +3160,7 @@
         <div>
           <h2 style="font-weight: 800;">📥 やるべきこと一括追加</h2>
           <p style="font-size: 0.82rem; color: var(--sub-text); margin-top: 3px;">
-            複数行のタスクをまとめて登録！先頭に教科名や分類名、末尾に「〇〇分」を書くと自動で振り分けます。
+            複数行のタスクをまとめて登録！「教科｜分類｜タスク内容」の形式で自動振り分けします。
           </p>
         </div>
         <button type="button" class="modal-close-pill" data-action="close-modal" data-modal-id="bulkTodoModal">✕ 閉じる</button>
@@ -2934,12 +3178,12 @@
 
       <div class="ai-summary-banner" style="margin-bottom: 10px; font-size: 0.78rem;">
         <strong>💡 書式例（どのパターンでもOK・1行1タスク）</strong><br>
-        ・<code>数学｜学校｜ワークp.24〜30｜30分</code>（教科・分類・目安時間を自動判定）<br>
-        ・<code>塾｜英単語100個暗記｜15分</code>（現在選択中の教科に追加）<br>
+        ・<code>数学｜学校｜ワークp.24〜30</code>（教科・分類・タスクを自動判定）<br>
+        ・<code>塾｜英単語100個暗記</code>（現在選択中の教科に追加）<br>
         ・<code>漢字プリント直し</code>（現在の教科・選択中分類に追加）
       </div>
 
-      <textarea class="lab-textarea" id="bulkTodoTextarea" placeholder="例：&#10;数学｜学校｜二次関数のワーク p.40〜45｜45分&#10;英語｜塾｜長文読解プリント 1枚｜30分&#10;理科｜化学変化のまとめノート作成｜20分"></textarea>
+      <textarea class="lab-textarea" id="bulkTodoTextarea" placeholder="例：&#10;数学｜学校｜二次関数のワーク p.40〜45&#10;英語｜塾｜長文読解プリント 1枚&#10;理科｜化学変化のまとめノート作成"></textarea>
 
       <div style="display: flex; gap: 10px; margin-top: 14px;">
         <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal-id="bulkTodoModal">キャンセル</button>
@@ -3287,15 +3531,14 @@
 
 【出力ルール】
 ・1行につき1タスクのみ出力（箇条書き記号や番号、余計な挨拶文は一切書かない）
-・書式：教科名｜分類｜タスク内容｜目安分数分
+・書式：教科名｜分類｜タスク内容
 ・教科名は必ず「国語」「数学」「英語」「理科」「社会」「その他」のいずれかにする
 ・分類は「学校」「塾」「テスト対策」など適切なものを入れる
-・目安分数は15分〜60分程度で適切に見積もる
 
 【出力例】
-数学｜学校｜二次関数のワーク p.40〜45｜45分
-英語｜塾｜英単語ターゲット 1〜100｜20分
-理科｜テスト対策｜化学反応式のまとめプリント｜30分
+数学｜学校｜二次関数のワーク p.40〜45
+英語｜塾｜英単語ターゲット 1〜100
+理科｜テスト対策｜化学反応式のまとめプリント
 
 【整理してほしい内容】
 （ここにテスト範囲表や宿題のメモを貼り付けてください）`;
@@ -3333,6 +3576,7 @@
 
         // 🎮 ミニテストモード状態
         quizHighScore: 0,
+        quizStats: { totalAnswered: 0, totalCorrect: 0 },
         quizState: {
           active: false,
           mode: 'standard',
@@ -3341,6 +3585,9 @@
           score: 0,
           combo: 0,
           answered: false,
+          fiftyUsed: false,
+          qElapsedSeconds: 0,
+          qElapsedTimerId: null,
           timeLeft: 60,
           timerId: null,
           wrongCards: []
@@ -3375,6 +3622,8 @@
 
         doughnutChart: null,
         weeklyChart: null,
+        labMasteryRingChart: null,
+        labAccuracyRingChart: null,
         toastTimer: null
       };
 
@@ -3402,6 +3651,24 @@
         toast: document.getElementById('toast')
       };
 
+      // --- 🔊 Web Speech API（ネイティブ音声読み上げ） ---
+      function speakText(text) {
+        if (!text) return;
+        if (!('speechSynthesis' in window)) {
+          showToast('⚠️ このブラウザは音声読み上げに対応していません');
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const cleaned = String(text).replace(/[（(].*?[）)]/g, '').trim() || String(text);
+          const utterance = new SpeechSynthesisUtterance(cleaned);
+          const hasJapanese = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(cleaned);
+          utterance.lang = hasJapanese ? 'ja-JP' : 'en-US';
+          utterance.rate = hasJapanese ? 1.0 : 0.92;
+          window.speechSynthesis.speak(utterance);
+        } catch (e) {}
+      }
+
       function applyTheme(themeId, silent = false) {
         const validId = THEME_META[themeId] ? themeId : 'standard';
         state.theme = validId;
@@ -3424,6 +3691,9 @@
 
         saveState();
         updateAllCharts();
+        if (document.getElementById('page-lab').classList.contains('active')) {
+          renderLabDualMeters();
+        }
         if (!silent) {
           showToast(`🎨 テーマを「${meta.label}」に変更しました`);
         }
@@ -3591,6 +3861,7 @@
             flashcards: state.flashcards,
             customTopics: state.customTopics,
             quizHighScore: state.quizHighScore,
+            quizStats: state.quizStats,
             pomodoroAutoCycle: state.pomodoroAutoCycle,
             pomodoroSetsByDate: state.pomodoroSetsByDate,
             soundSettings: {
@@ -3632,7 +3903,6 @@
             text: item.text || '',
             completed: Boolean(item.completed),
             seconds: item.seconds || 0,
-            estMinutes: item.estMinutes || 0,
             category: typeof item.category === 'string' ? item.category : ''
           }));
 
@@ -3684,6 +3954,10 @@
           normalizeTodoAndCardData(parsed.weaknesses);
           if (parsed.customTopics) Object.assign(state.customTopics, parsed.customTopics);
           if (typeof parsed.quizHighScore === 'number') state.quizHighScore = parsed.quizHighScore;
+          if (parsed.quizStats) {
+            state.quizStats.totalAnswered = Number(parsed.quizStats.totalAnswered) || 0;
+            state.quizStats.totalCorrect = Number(parsed.quizStats.totalCorrect) || 0;
+          }
           if (typeof parsed.pomodoroAutoCycle === 'boolean') state.pomodoroAutoCycle = parsed.pomodoroAutoCycle;
           if (parsed.pomodoroSetsByDate) state.pomodoroSetsByDate = parsed.pomodoroSetsByDate;
           if (parsed.soundSettings) {
@@ -3716,6 +3990,7 @@
           flashcards: state.flashcards,
           customTopics: state.customTopics,
           quizHighScore: state.quizHighScore,
+          quizStats: state.quizStats,
           pomodoroAutoCycle: state.pomodoroAutoCycle,
           pomodoroSetsByDate: state.pomodoroSetsByDate,
           savedGoal: state.savedGoal,
@@ -3746,6 +4021,10 @@
             normalizeTodoAndCardData(imported.weaknesses);
             if (imported.customTopics) Object.assign(state.customTopics, imported.customTopics);
             if (typeof imported.quizHighScore === 'number') state.quizHighScore = imported.quizHighScore;
+            if (imported.quizStats) {
+              state.quizStats.totalAnswered = Number(imported.quizStats.totalAnswered) || 0;
+              state.quizStats.totalCorrect = Number(imported.quizStats.totalCorrect) || 0;
+            }
             if (typeof imported.pomodoroAutoCycle === 'boolean') state.pomodoroAutoCycle = imported.pomodoroAutoCycle;
             if (imported.pomodoroSetsByDate) state.pomodoroSetsByDate = imported.pomodoroSetsByDate;
             if (imported.theme && THEME_META[imported.theme]) {
@@ -4118,6 +4397,79 @@
         if (syncCheck) syncCheck.checked = state.soundSyncWithTimer;
       }
 
+      // --- 📊 ラボ2連ドーナツ進捗メーター（習得率 & 累積正答率） ---
+      function renderLabDualMeters() {
+        const sub = state.currentSubject;
+        const topicAllCards = getFilteredFlashcards(sub, false);
+        const totalCards = topicAllCards.length;
+        const masteredCount = topicAllCards.filter(c => (c.level || 0) >= 2).length;
+        const unmasteredCount = Math.max(0, totalCards - masteredCount);
+        const weakCount = topicAllCards.filter(c => Boolean(c.isWeak)).length;
+        const masteryPct = totalCards > 0 ? Math.round((masteredCount / totalCards) * 100) : 0;
+
+        document.getElementById('labMasteryPctText').textContent = `${masteryPct}%`;
+        document.getElementById('labMasteryMainText').textContent = `習得済 ${masteredCount}枚 / 全 ${totalCards}枚`;
+        document.getElementById('labMasterySubText').textContent = `未習得 ${unmasteredCount}枚 ・ 弱点マーク ${weakCount}枚`;
+
+        const qAnswered = state.quizStats.totalAnswered || 0;
+        const qCorrect = state.quizStats.totalCorrect || 0;
+        const qWrong = Math.max(0, qAnswered - qCorrect);
+        const accuracyPct = qAnswered > 0 ? Math.round((qCorrect / qAnswered) * 100) : 0;
+
+        document.getElementById('labAccuracyPctText').textContent = `${accuracyPct}%`;
+        document.getElementById('labAccuracyMainText').textContent = `正解 ${qCorrect}問 / 全 ${qAnswered}問`;
+        document.getElementById('labAccuracySubText').textContent = qAnswered > 0
+          ? `不正解 ${qWrong}問 ・ 60秒TA最高 ${state.quizHighScore}問`
+          : '4択テストを解くと正答率が自動記録されます';
+
+        if (typeof Chart === 'undefined') return;
+        const meta = THEME_META[state.theme] || THEME_META.standard;
+        const emptyColor = meta.isDark ? '#334155' : '#cbd5e1';
+        const subColor = (SUBJECT_CONFIG[sub] || SUBJECT_CONFIG['国語']).color;
+
+        const c1 = document.getElementById('labMasteryRingCanvas');
+        if (c1) {
+          if (state.labMasteryRingChart) state.labMasteryRingChart.destroy();
+          state.labMasteryRingChart = new Chart(c1.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+              datasets: [{
+                data: totalCards > 0 ? [masteredCount, unmasteredCount] : [0, 1],
+                backgroundColor: [subColor, emptyColor],
+                borderWidth: 0
+              }]
+            },
+            options: {
+              responsive: false,
+              cutout: '74%',
+              animation: { duration: 250 },
+              plugins: { legend: { display: false }, tooltip: { enabled: false } }
+            }
+          });
+        }
+
+        const c2 = document.getElementById('labAccuracyRingCanvas');
+        if (c2) {
+          if (state.labAccuracyRingChart) state.labAccuracyRingChart.destroy();
+          state.labAccuracyRingChart = new Chart(c2.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+              datasets: [{
+                data: qAnswered > 0 ? [qCorrect, qWrong] : [0, 1],
+                backgroundColor: ['#10b981', emptyColor],
+                borderWidth: 0
+              }]
+            },
+            options: {
+              responsive: false,
+              cutout: '74%',
+              animation: { duration: 250 },
+              plugins: { legend: { display: false }, tooltip: { enabled: false } }
+            }
+          });
+        }
+      }
+
       // --- 🧠 忘却曲線＆弱点カード + 🎮 ミニテスト ロジック ---
       function getFilteredFlashcards(subject, applyWeakFilter = true) {
         const allCards = state.flashcards[subject] || [];
@@ -4227,13 +4579,40 @@
       // --- 🎮 ミニテストモード実装 ---
       function abortQuizSilently() {
         clearInterval(state.quizState.timerId);
+        clearInterval(state.quizState.qElapsedTimerId);
         state.quizState.active = false;
         state.quizState.timerId = null;
+        state.quizState.qElapsedTimerId = null;
+      }
+
+      function startQuestionElapsedTimer() {
+        clearInterval(state.quizState.qElapsedTimerId);
+        state.quizState.qElapsedSeconds = 0;
+        const updateElapsedBadge = () => {
+          const el = document.getElementById('quizQuestionElapsedHud');
+          if (!el) return;
+          const m = Math.floor(state.quizState.qElapsedSeconds / 60).toString().padStart(2, '0');
+          const s = (state.quizState.qElapsedSeconds % 60).toString().padStart(2, '0');
+          el.textContent = `⏱ ${m}:${s}`;
+        };
+        updateElapsedBadge();
+        state.quizState.qElapsedTimerId = setInterval(() => {
+          if (!state.quizState.active || state.quizState.answered) return;
+          state.quizState.qElapsedSeconds++;
+          updateElapsedBadge();
+        }, 1000);
       }
 
       function buildQuizQuestions(subject, mode) {
-        const filtered = getFilteredFlashcards(subject, true);
-        if (filtered.length < 2) return null;
+        const baseTopicCards = getFilteredFlashcards(subject, false);
+        const filtered = mode === 'weak'
+          ? baseTopicCards.filter(c => Boolean(c.isWeak))
+          : getFilteredFlashcards(subject, true);
+
+        if (filtered.length === 0) return { error: 'empty' };
+        if (filtered.length < 2 && baseTopicCards.length < 2 && (state.flashcards[subject] || []).length < 2) {
+          return { error: 'too_few' };
+        }
 
         const isRev = state.labReverseDirection;
         const getPromptText = (c) => isRev ? c.back : c.front;
@@ -4294,7 +4673,6 @@
           return Array.from(variants).sort(() => Math.random() - 0.5);
         };
 
-        const sameTopicCards = getFilteredFlashcards(subject, false);
         const sameSubjectCards = state.flashcards[subject] || [];
         const otherSubjectCards = [];
         SUBJECT_NAMES.forEach(s => {
@@ -4308,9 +4686,9 @@
           .sort((a, b) => a.sortKey - b.sortKey)
           .map(item => item.card);
 
-        const targetCards = mode === 'standard' ? weightedPool.slice(0, 10) : weightedPool;
+        const targetCards = mode === 'timeattack' ? weightedPool : weightedPool.slice(0, 10);
 
-        return targetCards.map(card => {
+        const questions = targetCards.map(card => {
           const promptText = getPromptText(card);
           const cleanCorrect = cleanOptionText(getAnswerText(card));
           const distractors = [];
@@ -4343,7 +4721,7 @@
             }
           };
 
-          collectFromPool(sameTopicCards);
+          collectFromPool(baseTopicCards);
           if (distractors.length < 3) collectFromPool(sameSubjectCards);
           if (distractors.length < 3) collectFromPool(otherSubjectCards);
 
@@ -4359,13 +4737,21 @@
 
           return { card, promptText, options };
         });
+
+        return { questions };
       }
 
       function startMiniQuiz(mode) {
         const sub = state.currentSubject;
-        const questions = buildQuizQuestions(sub, mode);
-        if (!questions) {
-          showToast('⚠️ 4択テストを始めるには対象カードが最低2枚以上必要です');
+        const result = buildQuizQuestions(sub, mode);
+        if (result.error === 'empty') {
+          showToast(mode === 'weak'
+            ? '🔥 要復習（弱点）マークが付いたカードがまだありません！'
+            : '⚠️ 対象カードがありません');
+          return;
+        }
+        if (result.error === 'too_few') {
+          showToast('⚠️ 4択テストを始めるには教科内にカードが最低2枚以上必要です');
           return;
         }
 
@@ -4373,11 +4759,14 @@
         state.quizState = {
           active: true,
           mode,
-          questions,
+          questions: result.questions,
           currentIndex: 0,
           score: 0,
           combo: 0,
           answered: false,
+          fiftyUsed: false,
+          qElapsedSeconds: 0,
+          qElapsedTimerId: null,
           timeLeft: 60,
           timerId: null,
           wrongCards: []
@@ -4406,10 +4795,10 @@
         const timerEl = document.getElementById('quizTimerHud');
         const scoreEl = document.getElementById('quizScoreHud');
 
-        if (qs.mode === 'standard') {
+        if (qs.mode === 'standard' || qs.mode === 'weak') {
           progEl.textContent = `第 ${qs.currentIndex + 1} / ${qs.questions.length} 問`;
-          timerEl.textContent = '📝 じっくり4択';
-          timerEl.style.color = 'var(--primary)';
+          timerEl.textContent = qs.mode === 'weak' ? '🔥 要復習集中' : '📝 項目別4択';
+          timerEl.style.color = qs.mode === 'weak' ? 'var(--danger)' : 'var(--primary)';
         } else {
           progEl.textContent = `第 ${qs.currentIndex + 1} 問目`;
           timerEl.textContent = `⚡ 残り ${qs.timeLeft}秒`;
@@ -4425,8 +4814,8 @@
         if (qs.currentIndex >= qs.questions.length) {
           if (qs.mode === 'timeattack') {
             const more = buildQuizQuestions(state.currentSubject, 'timeattack');
-            if (more) {
-              qs.questions.push(...more);
+            if (more && more.questions) {
+              qs.questions.push(...more.questions);
             } else {
               finishMiniQuiz(false);
               return;
@@ -4438,7 +4827,15 @@
         }
 
         qs.answered = false;
+        qs.fiftyUsed = false;
         updateQuizHud();
+        startQuestionElapsedTimer();
+
+        const fiftyBtn = document.getElementById('quizFiftyBtn');
+        if (fiftyBtn) {
+          fiftyBtn.disabled = false;
+          fiftyBtn.textContent = '⚡ 50/50（2択に絞る）';
+        }
 
         const currentQ = qs.questions[qs.currentIndex];
         const dirHint = document.getElementById('quizDirectionHint');
@@ -4459,15 +4856,47 @@
 
         const nextBtn = document.getElementById('quizNextBtn');
         nextBtn.style.display = 'none';
-        nextBtn.textContent = (qs.mode === 'standard' && qs.currentIndex === qs.questions.length - 1)
+        nextBtn.textContent = ((qs.mode === 'standard' || qs.mode === 'weak') && qs.currentIndex === qs.questions.length - 1)
           ? '結果を見る 🏆'
           : '次の問題へ ➔';
+      }
+
+      function useQuizFiftyFifty() {
+        const qs = state.quizState;
+        if (!qs.active || qs.answered || qs.fiftyUsed) return;
+        const currentQ = qs.questions[qs.currentIndex];
+        if (!currentQ) return;
+
+        const wrongIndices = currentQ.options
+          .map((opt, idx) => (!opt.isCorrect ? idx : -1))
+          .filter(idx => idx !== -1)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 2);
+
+        const buttons = document.querySelectorAll('#quizChoicesGrid .quiz-choice-btn');
+        wrongIndices.forEach(idx => {
+          if (buttons[idx]) {
+            buttons[idx].classList.add('eliminated');
+            buttons[idx].disabled = true;
+          }
+        });
+
+        qs.fiftyUsed = true;
+        const fiftyBtn = document.getElementById('quizFiftyBtn');
+        if (fiftyBtn) {
+          fiftyBtn.disabled = true;
+          fiftyBtn.textContent = '⚡ 50/50 使用済み';
+        }
       }
 
       function handleQuizAnswer(choiceIdx) {
         const qs = state.quizState;
         if (!qs.active || qs.answered) return;
         qs.answered = true;
+        clearInterval(qs.qElapsedTimerId);
+
+        const fiftyBtn = document.getElementById('quizFiftyBtn');
+        if (fiftyBtn) fiftyBtn.disabled = true;
 
         const currentQ = qs.questions[qs.currentIndex];
         const chosen = currentQ.options[choiceIdx];
@@ -4482,9 +4911,12 @@
           }
         });
 
+        state.quizStats.totalAnswered = (state.quizStats.totalAnswered || 0) + 1;
+
         if (chosen && chosen.isCorrect) {
           qs.score++;
           qs.combo++;
+          state.quizStats.totalCorrect = (state.quizStats.totalCorrect || 0) + 1;
           currentQ.card.weight = Math.max(1, (currentQ.card.weight || 3) - 1);
           currentQ.card.level = (currentQ.card.level || 0) + 1;
           if (currentQ.card.level >= 2) currentQ.card.isWeak = false;
@@ -4500,6 +4932,7 @@
 
         saveState();
         updateQuizHud();
+        renderLabDualMeters();
 
         if (qs.mode === 'timeattack') {
           setTimeout(() => {
@@ -4516,6 +4949,7 @@
       function finishMiniQuiz(isTimeUp) {
         const qs = state.quizState;
         clearInterval(qs.timerId);
+        clearInterval(qs.qElapsedTimerId);
         qs.active = false;
 
         document.getElementById('quizPlayView').style.display = 'none';
@@ -4543,7 +4977,7 @@
           const total = qs.questions.length;
           const rate = Math.round((qs.score / total) * 100);
           emojiEl.textContent = rate === 100 ? '👑' : rate >= 70 ? '🎉' : '💪';
-          titleEl.textContent = rate === 100 ? 'パーフェクト達成！' : '4択ミニテスト完了！';
+          titleEl.textContent = qs.mode === 'weak' ? '要復習集中テスト完了！' : (rate === 100 ? 'パーフェクト達成！' : '4択ミニテスト完了！');
           scoreEl.textContent = `${total}問中 ${qs.score}問正解（正答率 ${rate}%）`;
           subEl.textContent = qs.wrongCards.length > 0
             ? `間違えた ${qs.wrongCards.length}問に自動で「🔥 弱点（要復習）」マークを付与しました！`
@@ -4556,12 +4990,14 @@
         } else {
           reviewBtn.style.display = 'none';
         }
+        renderLabDualMeters();
       }
 
       function renderLabView() {
         const sub = state.currentSubject;
         renderLabTopicBar();
         updateLabLabels();
+        renderLabDualMeters();
 
         const topicAllCards = getFilteredFlashcards(sub, false);
         const activePoolCards = getFilteredFlashcards(sub, true);
@@ -4580,13 +5016,17 @@
 
         const highBadge = document.getElementById('quizHighScoreBadge');
         if (highBadge) highBadge.textContent = `ハイスコア: ${state.quizHighScore}問`;
+
+        const stdCountBadge = document.getElementById('quizStandardCountBadge');
+        if (stdCountBadge) stdCountBadge.textContent = `対象: ${activePoolCards.length}枚`;
+
+        const weakCountBadge = document.getElementById('quizWeakCountBadge');
+        if (weakCountBadge) weakCountBadge.textContent = `要復習: ${weakCount}枚`;
+
         const countHint = document.getElementById('quizCardCountHint');
         if (countHint) {
           const dirText = state.labReverseDirection ? '【裏面→表面】' : '【表面→裏面】';
-          const weakText = state.labWeakOnlyFilter ? '・要復習のみ' : '';
-          countHint.textContent = activePoolCards.length >= 2
-            ? `${dirText}${weakText} 対象カード ${activePoolCards.length}枚 から4択問題を自動生成します`
-            : `※テストを始めるには対象カードが2枚以上必要です（現在 ${activePoolCards.length}枚）`;
+          countHint.textContent = `${dirText} 「項目別・通常4択」または「🔥 要復習カードだけ集中テスト」から出題形式を選択できます`;
         }
         if (!state.quizState.active && document.getElementById('quizResultView').style.display !== 'block') {
           document.getElementById('quizSetupView').style.display = 'flex';
@@ -4600,6 +5040,7 @@
 
         const sidePill = document.getElementById('flashcardSidePill');
         const cardTopicPill = document.getElementById('flashcardTopicPill');
+        const speakBtn = document.getElementById('speakFlashcardBtn');
         const weakFlagBtn = document.getElementById('toggleCardWeakFlagBtn');
         const levelPill = document.getElementById('flashcardLevelPill');
         const cardText = document.getElementById('flashcardText');
@@ -4622,6 +5063,7 @@
           sidePill.textContent = state.labWeakOnlyFilter ? '弱点カード0枚' : 'カード未登録';
           sidePill.classList.remove('back');
           cardTopicPill.style.display = 'none';
+          if (speakBtn) speakBtn.style.display = 'none';
           if (weakFlagBtn) weakFlagBtn.style.display = 'none';
           levelPill.textContent = '';
           cardText.textContent = state.labWeakOnlyFilter
@@ -4634,6 +5076,7 @@
           deleteBtn.style.display = 'none';
         } else {
           deleteBtn.style.display = 'inline-flex';
+          if (speakBtn) speakBtn.style.display = 'inline-flex';
           if (weakFlagBtn) {
             weakFlagBtn.style.display = 'inline-flex';
             weakFlagBtn.classList.toggle('is-weak', Boolean(activeCard.isWeak));
@@ -5055,16 +5498,7 @@
         dom.todoList.innerHTML = indexedList.map(({ todo, originalIndex }) => {
           const isSelected = state.selectedTaskIndex === originalIndex;
           const taskMins = Math.floor((todo.seconds || 0) / 60);
-          const estMins = todo.estMinutes || 0;
-
-          let timeBadgeHtml = '';
-          if (estMins > 0 && taskMins > 0) {
-            timeBadgeHtml = `<span class="task-time-badge">⏱ ${taskMins}分 / 目安${estMins}分</span>`;
-          } else if (estMins > 0) {
-            timeBadgeHtml = `<span class="task-time-badge">🎯 目安 ${estMins}分</span>`;
-          } else if (taskMins > 0) {
-            timeBadgeHtml = `<span class="task-time-badge">⏱ ${taskMins}分</span>`;
-          }
+          const timeBadgeHtml = taskMins > 0 ? `<span class="task-time-badge">⏱ ${taskMins}分</span>` : '';
 
           const catBadgeHtml = todo.category
             ? `<span class="task-category-badge">${escapeHtml(todo.category)}</span>`
@@ -5097,7 +5531,6 @@
           text,
           completed: false,
           seconds: 0,
-          estMinutes: 0,
           category
         });
         dom.todoInput.value = '';
@@ -5141,8 +5574,6 @@
 
           let targetSubject = state.currentSubject;
           let targetCategory = state.selectedTodoCategory !== 'すべて' ? state.selectedTodoCategory : '';
-          let estMinutes = 0;
-          let taskText = '';
 
           const tokens = cleaned
             .split(/\t|[｜|]|[：:]/)
@@ -5153,19 +5584,6 @@
 
           if (SUBJECT_NAMES.includes(tokens[0])) {
             targetSubject = tokens.shift();
-          }
-
-          if (tokens.length >= 2) {
-            const lastToken = tokens[tokens.length - 1];
-            const minMatch = lastToken.match(/^(\d+)\s*(?:分|m|min|mins)$/i);
-            const hourMatch = lastToken.match(/^(\d+(?:\.\d+)?)\s*(?:時間|h|hr|hrs)$/i);
-            if (minMatch) {
-              estMinutes = Math.min(300, Math.max(1, parseInt(minMatch[1], 10)));
-              tokens.pop();
-            } else if (hourMatch) {
-              estMinutes = Math.min(300, Math.max(1, Math.round(parseFloat(hourMatch[1]) * 60)));
-              tokens.pop();
-            }
           }
 
           if (tokens.length >= 2) {
@@ -5180,23 +5598,13 @@
             }
           }
 
-          taskText = tokens.join(' ').trim();
-
-          if (estMinutes === 0) {
-            const inlineMinMatch = taskText.match(/[（(\s](\d+)\s*分[）)]?$/);
-            if (inlineMinMatch) {
-              estMinutes = Math.min(300, Math.max(1, parseInt(inlineMinMatch[1], 10)));
-              taskText = taskText.replace(/[（(\s]\d+\s*分[）)]?$/, '').trim();
-            }
-          }
-
+          const taskText = tokens.join(' ').trim();
           if (!taskText) return;
 
           state.todos[targetSubject].push({
             text: taskText,
             completed: false,
             seconds: 0,
-            estMinutes,
             category: targetCategory === 'すべて' ? '' : targetCategory
           });
           addedCount++;
@@ -5251,12 +5659,34 @@
       }
 
       // --- タイマーUI・計測・ヘッダー常駐ライブ表示 ---
+      function syncStudyPresetChips() {
+        document.querySelectorAll('.preset-min-chip').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.mins) === state.studyMinutes);
+        });
+      }
+
+      function setStudyPresetMinutes(mins) {
+        const validMins = Math.min(180, Math.max(1, Number(mins) || 25));
+        state.studyMinutes = validMins;
+        dom.studyMinInput.value = validMins;
+        syncStudyPresetChips();
+
+        if (!state.isRunning && state.activeMode === 'timer') {
+          state.isBreakMode = false;
+          resetTimer();
+        } else {
+          saveState();
+        }
+        showToast(`⏱️ 勉強時間を ${validMins}分 に設定しました`);
+      }
+
       function syncModeUI() {
         document.getElementById('tabTimer').classList.toggle('active', state.activeMode === 'timer');
         document.getElementById('tabStopwatch').classList.toggle('active', state.activeMode === 'stopwatch');
 
         if (state.activeMode === 'timer') {
           dom.timeSettingsGroup.style.display = 'flex';
+          syncStudyPresetChips();
           document.getElementById('pomodoroMetaBar').style.display = 'flex';
           if (state.isBreakMode) {
             dom.modeIcon.textContent = '☕';
@@ -5284,7 +5714,10 @@
           if (state.aiPlanQueue.length > 0 && state.aiPlanQueueIndex < state.aiPlanQueue.length) {
             const cur = state.aiPlanQueue[state.aiPlanQueueIndex];
             queueBanner.classList.add('active');
-            queueText.textContent = `✨ AI計画実行中：STEP ${state.aiPlanQueueIndex + 1} / ${state.aiPlanQueue.length}（${cur.subject} ${cur.minutes}分）`;
+            const phaseText = state.isBreakMode
+              ? `☕ セット間休憩中（次は STEP ${state.aiPlanQueueIndex + 2}：${state.aiPlanQueue[state.aiPlanQueueIndex + 1].subject}）`
+              : `✨ AI計画実行中：STEP ${state.aiPlanQueueIndex + 1} / ${state.aiPlanQueue.length}（${cur.subject} ${cur.minutes}分）`;
+            queueText.textContent = phaseText;
           } else {
             queueBanner.classList.remove('active');
           }
@@ -5310,6 +5743,7 @@
 
         dom.studyMinInput.value = state.studyMinutes;
         dom.breakMinInput.value = state.breakMinutes;
+        syncStudyPresetChips();
 
         if (!state.isRunning && state.activeMode === 'timer') {
           resetTimer();
@@ -5420,18 +5854,10 @@
           }
 
           if (state.aiPlanQueue.length > 0 && state.aiPlanQueueIndex + 1 < state.aiPlanQueue.length) {
-            state.aiPlanQueueIndex++;
-            const nextStep = state.aiPlanQueue[state.aiPlanQueueIndex];
-            state.isBreakMode = false;
-            state.studyMinutes = nextStep.minutes;
-            dom.studyMinInput.value = nextStep.minutes;
-            state.currentSubject = nextStep.subject;
-            state.selectedTaskIndex = nextStep.taskIndex;
-            applySubjectTheme(nextStep.subject);
-            renderSubjectTabs();
-            renderTodos();
+            const nextStep = state.aiPlanQueue[state.aiPlanQueueIndex + 1];
+            state.isBreakMode = true;
             resetTimer();
-            showToast(`${prefix}${recordedMins}分記録！次のSTEP ${state.aiPlanQueueIndex + 1}（${nextStep.subject}）を自動スタートします`);
+            showToast(`${prefix}${recordedMins}分記録！☕ ${state.breakMinutes}分休憩後に STEP ${state.aiPlanQueueIndex + 2}（${nextStep.subject}）へ進みます`);
             if (!fromBackground) {
               state.endTime = Date.now() + (state.secondsLeft * 1000);
               startTimerInterval();
@@ -5455,6 +5881,27 @@
             startTimerInterval();
           }
         } else {
+          if (state.aiPlanQueue.length > 0 && state.aiPlanQueueIndex + 1 < state.aiPlanQueue.length) {
+            state.aiPlanQueueIndex++;
+            const nextStep = state.aiPlanQueue[state.aiPlanQueueIndex];
+            state.isBreakMode = false;
+            state.studyMinutes = nextStep.minutes;
+            dom.studyMinInput.value = nextStep.minutes;
+            state.currentSubject = nextStep.subject;
+            state.selectedTodoCategory = 'すべて';
+            state.selectedTaskIndex = nextStep.taskIndex;
+            applySubjectTheme(nextStep.subject);
+            renderSubjectTabs();
+            renderTodos();
+            resetTimer();
+            showToast(`☕ 休憩終了！STEP ${state.aiPlanQueueIndex + 1}（${nextStep.subject} ${nextStep.minutes}分）をスタートします`);
+            if (!fromBackground) {
+              state.endTime = Date.now() + (state.secondsLeft * 1000);
+              startTimerInterval();
+            }
+            return;
+          }
+
           showToast(fromBackground ? '☕ バックグラウンド中に休憩が終了しました' : '☕ 休憩終了！次の集中タイムを始めましょう');
           state.isBreakMode = false;
           resetTimer();
@@ -5520,6 +5967,7 @@
 
         dom.studyMinInput.value = state.studyMinutes;
         dom.breakMinInput.value = state.breakMinutes;
+        syncStudyPresetChips();
 
         if (savedTimer.currentSubject && SUBJECT_CONFIG[savedTimer.currentSubject]) {
           state.currentSubject = savedTimer.currentSubject;
@@ -5731,9 +6179,9 @@
         if (state.savedGoal && state.savedGoal.hours) {
           const { daysLeft, dailyHours } = calculateGoalPace(state.savedGoal.hours, state.savedGoal.date);
           const daysMsg = daysLeft !== null && daysLeft >= 0 ? `目標日まであと<b>${daysLeft}日</b>（目安 1日<b>${dailyHours}時間</b>）。` : '';
-          bannerEl.innerHTML = `${daysMsg}空き時間 <b>${availableMinutes}分</b> に合わせて、集中できる <b>${plan.length}セット</b> の最適ルートを作成しました。`;
+          bannerEl.innerHTML = `${daysMsg}空き時間 <b>${availableMinutes}分</b> に合わせて、集中できる <b>${plan.length}セット</b>（セット間自動休憩あり）の最適ルートを作成しました。`;
         } else {
-          bannerEl.innerHTML = `空き時間 <b>${availableMinutes}分</b> と各教科の進捗・未完了Todoを分析し、最も効率よく進められる <b>${plan.length}セット</b> を提案します。`;
+          bannerEl.innerHTML = `空き時間 <b>${availableMinutes}分</b> と各教科の進捗・未完了Todoを分析し、最も効率よく進められる <b>${plan.length}セット</b>（セット間自動休憩あり）を提案します。`;
         }
 
         const listEl = document.getElementById('aiPlanList');
@@ -5812,7 +6260,7 @@
 
         state.endTime = Date.now() + (state.secondsLeft * 1000);
         startTimerInterval();
-        showToast(`🚀 AI自動計画（全${state.aiPlanQueue.length}セット）を順番にスタートしました！`);
+        showToast(`🚀 AI自動計画（全${state.aiPlanQueue.length}セット・自動休憩付き）を順番にスタートしました！`);
       }
 
       // --- グラフ描画 ---
@@ -6178,6 +6626,9 @@
               saveState();
               break;
             }
+            case 'set-study-preset':
+              setStudyPresetMinutes(Number(actionEl.dataset.mins));
+              break;
             case 'toggle-auto-cycle':
               state.pomodoroAutoCycle = !state.pomodoroAutoCycle;
               updateDailyStatusBadges();
@@ -6231,6 +6682,21 @@
             case 'toggle-card-weak-flag':
               e.stopPropagation();
               toggleCurrentCardWeakFlag();
+              break;
+            case 'speak-flashcard': {
+              e.stopPropagation();
+              const textToSpeak = document.getElementById('flashcardText').textContent;
+              speakText(textToSpeak);
+              break;
+            }
+            case 'speak-quiz-question': {
+              e.stopPropagation();
+              const qText = document.getElementById('quizQuestionText').textContent;
+              speakText(qText);
+              break;
+            }
+            case 'use-quiz-fifty':
+              useQuizFiftyFifty();
               break;
             case 'jump-to-weak-cards':
               state.labWeakOnlyFilter = true;
