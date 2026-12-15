@@ -47,10 +47,10 @@
   ]
   </script>
 
-  <!-- Googleクローラー用 静的ファビコン指定（index.htmlと同じ階層に favicon.png を配置） -->
-  <link id="faviconLink" rel="icon" type="image/png" sizes="96x96" href="./favicon.png">
-  <link rel="shortcut icon" type="image/png" href="./favicon.png">
-  <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="./favicon.png">
+  <!-- Googleクローラー用 静的ファビコン指定（index.htmlと同じ階層に favicon.PNG を配置） -->
+  <link id="faviconLink" rel="icon" type="image/png" sizes="96x96" href="./favicon.PNG">
+  <link rel="shortcut icon" type="image/png" href="./favicon.PNG">
+  <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="./favicon.PNG">
 
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -3702,7 +3702,7 @@
         }
       }
 
-      // --- iPadOS / iOS ホーム画面追加用 高解像度PNGアイコン自動生成（静的favicon.png未配置時のみフォールバック） ---
+      // --- iPadOS / iOS ホーム画面追加用 高解像度PNGアイコン自動生成（静的favicon.PNG未配置時のみフォールバック） ---
       function generateAppIcons() {
         try {
           const testImg = new Image();
@@ -3759,7 +3759,7 @@
             if (appleLink) appleLink.href = pngDataUrl;
             if (favLink) favLink.href = pngDataUrl;
           };
-          testImg.src = './favicon.png';
+          testImg.src = './favicon.PNG';
         } catch (e) {}
       }
 
