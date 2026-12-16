@@ -88,6 +88,11 @@
       --modal-overlay: rgba(15, 23, 42, 0.55);
       --subject-color: #ef4444;
       --subject-bg: rgba(239, 68, 68, 0.12);
+      --heat-0: #e2e8f0;
+      --heat-1: #c7d2fe;
+      --heat-2: #818cf8;
+      --heat-3: #4f46e5;
+      --heat-4: #312e81;
     }
 
     [data-theme="dark"] {
@@ -112,6 +117,11 @@
       --input-border: #475569;
       --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.45);
       --modal-overlay: rgba(0, 0, 0, 0.75);
+      --heat-0: #1e293b;
+      --heat-1: rgba(99, 102, 241, 0.32);
+      --heat-2: rgba(99, 102, 241, 0.58);
+      --heat-3: #6366f1;
+      --heat-4: #a5b4fc;
     }
 
     [data-theme="cyber"] {
@@ -138,6 +148,11 @@
       --input-border: rgba(6, 182, 212, 0.35);
       --shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.65), 0 0 24px rgba(6, 182, 212, 0.12);
       --modal-overlay: rgba(3, 7, 18, 0.8);
+      --heat-0: rgba(30, 41, 59, 0.7);
+      --heat-1: rgba(6, 182, 212, 0.28);
+      --heat-2: rgba(6, 182, 212, 0.55);
+      --heat-3: #06b6d4;
+      --heat-4: #67e8f9;
     }
 
     [data-theme="botanical"] {
@@ -163,6 +178,11 @@
       --input-border: #d5cec0;
       --shadow: 0 8px 24px -6px rgba(44, 53, 49, 0.08);
       --modal-overlay: rgba(44, 53, 49, 0.5);
+      --heat-0: #ebe6dc;
+      --heat-1: #b7e4c7;
+      --heat-2: #74c69d;
+      --heat-3: #40916c;
+      --heat-4: #1b4332;
     }
 
     [data-theme="monochrome"] {
@@ -188,6 +208,11 @@
       --input-border: #d4d4d8;
       --shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.05);
       --modal-overlay: rgba(24, 24, 27, 0.5);
+      --heat-0: #e4e4e7;
+      --heat-1: #a1a1aa;
+      --heat-2: #71717a;
+      --heat-3: #3f3f46;
+      --heat-4: #18181b;
     }
 
     *, *::before, *::after {
@@ -2100,7 +2125,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     @media (max-width: 780px) {
@@ -2148,6 +2173,115 @@
 
     .chart-empty-overlay strong { font-size: 0.92rem; color: var(--text); margin-bottom: 4px; }
     .chart-empty-overlay span { font-size: 0.76rem; color: var(--sub-text); }
+
+    /* =========================================================================
+       🟩 学習ヒートマップカレンダー（草生やしカレンダー）
+       ========================================================================= */
+    .heatmap-card {
+      background-color: var(--input-bg);
+      border: var(--card-border-width) solid var(--card-border);
+      border-radius: 18px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .heatmap-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .heatmap-header h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .heatmap-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sub-text);
+    }
+
+    .heatmap-legend-cell {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    .heatmap-scroll-area {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .heatmap-grid-wrap {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 100%;
+    }
+
+    .heatmap-dow-labels {
+      display: grid;
+      grid-template-rows: repeat(7, 14px);
+      gap: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--sub-text);
+      line-height: 14px;
+      padding-top: 2px;
+      user-select: none;
+    }
+
+    .heatmap-weeks-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(7, 14px);
+      gap: 4px;
+    }
+
+    .heatmap-cell {
+      width: 14px;
+      height: 14px;
+      border-radius: 3.5px;
+      background-color: var(--heat-0);
+      cursor: pointer;
+      transition: transform 0.12s ease, outline 0.12s ease;
+    }
+
+    .heatmap-cell:hover {
+      transform: scale(1.25);
+      outline: 2px solid var(--accent);
+      z-index: 2;
+    }
+
+    .heatmap-cell.level-1 { background-color: var(--heat-1); }
+    .heatmap-cell.level-2 { background-color: var(--heat-2); }
+    .heatmap-cell.level-3 { background-color: var(--heat-3); }
+    .heatmap-cell.level-4 { background-color: var(--heat-4); }
+    .heatmap-cell.is-today { box-shadow: 0 0 0 1.5px var(--accent); }
+    .heatmap-cell.is-future { opacity: 0.25; pointer-events: none; }
+
+    .heatmap-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--sub-text);
+      font-weight: 700;
+    }
 
     .stats-summary {
       display: grid;
@@ -2688,7 +2822,7 @@
               <span class="nav-btn-title">📊 勉強時間のきろく</span>
               <span class="streak-pill-badge" id="todayStreakBadge">🔥 今日 0分・0日連続！</span>
             </div>
-            <span class="nav-btn-sub">教科別グラフ・週間推移・記録の修正</span>
+            <span class="nav-btn-sub">教科別グラフ・学習ヒートマップ・記録の修正</span>
           </div>
           <span class="nav-btn-icon">➔</span>
         </button>
@@ -2707,7 +2841,7 @@
         <p class="seo-about-text">
           FOCUS TIMERは、アプリのインストールや会員登録なしですぐに使える<strong>完全無料の勉強タイマー（集中タイマー）</strong>です。
           受験生や中高生の定期テスト・入試対策に役立つポモドーロタイマーやストップウォッチで、国語・数学・英語・理科・社会などの教科別・課題別に勉強時間を自動記録。
-          志望校合格やテスト日までの1日目標ペース計算・週間グラフ分析に加え、忘却曲線アルゴリズム搭載の<strong>暗記カード・4択ミニテスト・音声読み上げ・集中用環境音BGM</strong>もすべて無料で利用できます。
+          志望校合格やテスト日までの1日目標ペース計算・学習ヒートマップ＆週間グラフ分析に加え、忘却曲線アルゴリズム搭載の<strong>暗記カード・4択ミニテスト・音声読み上げ・集中用環境音BGM</strong>もすべて無料で利用できます。
         </p>
         <div class="seo-keyword-tags">
           <span class="seo-keyword-tag">#勉強タイマー無料</span>
@@ -2760,6 +2894,40 @@
             <div class="chart-wrapper" style="max-width: 100%;">
               <canvas id="weeklyChart"></canvas>
             </div>
+          </div>
+        </div>
+
+        <!-- 🟩 学習ヒートマップカレンダー（草生やしカレンダー） -->
+        <div class="heatmap-card" aria-label="学習ヒートマップカレンダー">
+          <div class="heatmap-header">
+            <h3>🟩 学習ヒートマップカレンダー（過去16週間）</h3>
+            <div class="heatmap-legend">
+              <span>少</span>
+              <span class="heatmap-legend-cell" style="background: var(--heat-0);" title="0分"></span>
+              <span class="heatmap-legend-cell" style="background: var(--heat-1);" title="1〜29分"></span>
+              <span class="heatmap-legend-cell" style="background: var(--heat-2);" title="30〜59分"></span>
+              <span class="heatmap-legend-cell" style="background: var(--heat-3);" title="60〜119分"></span>
+              <span class="heatmap-legend-cell" style="background: var(--heat-4);" title="120分以上"></span>
+              <span>多</span>
+            </div>
+          </div>
+          <div class="heatmap-scroll-area" id="heatmapScrollArea">
+            <div class="heatmap-grid-wrap">
+              <div class="heatmap-dow-labels" aria-hidden="true">
+                <span>日</span>
+                <span>月</span>
+                <span>火</span>
+                <span>水</span>
+                <span>木</span>
+                <span>金</span>
+                <span>土</span>
+              </div>
+              <div class="heatmap-weeks-grid" id="studyHeatmapGrid"></div>
+            </div>
+          </div>
+          <div class="heatmap-footer-bar">
+            <span id="heatmapHoverInfo">👆 マス目をタップ・ホバーすると日付ごとの学習時間を表示します</span>
+            <span id="heatmapActiveDaysSummary">過去16週間の学習日数：0日</span>
           </div>
         </div>
 
@@ -2921,7 +3089,7 @@
               <div class="lab-form-box">
                 <div class="lab-form-header">
                   <strong style="font-size: 0.85rem;">➕ カード追加（<span id="cardFormSubjectLabel">国語</span>）</strong>
-                  <button type="button" class="stat-edit-btn" style="margin-top:0; border-color: var(--primary); color: var(--primary);" data-action="open-bulk-card-modal">📥 テキスト一括追加</button>
+                  <button type="button" class="stat-edit-btn" style="margin-top:0; border-color: var(--primary); color: var(--primary);" data-action="open-bulk-card-modal">📥 AI・テキスト一括追加</button>
                 </div>
                 <input type="text" class="lab-input" id="cardFrontInput" placeholder="表面（問題・英単語・公式など）">
                 <input type="text" class="lab-input" id="cardBackInput" placeholder="裏面（答え・意味・解説）">
@@ -3052,7 +3220,7 @@
               <span class="help-clean-badge">STEP 3</span>
               <div class="help-clean-icon">🧠</div>
               <h4>分析・4択テスト & 弱点特訓</h4>
-              <p>「きろく」で目標ラインと比較し、「暗記・弱点ラボ」の4択クイズや「🔥 要復習（弱点）」集中テストで苦手を克服します。</p>
+              <p>「きろく」のヒートマップや目標ラインで習慣化し、「暗記・弱点ラボ」のAI一括登録・4択クイズで苦手を克服します。</p>
             </div>
           </div>
         </div>
@@ -3062,8 +3230,8 @@
           <div class="help-cards-grid">
             <div class="help-clean-card">
               <div class="help-clean-icon">🔄</div>
-              <h4>ポモドーロ自動連続 & バックグラウンド精度</h4>
-              <p>「🔄 自動連続: ON」にすると25分集中→5分休憩→次の集中へ自動移行します。別タブやスリープ復帰時も経過時間を正確に補正します。</p>
+              <h4>ポモドーロ自動連続 & 誤リロード防止</h4>
+              <p>「🔄 自動連続: ON」にすると25分集中→5分休憩→次の集中へ自動移行します。計測中の誤リロード・タブ閉じ確認警告にも対応しています。</p>
             </div>
             <div class="help-clean-card">
               <div class="help-clean-icon">📥</div>
@@ -3082,14 +3250,14 @@
         <div class="help-tab-panel" id="help-panel-lab">
           <div class="help-cards-grid">
             <div class="help-clean-card">
-              <div class="help-clean-icon">⚡</div>
-              <h4>「50/50（2択に絞る）」＆ 思考タイマー</h4>
-              <p>4択ミニテストで迷ったらイエローの「⚡ 50/50」ボタンでハズレを2つ消去！右上の ⏱ 00:00 バッジで1問ごとの解答スピードも意識できます。</p>
+              <div class="help-clean-icon">🤖</div>
+              <h4>AIプロンプト連携で問題一括作成</h4>
+              <p>「📥 AI・テキスト一括追加」から専用指示文をコピーし、教科書やプリントの写真をChatGPT/Geminiに貼るだけで、30問でも一瞬でカード化できます。</p>
             </div>
             <div class="help-clean-card">
-              <div class="help-clean-icon">🔊</div>
-              <h4>ネイティブ音声読み上げ（スピーカー）</h4>
-              <p>カードと4択問題の右上にある「🔊」ボタンを押すと、英語の単語・英文をネイティブ発音で自動読み上げ！リスニング・発音確認に最適です。</p>
+              <div class="help-clean-icon">⚡</div>
+              <h4>「50/50（2択に絞る）」＆ 音声読み上げ</h4>
+              <p>4択ミニテストで迷ったらイエローの「⚡ 50/50」でハズレを2つ消去！右上「🔊」ボタンで英単語・英文のネイティブ音声も再生できます。</p>
             </div>
             <div class="help-clean-card">
               <div class="help-clean-icon">🔥</div>
@@ -3108,9 +3276,9 @@
               <p>ヘッダーの「✨ AI自動計画」から空き時間を選ぶと、遅れている教科と未完了タスクから最適ルートを作成。「🚀 このメニューを順番にスタート」でSTEP1〜3を自動休憩付きで順番に進行します。</p>
             </div>
             <div class="help-clean-card">
-              <div class="help-clean-icon">🎯</div>
-              <h4>今日のノルマ進捗 & 7日間目標ライン</h4>
-              <p>テスト日までの合計目標を設定すると「今日あと◯分でノルマ達成！」の進捗バーと、7日間グラフへの1日目標点線ラインが自動表示されます。</p>
+              <div class="help-clean-icon">🟩</div>
+              <h4>学習ヒートマップ & 7日間目標ライン</h4>
+              <p>過去16週間の毎日の勉強時間が色の濃さで埋まるヒートマップと、7日間グラフへの1日目標点線ラインで毎日の継続が楽しくなります。</p>
             </div>
           </div>
         </div>
@@ -3255,12 +3423,12 @@
     </div>
   </div>
 
-  <!-- 📥 テキストから一括追加モーダル -->
+  <!-- 📥 テキスト＆AI連携から一括追加モーダル -->
   <div class="modal-overlay" id="bulkCardModal" data-action="close-modal-overlay" data-modal-id="bulkCardModal">
-    <div class="modal-card" style="max-width: 540px;">
+    <div class="modal-card" style="max-width: 560px;">
       <div class="modal-header-row">
         <div>
-          <h2 style="font-weight: 800;">📥 テキストから一括追加（<span id="bulkCardSubjectLabel">国語</span>）</h2>
+          <h2 style="font-weight: 800;">📥 AI・テキストから一括追加（<span id="bulkCardSubjectLabel">国語</span>）</h2>
           <p style="font-size: 0.82rem; color: var(--sub-text); margin-top: 3px;">
             1行につき1枚のカードとして一気に登録できます（選択中のフォルダ名も自動付与）。
           </p>
@@ -3268,8 +3436,19 @@
         <button type="button" class="modal-close-pill" data-action="close-modal" data-modal-id="bulkCardModal">✕ 閉じる</button>
       </div>
 
+      <!-- 🤖 暗記カード専用 AIプロンプトコピーボックス -->
+      <div class="ai-prompt-box">
+        <div style="flex: 1; min-width: 200px;">
+          <strong style="font-size: 0.8rem; color: var(--primary); display: block;">🤖 ChatGPT / Gemini 用の指示文をコピー</strong>
+          <span style="font-size: 0.72rem; color: var(--sub-text);">教科書・ノート・プリントの写真をAIに貼って問題集を作らせるプロンプトです</span>
+        </div>
+        <button type="button" class="stat-edit-btn" style="margin-top:0; border-color: var(--primary); color: var(--primary); font-weight: 800;" data-action="copy-card-ai-prompt">
+          📋 AI用プロンプトをコピー
+        </button>
+      </div>
+
       <div class="ai-summary-banner" style="margin-bottom: 10px; font-size: 0.79rem;">
-        <strong>💡 対応している区切り文字（自動判定）</strong><br>
+        <strong>💡 対応している区切り文字（自動判定・1行1カード）</strong><br>
         ・<code>問題｜答え</code> または <code>問題 | 答え</code> ／ <code>問題：答え</code> ／ スプレッドシートのタブ区切り
       </div>
 
@@ -3481,7 +3660,7 @@
     <div class="modal-card" style="max-width: 400px; text-align: center;">
       <h3 style="font-weight: 800; color: var(--danger);">🗑️ すべての記録をリセットしますか？</h3>
       <p style="font-size: 0.86rem; color: var(--sub-text); margin: 12px 0 20px; line-height: 1.5;">
-        教科別の累計勉強時間・日別グラフがすべて0に戻ります。（タスクと目標は残ります）
+        教科別の累計勉強時間・日別グラフ・ヒートマップがすべて0に戻ります。（タスクと目標は残ります）
       </p>
       <div style="display: flex; gap: 10px;">
         <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal-id="resetConfirmModal">キャンセル</button>
@@ -3545,6 +3724,22 @@
 
 【整理してほしい内容】
 （ここにテスト範囲表や宿題のメモを貼り付けてください）`;
+
+      const CARD_AI_PROMPT_TEMPLATE = `以下の教科書・ノート・プリントの内容（または画像）から、テスト対策用の暗記カード（一問一答・英単語）を作成し、アプリにそのまま貼り付けられる形式だけで出力してください。
+
+【出力ルール】
+・1行につき1問のみ出力（番号・箇条書き記号・見出し・挨拶文は一切書かない）
+・書式：問題（表面）｜答え（裏面）
+・1問は短く簡潔にし、4択テストの選択肢にも使いやすい表現にする
+・重要な用語・英単語・公式・年号などを漏れなく15〜30問程度作成する
+
+【出力例】
+necessary｜必要な
+オームの法則の公式｜電圧(V) = 電流(A) × 抵抗(Ω)
+1192年（または1185年）に成立した武家政権｜鎌倉幕府
+
+【問題化してほしい内容】
+（ここに教科書の本文やメモを貼り付けるか、画像を添付してください）`;
 
       const state = {
         subjectSeconds: { '国語': 0, '数学': 0, '英語': 0, '理科': 0, '社会': 0, 'その他': 0 },
@@ -3653,6 +3848,24 @@
         importFile: document.getElementById('importFile'),
         toast: document.getElementById('toast')
       };
+
+      function copyToClipboard(text, successMessage) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(successMessage);
+          }).catch(() => {
+            showToast('⚠️ コピーに失敗しました');
+          });
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = text;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          document.body.removeChild(tmp);
+          showToast(successMessage);
+        }
+      }
 
       // --- 🔊 Web Speech API（ネイティブ音声読み上げ） ---
       function speakText(text) {
@@ -3775,6 +3988,13 @@
         const yyyy = d.getFullYear();
         const mm = String(d.getMonth() + 1).padStart(2, '0');
         const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function formatDateObjToStr(dateObj) {
+        const yyyy = dateObj.getFullYear();
+        const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const dd = String(dateObj.getDate()).padStart(2, '0');
         return `${yyyy}-${mm}-${dd}`;
       }
 
@@ -5079,7 +5299,7 @@
             : `「${sub}」の暗記カードを追加しよう！`;
           cardHint.textContent = state.labWeakOnlyFilter
             ? '上の「🔥 要復習（弱点）のみ」をOFFにすると全カードが表示されます'
-            : '右のフォームや「テキスト一括追加」で登録できます';
+            : '右のフォームや「AI・テキスト一括追加」で登録できます';
           ratingRow.style.display = 'none';
           deleteBtn.style.display = 'none';
         } else {
@@ -5143,7 +5363,7 @@
             <div class="empty-state" style="min-height: 140px;">
               <div class="empty-state-icon">🃏</div>
               <div class="empty-state-title">該当するカードはありません</div>
-              <div class="empty-state-sub">「テキスト一括追加」や「1枚追加」で登録できます。</div>
+              <div class="empty-state-sub">「AI・テキスト一括追加」や「1枚追加」で登録できます。</div>
             </div>
           `;
         } else {
@@ -5326,7 +5546,8 @@
 
         const topic = state.selectedLabTopic !== 'すべて' ? state.selectedLabTopic : '';
         const addedCards = [];
-        lines.forEach((line, idx) => {
+        lines.forEach((rawLine, idx) => {
+          const line = rawLine.replace(/^[-*・•\d]+[.)．、\s]*/, '').trim();
           let front = '';
           let back = '';
 
@@ -5544,24 +5765,6 @@
         dom.todoInput.value = '';
         saveState();
         renderTodos();
-      }
-
-      function copyTodoAiPrompt() {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(TODO_AI_PROMPT_TEMPLATE).then(() => {
-            showToast('📋 AI用プロンプトをクリップボードにコピーしました！');
-          }).catch(() => {
-            showToast('⚠️ コピーに失敗しました');
-          });
-        } else {
-          const tmp = document.createElement('textarea');
-          tmp.value = TODO_AI_PROMPT_TEMPLATE;
-          document.body.appendChild(tmp);
-          tmp.select();
-          document.execCommand('copy');
-          document.body.removeChild(tmp);
-          showToast('📋 AI用プロンプトをクリップボードにコピーしました！');
-        }
       }
 
       function parseAndAddBulkTodos() {
@@ -6271,6 +6474,76 @@
         showToast(`🚀 AI自動計画（全${state.aiPlanQueue.length}セット・自動休憩付き）を順番にスタートしました！`);
       }
 
+      // --- 🟩 学習ヒートマップカレンダー描画（過去16週間） ---
+      function renderStudyHeatmap() {
+        const gridEl = document.getElementById('studyHeatmapGrid');
+        const activeSummaryEl = document.getElementById('heatmapActiveDaysSummary');
+        const hoverInfoEl = document.getElementById('heatmapHoverInfo');
+        if (!gridEl) return;
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const todayStr = formatDateObjToStr(today);
+
+        // 今週の土曜日を右端とし、16週間分（112日分）の開始日（日曜日）を算出
+        const endSaturday = new Date(today);
+        endSaturday.setDate(today.getDate() + (6 - today.getDay()));
+
+        const startSunday = new Date(endSaturday);
+        startSunday.setDate(endSaturday.getDate() - (16 * 7 - 1));
+
+        let html = '';
+        let activeDaysCount = 0;
+        let totalRangeMins = 0;
+
+        const cursor = new Date(startSunday);
+        for (let i = 0; i < 16 * 7; i++) {
+          const dateStr = formatDateObjToStr(cursor);
+          const isFuture = cursor > today;
+          const isToday = dateStr === todayStr;
+          const secs = state.dailyRecords[dateStr] || 0;
+          const mins = Math.floor(secs / 60);
+
+          if (!isFuture && mins > 0) {
+            activeDaysCount++;
+            totalRangeMins += mins;
+          }
+
+          let levelClass = '';
+          if (mins >= 120) levelClass = 'level-4';
+          else if (mins >= 60) levelClass = 'level-3';
+          else if (mins >= 30) levelClass = 'level-2';
+          else if (mins >= 1) levelClass = 'level-1';
+
+          const classes = [
+            'heatmap-cell',
+            levelClass,
+            isToday ? 'is-today' : '',
+            isFuture ? 'is-future' : ''
+          ].filter(Boolean).join(' ');
+
+          const displayDate = `${cursor.getFullYear()}年${cursor.getMonth() + 1}月${cursor.getDate()}日`;
+          const labelText = `${displayDate}：${mins > 0 ? `${mins}分学習` : '記録なし'}`;
+
+          html += `<div class="${classes}" data-heat-label="${escapeHtml(labelText)}" title="${escapeHtml(labelText)}"></div>`;
+          cursor.setDate(cursor.getDate() + 1);
+        }
+
+        gridEl.innerHTML = html;
+        if (activeSummaryEl) {
+          const hrs = (totalRangeMins / 60).toFixed(1);
+          activeSummaryEl.textContent = `過去16週間の学習日数：${activeDaysCount}日（計 ${hrs}時間）`;
+        }
+        if (hoverInfoEl) {
+          hoverInfoEl.textContent = '👆 マス目をタップ・ホバーすると日付ごとの学習時間を表示します';
+        }
+
+        const scrollArea = document.getElementById('heatmapScrollArea');
+        if (scrollArea) {
+          scrollArea.scrollLeft = scrollArea.scrollWidth;
+        }
+      }
+
       // --- グラフ描画 ---
       function renderStatsSummaryCards() {
         document.getElementById('statsSummary').innerHTML = SUBJECT_NAMES.map(sub => {
@@ -6293,6 +6566,7 @@
 
       function updateAllCharts() {
         renderStatsSummaryCards();
+        renderStudyHeatmap();
 
         if (typeof Chart === 'undefined') {
           return;
@@ -6619,6 +6893,12 @@
 
       function bindEvents() {
         document.addEventListener('click', (e) => {
+          const heatCell = e.target.closest('.heatmap-cell[data-heat-label]');
+          if (heatCell) {
+            const infoEl = document.getElementById('heatmapHoverInfo');
+            if (infoEl) infoEl.textContent = `📅 ${heatCell.dataset.heatLabel}`;
+          }
+
           const actionEl = e.target.closest('[data-action]');
           if (!actionEl) return;
 
@@ -6671,7 +6951,10 @@
               setTimeout(() => document.getElementById('bulkTodoTextarea').focus(), 50);
               break;
             case 'copy-todo-ai-prompt':
-              copyTodoAiPrompt();
+              copyToClipboard(TODO_AI_PROMPT_TEMPLATE, '📋 Todo一括作成用のAIプロンプトをコピーしました！');
+              break;
+            case 'copy-card-ai-prompt':
+              copyToClipboard(CARD_AI_PROMPT_TEMPLATE, '📋 暗記カード自動作成用のAIプロンプトをコピーしました！');
               break;
             case 'execute-bulk-todos':
               parseAndAddBulkTodos();
@@ -6834,6 +7117,7 @@
             case 'open-bulk-card-modal':
               updateLabLabels();
               openModal('bulkCardModal');
+              setTimeout(() => document.getElementById('bulkCardTextarea').focus(), 50);
               break;
             case 'execute-bulk-cards':
               parseAndAddBulkCards();
@@ -6929,6 +7213,14 @@
           }
         });
 
+        document.addEventListener('mouseover', (e) => {
+          const heatCell = e.target.closest('.heatmap-cell[data-heat-label]');
+          if (heatCell) {
+            const infoEl = document.getElementById('heatmapHoverInfo');
+            if (infoEl) infoEl.textContent = `📅 ${heatCell.dataset.heatLabel}`;
+          }
+        });
+
         dom.todoList.addEventListener('change', (e) => {
           if (e.target.matches('input[type="checkbox"][data-action="toggle-todo"]')) {
             toggleTodo(Number(e.target.dataset.index));
@@ -6994,6 +7286,14 @@
             syncAmbientSoundWithTimer();
           });
         }
+
+        // 計測中の誤リロード・タブ閉じ防止ガード
+        window.addEventListener('beforeunload', (e) => {
+          if (state.isRunning) {
+            e.preventDefault();
+            e.returnValue = '';
+          }
+        });
 
         document.addEventListener('visibilitychange', syncTimerOnVisibilityChange);
         window.addEventListener('pageshow', syncTimerOnVisibilityChange);
